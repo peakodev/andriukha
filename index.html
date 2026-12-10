@@ -226,12 +226,12 @@ dialog p{padding:.7rem .3rem 1rem;font:600 1.6rem/1.15 var(--hand)}
 .hero-go{display:flex;flex-wrap:wrap;gap:.9rem 1rem}
 
 /* Ходячі чоловічки з мордами */
-.has-lane{padding-bottom:calc(clamp(4.5rem,11vw,9rem) + 140px)}
-.lane{--m:1;position:absolute;left:0;right:0;bottom:0;height:200px;z-index:1;pointer-events:none}
-.walker{--s:1;position:absolute;left:0;bottom:8px;width:120px;height:176px;transform-origin:50% 100%;animation:lane-x var(--dur,26s) linear var(--delay,0s) infinite;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.walker.rev{animation-name:lane-x-rev}
-@keyframes lane-x{from{transform:translate3d(-150px,0,0) scale(calc(var(--s)*var(--m)))}to{transform:translate3d(100vw,0,0) scale(calc(var(--s)*var(--m)))}}
-@keyframes lane-x-rev{from{transform:translate3d(100vw,0,0) scale(calc(var(--s)*var(--m)))}to{transform:translate3d(-150px,0,0) scale(calc(var(--s)*var(--m)))}}
+.has-lane{padding-bottom:calc(clamp(4.5rem,11vw,9rem) + 230px)}
+.lane{position:absolute;left:0;right:0;bottom:0;height:300px;z-index:3;pointer-events:none}
+.walker{--s:1;--f:1;position:absolute;left:0;bottom:8px;width:120px;height:176px;transform-origin:50% 100%;will-change:transform;pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.walker.grabbed{cursor:grabbing;z-index:7}
+.walker.talk{z-index:6}
+.lane-hint{position:absolute;left:clamp(1.2rem,5vw,4rem);top:-.4rem;font:600 clamp(1.3rem,2.6vw,1.8rem)/1.1 var(--hand);transform:rotate(-3deg);pointer-events:none}
 .w-in{position:absolute;inset:0;transform-origin:50% 100%;animation:stagger 1.3s ease-in-out infinite alternate}
 .walker.rev .w-in{transform:scaleX(-1)}
 @keyframes stagger{from{rotate:-7deg}to{rotate:8deg}}
@@ -255,10 +255,67 @@ dialog p{padding:.7rem .3rem 1rem;font:600 1.6rem/1.15 var(--hand)}
 @keyframes puke{0%,55%{transform:scaleY(0);opacity:1}63%,82%{transform:scaleY(1);opacity:1}92%,100%{transform:scaleY(1) translateY(50px);opacity:0}}
 .puker .w-head{animation:heave 5.5s ease-in-out infinite}
 @keyframes heave{0%,50%{transform:rotate(-5deg)}60%,84%{transform:rotate(26deg) translate(4px,8px)}94%,100%{transform:rotate(-5deg)}}
-.w-say{position:absolute;z-index:4;left:50%;bottom:102%;translate:-50% 0;width:max-content;max-width:220px;padding:.35rem .65rem .45rem;border:3px solid var(--ink);border-radius:14px;background:var(--foam);color:var(--ink);font:600 1.25rem/1.1 var(--hand);text-align:center;opacity:0;transition:opacity .18s;pointer-events:none}
+.w-say{position:absolute;z-index:4;left:50%;bottom:102%;translate:calc(-50% + var(--bx,0px)) 0;width:max-content;max-width:220px;padding:.35rem .65rem .45rem;border:3px solid var(--ink);border-radius:14px;background:var(--foam);color:var(--ink);font:600 1.25rem/1.1 var(--hand);text-align:center;opacity:0;transition:opacity .18s;pointer-events:none}
 .walker.talk .w-say{opacity:1}
-.walker.still{position:relative;left:auto;bottom:auto;animation:none;transform:scale(var(--s))}
+.walker.still{position:relative;left:auto;bottom:auto;transform:scale(var(--s));cursor:pointer;touch-action:auto}
 .still .leg,.still .arm,.still .w-in{animation:none}
+
+/* Пози: бійка, політ, лежання */
+.p-lunge .w-in,.p-recoil .w-in,.p-pull .w-in,.p-hug .w-in,.p-down .w-in,.p-drink .w-in{animation:none;transition:rotate .16s,translate .16s}
+.p-lunge .w-in{translate:calc(var(--f)*20px) 0;rotate:calc(var(--f)*17deg)}
+.p-recoil .w-in{translate:calc(var(--f)*-16px) 0;rotate:calc(var(--f)*-22deg)}
+.p-pull .w-in{translate:calc(var(--f)*-10px) 0;rotate:calc(var(--f)*-20deg)}
+.p-hug .w-in{translate:calc(var(--f)*26px) 0;rotate:calc(var(--f)*8deg)}
+.p-down .w-in{translate:0 -38px;rotate:calc(var(--f)*-90deg)}
+.p-drink .w-in{rotate:calc(var(--f)*-12deg)}
+.p-lunge .arm,.p-pull .arm,.p-hug .arm{animation:none;transform:rotate(-72deg)}
+.p-drink .arm.r{animation:none;transform:rotate(-120deg)}
+.p-drink .w-head{animation:none;transform:rotate(-16deg)}
+.p-down .leg,.p-down .arm,.p-down .w-head{animation:none}
+.p-held .w-in{animation:none;transform-origin:50% 20%;rotate:var(--sw,0deg)}
+.p-held .leg,.p-brawl .leg,.p-run .leg,.p-run .arm{animation-duration:.16s}
+.p-run .w-in{animation-duration:.4s}
+.p-held .arm.l,.p-brawl .arm.l{animation:flail-l .17s linear infinite alternate}
+.p-held .arm.r,.p-brawl .arm.r{animation:flail-r .17s linear infinite alternate}
+@keyframes flail-l{from{transform:rotate(100deg)}to{transform:rotate(152deg)}}
+@keyframes flail-r{from{transform:rotate(-100deg)}to{transform:rotate(-152deg)}}
+.p-brawl .w-in{animation:brawl .12s linear infinite alternate}
+@keyframes brawl{from{translate:-9px 0;rotate:-15deg}to{translate:9px -12px;rotate:15deg}}
+.w-stars{position:absolute;z-index:5;left:10px;top:-32px;width:100px;height:26px;display:none;filter:drop-shadow(1.5px 1.5px 0 var(--ink)) drop-shadow(-1px -1px 0 var(--ink))}
+.p-down .w-stars{display:block}
+.w-stars b{position:absolute;left:38px;top:0;width:24px;height:24px;background:var(--amber);clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 36%);animation:orbit 1s ease-in-out infinite alternate}
+.w-stars b:nth-child(2){animation-delay:-.66s;background:var(--foam)}
+.w-stars b:nth-child(3){animation-delay:-1.33s;background:var(--ribbon)}
+@keyframes orbit{from{transform:translateX(-42px) scale(.6)}to{transform:translateX(42px) scale(1.1)}}
+.w-spew{position:absolute;z-index:3;left:52px;top:62px;width:16px;height:150px;border-radius:8px;border:3px solid var(--ink);background:linear-gradient(#d6ff5c,#6fbf1f);transform-origin:50% 0;animation:spew 1.05s ease-in forwards}
+@keyframes spew{0%{transform:scaleY(0)}25%,70%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1) translateY(70px);opacity:0}}
+.prop{position:absolute;left:0;bottom:8px;z-index:4;pointer-events:none}
+.bottle{width:26px;height:64px;transition:transform .26s ease-in-out}
+.bottle.fast{transition:none}
+.bottle svg{display:block}
+.dust{width:0;height:0;transform:scale(var(--ds,1));transform-origin:0 100%}
+.dust b{position:absolute;border-radius:50%;background:var(--foam);border:4px solid var(--ink);animation:puff .3s ease-in-out infinite alternate}
+.dust b:nth-child(1){left:-105px;bottom:0;width:100px;height:90px}
+.dust b:nth-child(2){left:5px;bottom:-4px;width:110px;height:100px;animation-delay:-.1s}
+.dust b:nth-child(3){left:-58px;bottom:34px;width:116px;height:96px;animation-delay:-.2s}
+.dust b:nth-child(4){left:-124px;bottom:50px;width:80px;height:72px;animation-delay:-.15s}
+.dust b:nth-child(5){left:44px;bottom:50px;width:84px;height:76px;animation-delay:-.05s}
+@keyframes puff{from{transform:scale(.82) translate(-4px,3px)}to{transform:scale(1.12) translate(5px,-4px)}}
+.pow{z-index:8;font:400 clamp(1.3rem,3vw,2.1rem)/1 var(--display);color:var(--foam);-webkit-text-stroke:1.5px var(--ink);text-shadow:3px 3px 0 var(--label),4px 4px 0 var(--ink);white-space:nowrap;translate:-50% 0;animation:pow .76s ease-out forwards}
+@keyframes pow{0%{transform:scale(.3) rotate(var(--r,0deg));opacity:0}25%{transform:scale(1.25) rotate(var(--r,0deg));opacity:1}100%{transform:translateY(-44px) scale(1) rotate(var(--r,0deg));opacity:0}}
+.splat{z-index:0;width:74px;height:14px;border-radius:50%;background:#8ae234;border:3px solid var(--ink);translate:-50% 0;animation:splat 6s ease-in forwards}
+.splat.beer{background:var(--amber)}
+@keyframes splat{0%{transform:scaleX(.2)}4%,80%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1.2);opacity:0}}
+.drop{z-index:8;width:12px;height:12px;border-radius:50% 50% 50% 0;background:var(--label);border:2px solid var(--ink);scale:var(--z,1);animation:dropx .78s linear forwards,dropy .78s forwards}
+.drop.green{background:#8ae234}
+@keyframes dropx{to{translate:var(--dx) 0}}
+@keyframes dropy{0%{transform:translateY(0);animation-timing-function:ease-out}35%{transform:translateY(var(--up));animation-timing-function:ease-in}92%{transform:translateY(var(--dn));opacity:1}100%{transform:translateY(var(--dn)) scaleY(.3);opacity:0}}
+.splat.blood{background:var(--label)}
+.w-nose{position:absolute;z-index:2;left:55px;top:44px;width:9px;height:0;border-radius:0 0 5px 5px;background:var(--label);display:none}
+.beaten .w-nose{display:block;animation:nose 1.6s ease-in infinite}
+@keyframes nose{0%{height:0;opacity:1}70%{height:30px;opacity:1}100%{height:34px;opacity:0}}
+.beaten .w-head{border-color:var(--label)}
+.beaten .w-head::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 40%,rgba(88,24,120,.62) 0 13%,transparent 15%),linear-gradient(40deg,transparent 44%,var(--foam) 44% 58%,transparent 58%) 78% 12%/40% 40% no-repeat,linear-gradient(130deg,transparent 44%,var(--foam) 44% 58%,transparent 58%) 78% 12%/40% 40% no-repeat}
 
 /* Портали */
 .portal{position:absolute;z-index:1;width:clamp(96px,13vw,150px);aspect-ratio:1/1.14;pointer-events:none}
@@ -340,21 +397,6 @@ body.morning .fizz,body.sobered .fizz{display:none}
 .game>p{margin-top:.7rem;font-size:1rem}
 .who-q{display:grid;align-content:center;min-height:9.5rem;margin-top:1.2rem;padding:1.1rem;border:3px dashed var(--ink);font:400 clamp(1.15rem,2.3vw,1.5rem)/1.3 var(--display);text-wrap:pretty}
 .who-fine{min-height:3.4rem;margin:.9rem 0 1.1rem;font:600 1.45rem/1.15 var(--hand);color:var(--label)}
-.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}
-.chip{padding:.4rem .75rem .45rem;border:2px solid var(--ink);border-radius:999px;background:#fff;font-size:.88rem;font-weight:700}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--foam)}
-.lock{position:relative;height:74px;margin-top:1.2rem;border:3px solid var(--ink);background:var(--glass);overflow:hidden;cursor:pointer;touch-action:manipulation}
-.lock-zone{position:absolute;top:0;bottom:0;left:var(--zl,40%);width:var(--zw,20%);background:var(--amber)}
-.lock-zone::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:30px;margin:-17px 0 0 -8px;background:var(--ink);clip-path:polygon(50% 0,100% 30%,72% 48%,90% 100%,10% 100%,28% 48%,0 30%)}
-.lock-key{position:absolute;top:8px;bottom:8px;left:var(--kx,0%);width:8px;margin-left:-4px;border-radius:4px;background:var(--foam);box-shadow:0 0 0 2px var(--ink)}
-.lock-row{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;margin-top:1rem}
-.lock-say{min-height:3.2rem;margin-top:.8rem;font:600 1.45rem/1.15 var(--hand);color:var(--label)}
-.shame{width:100%;margin-top:.8rem;border-collapse:collapse;font-size:.95rem}
-.shame caption{text-align:left;font:400 1.05rem/1.2 var(--display);padding-bottom:.4rem}
-.shame td{padding:.35rem .3rem;border-top:2px solid var(--ink)}
-.shame td:last-child{text-align:right;font-weight:700;white-space:nowrap}
-.linkbtn{padding:0;border:0;background:none;font-size:.85rem;text-decoration:underline}
-
 /* Фендер */
 .fender{margin-top:clamp(3.5rem,8vw,6rem)}
 .fender h3{font:500 clamp(1.5rem,3.4vw,2.1rem)/1.15 var(--body);color:#222}
@@ -372,8 +414,8 @@ body.morning .fizz,body.sobered .fizz{display:none}
 .gtr-say{font:600 1.5rem/1.15 var(--hand);color:var(--label);min-height:2rem}
 
 @media (max-width:860px){
-  .lane{--m:.72;height:150px}
-  .has-lane{padding-bottom:calc(clamp(4.5rem,11vw,9rem) + 110px)}
+  .lane{height:220px}
+  .has-lane{padding-bottom:calc(clamp(4.5rem,11vw,9rem) + 170px)}
   .shot.third{grid-column:span 6}
   .bees-grid,.games{grid-template-columns:1fr}
   .states{grid-template-columns:1fr 1fr}
@@ -388,7 +430,7 @@ body.morning .fizz,body.sobered .fizz{display:none}
   .w-in,.leg,.arm,.w-head,.w-puke,.smoke{animation:none}
   .pour .fill,.pour .btl{transition:none}
 }
-.sobered .walker,.sobered .w-in,.sobered .leg,.sobered .arm,.sobered .w-head,.sobered .w-puke,.sobered .portal::before,.sobered .bee{animation-play-state:paused}
+.sobered .portal::before,.sobered .bee{animation-play-state:paused}
 </style>
 </head>
 <body>
@@ -404,7 +446,7 @@ body.morning .fizz,body.sobered .fizz{display:none}
     <path d="M6 4H34L30.5 52H9.5Z" fill="none" stroke="#1A0B05" stroke-width="3" stroke-linejoin="round"/>
   </svg>
   <div class="hud-read"><strong><span id="hudNum">0,0</span><small>‰</small></strong><span id="hudState">Тверезий, аж гидко</span></div>
-  <div class="hud-btns"><button type="button" id="soberBtn" aria-pressed="false">Протверезіти</button><button type="button" id="sndBtn" aria-pressed="false">Звук: нема</button></div>
+  <div class="hud-btns"><button type="button" id="soberBtn" aria-pressed="false">Протверезіти</button><button type="button" id="sndBtn" aria-pressed="true">Звук: є</button></div>
 </aside>
 
 <div id="stage">
@@ -806,18 +848,12 @@ body.morning .fizz,body.sobered .fizz{display:none}
           <p class="who-fine" id="whoFine" aria-live="polite"></p>
           <button type="button" class="btn" id="whoBtn">Давай питання</button>
         </div>
-        <div class="game" id="lockGame">
-          <h3>Ключ у замок</h3>
-          <p>Третя ночі, ти під своїми дверима. Пʼять спроб попасти ключем у шпарину. Обери, хто грає, і тисни, коли ключ навпроти замка.</p>
-          <div class="chips" id="lockWho" role="group" aria-label="Хто грає"></div>
-          <div class="lock" id="lock" role="button" tabindex="0" aria-label="Встромити ключ"><i class="lock-zone"></i><i class="lock-key"></i></div>
-          <div class="lock-row">
-            <button type="button" class="btn" id="lockBtn">Почати</button>
-            <span class="toast-count" id="lockScore">Спроба 0 з 5</span>
-          </div>
-          <p class="lock-say" id="lockSay" aria-live="polite"></p>
-          <table class="shame" id="shame"><caption>Таблиця ганьби</caption><tbody><tr><td>Ще ніхто не пробував. Сцикуни.</td><td></td></tr></tbody></table>
-          <button type="button" class="linkbtn" id="shameReset">Стерти ганьбу</button>
+        <div class="game" id="arenaGame">
+          <h3>Арена лайдаків</h3>
+          <p>Оті чоловічки внизу — не для краси. Кожен обирає собі бійця і ставить на нього чарку. Тиснеш «Нацькувати» — двоє випадкових пиздяться до крові. Чий боєць програв, той пʼє.</p>
+          <p>Руками теж можна: хапай за морду, тряси, поки не наригає, і хуяр одним в іншого. Самі вони теж чубляться — за пляшку, за тост і просто так.</p>
+          <p class="who-fine" id="arenaOut" aria-live="polite">Бійці розминаються.</p>
+          <button type="button" class="btn" id="arenaBtn">Нацькувати</button>
         </div>
       </div>
     </div>
@@ -1203,7 +1239,7 @@ body.morning .fizz,body.sobered .fizz{display:none}
   });
 
   /* ================= Звук ================= */
-  let AC = null, outBus, musicBus, sfxBus, musicLP, drive, noiseBuf, sndOn = false, musicTimer = null, beat = 0, nextT = 0;
+  let AC = null, outBus, musicBus, sfxBus, musicLP, drive, noiseBuf, sndOn = false, fxOn = true, musicTimer = null, beat = 0, nextT = 0;
   const sndBtn = $('#sndBtn'), musicBtn = $('#musicBtn');
   const drunk = () => soberOn || isMorning ? 0 : clamp(cur / 4.2, 0, 1);
   const mf = m => 440 * Math.pow(2, (m - 69) / 12);
@@ -1266,12 +1302,12 @@ body.morning .fizz,body.sobered .fizz{display:none}
     if (on) { audioInit(); AC.resume(); if (!musicTimer) { nextT = AC.currentTime + .12; musicTimer = setInterval(tick, 90); } }
     else if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
     setMood();
-    sndBtn.textContent = on ? 'Звук: є' : 'Звук: нема'; sndBtn.setAttribute('aria-pressed', on);
+    sndLabel();
     musicBtn.textContent = on ? 'Вирубити музику' : 'Врубити музику';
   };
   document.addEventListener('visibilitychange', () => {
-    if (!AC || !sndOn) return;
-    if (document.hidden) AC.suspend(); else { AC.resume(); nextT = AC.currentTime + .12; }
+    if (!AC) return;
+    if (document.hidden) AC.suspend(); else if (fxOn || sndOn) { AC.resume(); nextT = AC.currentTime + .12; }
   });
 
   const sfx = {
@@ -1298,12 +1334,16 @@ body.morning .fizz,body.sobered .fizz{display:none}
       o.connect(fl); o2.connect(g2); g2.connect(fl); fl.connect(g); g.connect(drive); o.start(t); o2.start(t); o.stop(t + dur + .05); o2.stop(t + dur + .05);
     }
   };
-  const play = (name, ...a) => { if (sndOn && AC) sfx[name](...a); };
+  const play = (name, ...a) => { if (fxOn && AC && AC.state === 'running') sfx[name](...a); };
   const forcePlay = (name, ...a) => { audioInit(); AC.resume(); sfx[name](...a); };
-  [sndBtn, musicBtn].forEach(b => b.addEventListener('click', () => { setSound(!sndOn); play('clink'); }));
+  const sndLabel = () => { sndBtn.textContent = fxOn ? 'Звук: є' : 'Звук: нема'; sndBtn.setAttribute('aria-pressed', fxOn); };
+  const unlock = () => { if (!fxOn) return; audioInit(); if (AC.state === 'suspended' && !document.hidden) AC.resume(); };
+  addEventListener('pointerdown', unlock, { passive: true }); addEventListener('keydown', unlock);
+  musicBtn.addEventListener('click', () => { if (!sndOn) fxOn = true; setSound(!sndOn); setTimeout(() => play('clink'), 80); });
+  sndBtn.addEventListener('click', () => { fxOn = !fxOn; if (!fxOn && sndOn) setSound(false); else sndLabel(); if (fxOn) { unlock(); setTimeout(() => play('clink'), 80); } });
 
   $('#toastBtn').addEventListener('click', () => play('clink'));
-  spinBtn.addEventListener('click', () => { if (!sndOn) return; let t = 0, gap = 22; for (let i = 0; i < 34; i++) { setTimeout(() => play('tick'), t); gap *= 1.09; t += gap; } });
+  spinBtn.addEventListener('click', () => { if (!fxOn) return; let t = 0, gap = 22; for (let i = 0; i < 34; i++) { setTimeout(() => play('tick'), t); gap *= 1.09; t += gap; } });
   runners.forEach(r => r.addEventListener('click', () => play(playing ? 'pop' : 'burp')));
   yuraBtn.addEventListener('pointerenter', () => { if (dodges < YURA.length) play('whistle'); });
   $('#blowBtn').addEventListener('click', () => play('horn'));
@@ -1343,17 +1383,16 @@ body.morning .fizz,body.sobered .fizz{display:none}
       + (k.tazik ? `<path d="M22 40h76l-10 30H32z" fill="#FFF4D6" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><rect x="16" y="34" width="88" height="10" rx="5" fill="#FFF4D6" stroke="${INK}" stroke-width="4"/>` : '');
     return `<svg class="w-body" viewBox="0 0 120 132" aria-hidden="true">${limb('leg l', 'M52 62L50 108', pn, 12, shoe(55))}${limb('leg r', 'M68 62L70 108', pn, 12, shoe(75))}${armL}${torso}${armR}${extra}</svg>`;
   };
-  const headHTML = f => `<span class="w-head"><img src="img/${F[f]}.jpg" alt="" loading="lazy" width="240" height="240"></span>`;
-  const mkWalker = (spec, i, n) => {
-    const [f, k, pk] = spec.split(' '), el = document.createElement('div'), dur = 22 + Math.random() * 18;
-    el.className = 'walker k-' + k + (i % 2 ? ' rev' : '') + (pk ? ' puker' : '');
-    el.style.cssText = '--dur:' + dur.toFixed(1) + 's;--delay:-' + (dur * (i + Math.random() * .6) / n).toFixed(1) + 's;--s:' + (.82 + Math.random() * .24).toFixed(2);
+  const headHTML = f => `<span class="w-head"><img src="img/${F[f]}.jpg" alt="" loading="lazy" width="240" height="240" draggable="false"></span>`;
+  const mkWalker = spec => {
+    const [f, k, pk] = spec.split(' '), el = document.createElement('div');
+    el.className = 'walker k-' + k + (pk ? ' puker' : '');
     el.dataset.who = f[0].toLowerCase();
-    el.innerHTML = '<div class="w-in">' + bodySVG(k) + headHTML(f) + (pk ? '<i class="w-puke"></i>' : '') + '</div><span class="w-say"></span>';
+    el.innerHTML = '<div class="w-in">' + bodySVG(k) + headHTML(f) + '<i class="w-nose"></i>' + (pk ? '<i class="w-puke"></i>' : '') + '<i class="w-stars"><b></b><b></b><b></b></i></div><span class="w-say"></span>';
     return el;
   };
   const LANES = {
-    hero: ['AH lab', 'MY morty', 'T suit'],
+    hero: ['AH lab', 'MY morty', 'T suit', 'S spy'],
     banda: ['K walk', 'S spy', 'N beer', 'Y snow'],
     tosty: ['A lab puke', 'M tazik', 'SH morty', 'R solder'],
     dokazy: ['AG lab', 'SC morty', 'MB beer', 'T suit'],
@@ -1361,7 +1400,7 @@ body.morning .fizz,body.sobered .fizz{display:none}
     koleso: ['AH lab puke', 'M morty', 'R solder', 'T suit'],
     ihry: ['A lab', 'SH morty', 'N beer', 'K walk', 'M tazik', 'Y snow']
   };
-  $$('.lane').forEach(l => { const a = LANES[l.dataset.lane] || []; a.forEach((s, i) => l.append(mkWalker(s, i, a.length))); });
+  const NAME = { a: 'Андрій', n: 'Назар', m: 'Міша', r: 'Роман', s: 'Славік', k: 'Назар в окулярах', t: 'Третяк', y: 'Юра' };
   const WSAY = {
     a: cyc(['Вуба-луба-даб-даб, курва!', 'Я не пʼяний, я з іншого виміру', 'Мені сьогодні можна все', 'Де мій Фендер, блядь?', 'Портал відкрився — і я туди наригав']),
     m: cyc(['Йой, Андрію, може, досить?', 'То були бджоли, бігме!', 'Залежності нема. Перевіряю щодня', 'Тазик у мене. Де — не скажу']),
@@ -1372,12 +1411,285 @@ body.morning .fizz,body.sobered .fizz{display:none}
     t: cyc(['Три пива в одні руки. То бізнес', 'Рахунок — на іменинника', 'Фотки злив я. Нема за що']),
     y: cyc(['Я вийшов з хати. Запишіть дату', 'Тану, курва. Занесіть мене назад'])
   };
-  document.addEventListener('click', e => {
-    const w = e.target.closest('.walker'); if (!w) return;
-    const say = $('.w-say', w); say.textContent = WSAY[w.dataset.who]();
-    w.classList.add('talk'); clearTimeout(w._t); w._t = setTimeout(() => w.classList.remove('talk'), 2600);
-    play(w.classList.contains('puker') ? 'puke' : 'burp');
+  const SAYS = {
+    held: ['Пусти, курва!', 'Постав, де взяв!', 'Я висоти боюсь, холєро!', 'Мамо, я лечу!', 'Не тряси, бо наригаю!', 'Руки забери, лайдаку!'],
+    spew: ['Я ж казав, курва…', 'Сам винен. Витирай', 'То не я, то гравітація', 'Буе… Вибачте'],
+    land: ['Йой…', 'Хто кинув — той пиздун', 'Мʼяка посадка, шляк би її трафив', 'Я так і планував'],
+    hit: ['За шо, курва?!', 'Я ж просто йшов!', 'Страйк, блядь…'],
+    bye: ['Е, куди?! Я не договорив!', 'Ага, втік, сцикун!', 'Верни його, я ще не всьо!'],
+    b1: ['Ти шо, курва, сказав?!', 'Шо ти зиркаєш, лайдаку?', 'Ану повтори про мій тост!', 'То була моя чарка!', 'Ти мені на ногу став, холєро!'],
+    b2: ['Шо чув!', 'А ти хто такий?', 'Ходи сюди, пояснюю!', 'Аби тебе качка копнула!'],
+    win: ['Хто ще хоче?', 'І так буде з кожним', 'Лежи, холєро, відпочивай', 'Питання є? Питань нема'],
+    lose: ['Мамо…', 'Я спіткнувся, ясно?', 'То не рахується', 'Він перший почав…', 'Наливайте, я поранений', 'Зуб. Де мій зуб?'],
+    sick: ['Йой, недобре мені…', 'Мене ще й нудить, курва', 'Після такого тільки ригати'],
+    slime: ['Курва, моя сорочка!', 'Він на мене наригав!', 'Фу, блядь, тепле!'],
+    t1: ['Моя пляшка!', 'Я перший побачив!', 'Дай сюди, курва!'],
+    t2: ['Нє, моя!', 'Руки забрав!', 'Я за неї платив!'],
+    t3: ['Віддай, курво!', 'Пусти, порвеш!', 'Та вона вже тепла!'],
+    tw: ['Моє, шляк би вас трафив!', 'Хто сильніший, той і пʼє', 'Дякую за співпрацю'],
+    tl: ['Аби тебе качка копнула!', 'Щоб ти вдавився!', 'Хоч ковток лиши, жмикруте!'],
+    sm: ['Курва…', 'Йой…', 'Пиздець пляшці'],
+    s1: ['За шо ти мене вчора обізвав?', 'Ти мій тост перебив!', 'Скажи ще раз, шо я не вмію пити!'],
+    th: ['Було ваше — стало наше!', 'Позичив. Назавжди', 'Хто не сховав — я не винен!'],
+    vi: ['Стій, злодюго!', 'Віддай, курво!', 'Лови його, то моя пляшка!'],
+    hug1: ['Ти мене поважаєш?', 'Брате, вибач…', 'Я ж тебе люблю, холєро'],
+    hug2: ['Поважаю, курва. Наливай', 'Як рідного. Наливай', 'І я тебе. Але пляшка моя']
+  };
+  const POW = ['ХРЯСЬ!', 'БАХ!', 'ЛУСЬ!', 'ЙОЙ!', 'ГЕП!', 'ТРІСЬ!', 'КУРВА!', 'НА!', 'ЗУБ!'];
+
+  Object.assign(sfx, {
+    punch() { const t = AC.currentTime; tone(sfxBus, 'sine', 170, t, .13, .85, 0, .003).frequency.exponentialRampToValueAtTime(48, t + .11); hiss(sfxBus, t, .07, .4, 'lowpass', 1400, 300); },
+    slap() { hiss(sfxBus, AC.currentTime, .08, .65, 'bandpass', 3200, 1400, 1.2); },
+    thud() { const t = AC.currentTime; tone(sfxBus, 'sine', 95, t, .2, .8, 0, .004).frequency.exponentialRampToValueAtTime(38, t + .16); },
+    glass() { const t = AC.currentTime; for (let i = 0; i < 7; i++) tone(sfxBus, 'triangle', 2200 + Math.random() * 4200, t + Math.random() * .12, .12 + Math.random() * .2, .16); hiss(sfxBus, t, .22, .3, 'highpass', 5000, 7000); },
+    splat() { const t = AC.currentTime; hiss(sfxBus, t, .2, .45, 'lowpass', 1100, 220); tone(sfxBus, 'sine', 240, t, .12, .3).frequency.exponentialRampToValueAtTime(70, t + .1); },
+    ouch() { const t = AC.currentTime, f = 300 + Math.random() * 160; tone(sfxBus, 'sawtooth', f, t, .34, .22, 0, .02).frequency.exponentialRampToValueAtTime(f * .55, t + .3); tone(sfxBus, 'square', f * 2.02, t, .3, .05, 0, .02).frequency.exponentialRampToValueAtTime(f * 1.1, t + .28); },
+    gong() { const t = AC.currentTime; [660, 1318, 1975].forEach((f, i) => { tone(sfxBus, 'sine', f, t, 1.1, .3 / (i + 1)); tone(sfxBus, 'sine', f, t + .22, 1.1, .3 / (i + 1)); }); },
+    yell() { const t = AC.currentTime, f = 520 + Math.random() * 200; const o = tone(sfxBus, 'sawtooth', f, t, .6, .16, 0, .05); o.frequency.linearRampToValueAtTime(f * 1.5, t + .2); o.frequency.linearRampToValueAtTime(f * .8, t + .55); }
   });
+
+  /* Рушій: ходять, хапаються мишкою, літають і пиздяться */
+  const lanes = [], POSES = ['p-lunge', 'p-recoil', 'p-pull', 'p-hug', 'p-down', 'p-held', 'p-drink', 'p-run', 'p-brawl'];
+  const sc = w => w.s * w.L.m;
+  const say = (w, txt, ms = 2200) => { w.say.textContent = txt; const k = sc(w), hw = w.say.offsetWidth * k / 2 + 10, cx = w.x + 60; w.say.style.setProperty('--bx', ((clamp(cx, hw, Math.max(hw, w.L.w - hw)) - cx) / k).toFixed(0) + 'px'); w.el.classList.add('talk'); clearTimeout(w.tt); w.tt = setTimeout(() => w.el.classList.remove('talk'), ms); };
+  const face = (w, d) => { if (!d || d === w.dir) return; w.dir = d; w.el.classList.toggle('rev', d < 0); w.el.style.setProperty('--f', d); };
+  const pose = (w, p) => { w.el.classList.remove(...POSES); if (p) w.el.classList.add('p-' + p); };
+  const draw = w => { const k = sc(w), h = 88 * k; w.el.style.transform = 'translate3d(' + w.x.toFixed(1) + 'px,' + (-w.y).toFixed(1) + 'px,0)' + (w.rot ? ' translateY(' + (-h).toFixed(0) + 'px) rotate(' + w.rot.toFixed(1) + 'deg) translateY(' + h.toFixed(0) + 'px)' : '') + ' scale(' + k.toFixed(3) + ')'; };
+  const prop = (L, cls, html) => { const p = document.createElement('i'); p.className = 'prop ' + cls; if (html) p.innerHTML = html; L.el.append(p); return p; };
+  const put = (p, x, y, r = 0, k = 1) => { p.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + (-y).toFixed(1) + 'px,0) rotate(' + r + 'deg) scale(' + k.toFixed(2) + ')'; };
+  const pow = (L, x, y, txt) => { const p = prop(L, 'pow'); p.textContent = txt; p.style.left = x + 'px'; p.style.bottom = y + 'px'; p.style.setProperty('--r', (Math.random() * 30 - 15).toFixed(0) + 'deg'); setTimeout(() => p.remove(), 770); };
+  const splat = (L, x, cls) => { const p = prop(L, 'splat' + (cls ? ' ' + cls : '')); p.style.left = x + 'px'; setTimeout(() => p.remove(), 6000); };
+  const gore = (L, x, y, n, k, cls) => {
+    for (let i = 0; i < n; i++) {
+      const p = prop(L, 'drop' + (cls ? ' ' + cls : '')), a = Math.random() * Math.PI, v = (50 + Math.random() * 120) * k;
+      p.style.left = x + 'px'; p.style.bottom = y + 'px';
+      p.style.setProperty('--dx', (Math.cos(a) * v).toFixed(0) + 'px'); p.style.setProperty('--up', (-Math.sin(a) * v * .7).toFixed(0) + 'px');
+      p.style.setProperty('--dn', Math.max(0, y - 10).toFixed(0) + 'px'); p.style.setProperty('--z', (.6 + Math.random() * .9).toFixed(2));
+      setTimeout(() => p.remove(), 800);
+    }
+  };
+  const bruise = w => { w.el.classList.add('beaten'); clearTimeout(w.bt); w.bt = setTimeout(() => w.el.classList.remove('beaten'), 26000); };
+  const spew = (w, txt) => {
+    const p = document.createElement('i'); p.className = 'w-spew'; $('.w-in', w.el).append(p); setTimeout(() => p.remove(), 1100);
+    play('puke'); say(w, txt || pick(SAYS.spew), 2000); setTimeout(() => { splat(w.L, w.x + 60); play('splat'); }, 420);
+  };
+  const BOTTLE = `<svg viewBox="0 0 26 64" width="26" height="64"><rect x="9" y="2" width="8" height="20" rx="2" fill="#6b3a12" stroke="${INK}" stroke-width="3"/><rect x="2" y="20" width="22" height="42" rx="5" fill="#6b3a12" stroke="${INK}" stroke-width="3"/><rect x="4" y="32" width="18" height="14" fill="#FFF4D6"/></svg>`;
+  const knock = (w, vx, vy, after) => { w.st = 'fly'; w.vx = vx; w.vy = vy; w.spin = (vx < 0 ? -1 : 1) * (380 + Math.random() * 420); w.after = after || null; w.el.style.setProperty('--sw', '0deg'); pose(w, 'held'); };
+
+  const wait = (ft, ms) => new Promise(r => setTimeout(() => r(!ft.dead), ms));
+  const endFight = ft => {
+    if (ft.dead) return; ft.dead = true; const now = performance.now();
+    ft.L.fight = null; ft.L.next = now + 2500 + Math.random() * 4500;
+    ft.props.forEach(p => p.remove());
+    [ft.a, ft.b].forEach(w => { w.fight = null; w.mv = 0; w.chase = null; w.cd = now + 6000 + Math.random() * 8000; if (w.st === 'busy') { w.st = 'walk'; pose(w); } });
+    if (ft.done) ft.done(ft);
+  };
+  const pair = ft => {
+    let { a, b } = ft; if (a.x > b.x) { [a, b] = [b, a]; ft.a = a; ft.b = b; }
+    const L = ft.L, gap = 46 * sc(a), mid = clamp((a.x + b.x) / 2, L.x0 + gap, L.x1 - gap);
+    a.x = mid - gap; b.x = mid + gap; face(a, 1); face(b, -1); a.mv = b.mv = 0; a.chase = b.chase = null; pose(a); pose(b);
+    return mid + 60;
+  };
+  const scrap = async ft => {
+    const L = ft.L, cx = pair(ft), { a, b } = ft, k = sc(a);
+    const d = prop(L, 'dust', '<b></b><b></b><b></b><b></b><b></b>'); ft.props.push(d); d.style.left = cx + 'px'; d.style.setProperty('--ds', k.toFixed(2));
+    pose(a, 'brawl'); pose(b, 'brawl'); play('gong');
+    const rounds = 6 + Math.floor(Math.random() * 3), pukeAt = Math.random() < .55 ? 2 + Math.floor(Math.random() * 3) : -1;
+    for (let i = 0; i < rounds; i++) {
+      const px = cx + (Math.random() * 150 - 75) * k, py = (90 + Math.random() * 120) * k;
+      if (i === pukeAt) { play('puke'); pow(L, px, py, 'БУЕ!'); gore(L, cx, 120 * k, 9, k, 'green'); splat(L, cx + (Math.random() * 80 - 40) * k); }
+      else { play(i % 3 === 2 ? 'ouch' : 'punch'); pow(L, px, py, pick(POW)); gore(L, cx, (100 + Math.random() * 50) * k, 4 + Math.floor(Math.random() * 4), k); }
+      if (i % 2) splat(L, cx + (Math.random() * 160 - 80) * k, 'blood');
+      if (!await wait(ft, 330)) return;
+    }
+    const [win, lose] = Math.random() < .5 ? [a, b] : [b, a];
+    d.remove(); pose(win); ft.win = win; ft.lose = lose; bruise(lose); if (Math.random() < .6) bruise(win);
+    play('punch'); gore(L, lose.x + 60, 150 * k, 10, k); lose.bleed = true; lose.sick = Math.random() < .6;
+    knock(lose, (lose === a ? -1 : 1) * (240 + Math.random() * 260), 520 + Math.random() * 220, pick(SAYS.lose));
+    say(win, pick(SAYS.win), 2400); await wait(ft, 1700);
+  };
+  const FIGHTS = {
+    brawl: async ft => {
+      pair(ft); say(ft.a, pick(SAYS.b1), 1200); play('yell'); if (!await wait(ft, 1000)) return;
+      say(ft.b, pick(SAYS.b2), 1000); if (!await wait(ft, 850)) return;
+      await scrap(ft);
+    },
+    tug: async ft => {
+      const L = ft.L, cx = pair(ft), { a, b } = ft, k = sc(a), bt = prop(L, 'bottle', BOTTLE); ft.props.push(bt);
+      const at = (off, r, y) => put(bt, cx - 13 + off * k, (y || 82) * k, r, k);
+      at(0, 0); say(a, pick(SAYS.t1), 1000); if (!await wait(ft, 750)) return;
+      say(b, pick(SAYS.t2), 1000); if (!await wait(ft, 650)) return;
+      const n = 6 + Math.floor(Math.random() * 6);
+      for (let i = 0; i < n; i++) {
+        const ap = i % 2 === 0; pose(ap ? a : b, 'pull'); pose(ap ? b : a, 'lunge'); at(ap ? -20 : 20, ap ? -22 : 22); play('tick');
+        if (i === 3) { say(ap ? b : a, pick(SAYS.t3), 900); play('yell'); }
+        if (!await wait(ft, 300)) return;
+      }
+      if (Math.random() < .4) {
+        pose(a, 'recoil'); pose(b, 'recoil'); bt.style.transitionDuration = '.5s'; at(0, 540, 300); play('whistle'); if (!await wait(ft, 520)) return;
+        at(0, 900, 6); if (!await wait(ft, 480)) return;
+        bt.remove(); play('glass'); pow(L, cx, 60 * k, 'ДЗЕНЬ!'); splat(L, cx, 'beer');
+        pose(a); pose(b); say(a, pick(SAYS.sm), 1200); say(b, pick(SAYS.sm), 1200); if (!await wait(ft, 1300)) return;
+        say(a, 'То ти винен!', 900); say(b, 'Нє, ти, курва!', 900); play('yell'); if (!await wait(ft, 800)) return;
+        await scrap(ft);
+      } else {
+        const [win, lose] = n % 2 ? [a, b] : [b, a]; ft.win = win; ft.lose = lose;
+        pose(lose, 'down'); play('thud'); say(lose, pick(SAYS.tl), 2200);
+        pose(win, 'drink'); put(bt, win.x + 47 + win.dir * 30 * k, 150 * k, -win.dir * 125, k); say(win, pick(SAYS.tw), 2000); play('pour', .7);
+        if (!await wait(ft, 2100)) return; play('burp');
+        if (Math.random() < .5) { pose(win); spew(win, 'Тепла була, курва… Буе'); if (!await wait(ft, 1200)) return; }
+      }
+    },
+    slap: async ft => {
+      const L = ft.L; pair(ft); const { a, b } = ft, k = sc(a);
+      say(a, pick(SAYS.s1), 1200); if (!await wait(ft, 1000)) return;
+      let att = b, def = a; const n = 3 + Math.floor(Math.random() * 4), pukeAt = Math.random() < .35 ? 1 + Math.floor(Math.random() * 2) : -1;
+      for (let i = 0; i < n; i++) {
+        pose(att, 'lunge'); pose(def, 'recoil'); play('slap'); pow(L, def.x + 60, 185 * k, pick(['ЛЯСЬ!', 'ПЛЯСЬ!', 'ЛУСЬ!', 'НА!'])); gore(L, def.x + 60, 150 * k, 3, k);
+        if (i > 1) bruise(def);
+        if (!await wait(ft, 270)) return; pose(att); pose(def); if (!await wait(ft, 230)) return;
+        if (i === pukeAt) { pose(def, 'lunge'); spew(def, 'Буе…'); gore(L, att.x + 60, 120 * k, 7, k, 'green'); if (!await wait(ft, 900)) return; say(att, pick(SAYS.slime), 1300); pose(def); if (!await wait(ft, 900)) return; }
+        [att, def] = [def, att];
+      }
+      if (Math.random() < .4) {
+        pose(a, 'hug'); pose(b, 'hug'); ft.peace = true; say(a, pick(SAYS.hug1), 1400); if (!await wait(ft, 1300)) return;
+        say(b, pick(SAYS.hug2), 1700); pow(L, (a.x + b.x) / 2 + 60, 200 * k, '♥'); play('clink'); if (!await wait(ft, 1700)) return;
+        const d = pick([1, -1]); face(a, d); face(b, d);
+      } else {
+        pose(att, 'lunge'); play('punch'); play('ouch'); pow(L, def.x + 60, 190 * k, 'ХРЯСЬ!'); gore(L, def.x + 60, 150 * k, 10, k); ft.win = att; ft.lose = def; bruise(def); def.bleed = true; def.sick = Math.random() < .4;
+        knock(def, (def === a ? -1 : 1) * (280 + Math.random() * 200), 500 + Math.random() * 160, pick(SAYS.lose));
+        if (!await wait(ft, 350)) return; pose(att); say(att, pick(SAYS.win), 2200); await wait(ft, 1400);
+      }
+    },
+    steal: async ft => {
+      const L = ft.L; pair(ft); const { a, b } = ft, k = sc(a), [th, vi] = Math.random() < .5 ? [a, b] : [b, a], bt = prop(L, 'bottle fast', BOTTLE); ft.props.push(bt);
+      put(bt, vi.x + 47 + vi.dir * 34 * k, 80 * k, 0, k); if (!await wait(ft, 500)) return;
+      pose(th, 'lunge'); if (!await wait(ft, 220)) return;
+      ft.carry = { p: bt, w: th }; pose(th, 'run'); face(th, -th.dir); th.mv = th.dir * 290; say(th, pick(SAYS.th), 1500); play('whistle');
+      if (!await wait(ft, 420)) return; pose(vi, 'run'); vi.chase = th; say(vi, pick(SAYS.vi), 1500); play('yell');
+      let caught = false; const T = 2600 + Math.random() * 2200;
+      for (let t = 0; t < T; t += 90) { if (!await wait(ft, 90)) return; if (t > 500 && Math.abs(th.x - vi.x) < 62 * k) { caught = true; break; } }
+      if (caught) { ft.carry = null; bt.remove(); play('glass'); pow(L, th.x + 60, 150 * k, 'ДЗЕНЬ!'); splat(L, th.x + 60, 'beer'); await scrap(ft); }
+      else {
+        th.mv = 0; vi.chase = null; vi.mv = 0; ft.carry = null; ft.win = th; ft.lose = vi; pose(vi); pose(th, 'drink');
+        put(bt, th.x + 47 + th.dir * 30 * k, 150 * k, -th.dir * 125, k); say(th, pick(SAYS.tw), 1900); say(vi, pick(SAYS.tl), 1900); play('pour', .6);
+        if (!await wait(ft, 2000)) return; play('burp');
+      }
+    }
+  };
+  const startFight = (a, b, kind, done) => {
+    const L = a.L, ft = { a, b, L, props: [], dead: false, done };
+    a.fight = b.fight = L.fight = ft; a.st = b.st = 'busy'; a.mv = b.mv = 0;
+    (async () => {
+      if (Math.abs(a.x - b.x) > 110 * sc(a)) {
+        pose(a, 'run'); pose(b, 'run'); a.chase = b; b.chase = a;
+        for (let t = 0; t < 7000 && Math.abs(a.x - b.x) > 100 * sc(a); t += 80) if (!await wait(ft, 80)) return;
+      }
+      await FIGHTS[kind || pick(Object.keys(FIGHTS))](ft);
+    })().then(() => endFight(ft));
+  };
+
+  const tickLane = (L, dt, now) => {
+    for (const w of L.ws) {
+      const k = sc(w);
+      if (w.st === 'walk') {
+        w.x += w.dir * w.sp * dt;
+        if (w.x < L.x0) { w.x = L.x0; face(w, 1); } else if (w.x > L.x1) { w.x = L.x1; face(w, -1); } else if (Math.random() < dt * .04) face(w, -w.dir);
+      } else if (w.st === 'busy') {
+        if (w.chase) { const d = w.chase.x - w.x; w.mv = Math.abs(d) < 40 * k ? 0 : Math.sign(d) * 255; }
+        if (w.mv) { face(w, Math.sign(w.mv)); w.x += w.mv * dt; if (w.x < L.x0 || w.x > L.x1) { w.x = clamp(w.x, L.x0, L.x1); if (!w.chase) w.mv = -w.mv; } }
+      } else if (w.st === 'held') {
+        const tv = w.g && now - w.g.pt < 90 ? w.vx : 0;
+        w.sw += (clamp(tv * .045, -48, 48) - w.sw) * Math.min(1, dt * 9); w.el.style.setProperty('--sw', w.sw.toFixed(1) + 'deg');
+      } else if (w.st === 'fly') {
+        w.vy -= 1900 * dt; w.x += w.vx * dt; w.y += w.vy * dt; w.rot += w.spin * dt;
+        if (w.x < L.x0 || w.x > L.x1) { w.x = clamp(w.x, L.x0, L.x1); w.vx *= -.55; w.spin *= -.6; play('thud'); pow(L, w.x + 60, w.y + 120 * k, 'БАМ!'); }
+        if (w.bowl > 0 && w.y < 130 * k && Math.hypot(w.vx, w.vy) > 260) for (const o of L.ws) {
+          if (o === w || (o.st !== 'walk' && o.st !== 'busy' && o.st !== 'down') || Math.abs(o.x - w.x) > 56 * k) continue;
+          if (o.fight) { o.fight.broken = true; endFight(o.fight); }
+          knock(o, w.vx * .55 + Math.sign(w.vx || 1) * 140, 380 + Math.random() * 240, pick(SAYS.hit)); o.bowl = w.bowl - 1; o.bleed = true; bruise(o);
+          pow(L, o.x + 60, 170 * k, pick(POW)); gore(L, o.x + 60, 140 * k, 8, k); play('punch'); play('ouch'); w.vx *= .45; break;
+        }
+        if (w.y <= 0 && w.vy < 0) {
+          w.y = 0;
+          if (w.vy < -480) { w.vy *= -.4; w.vx *= .6; w.spin *= .5; play('thud'); if (w.bleed) { splat(L, w.x + 60, 'blood'); gore(L, w.x + 60, 30 * k, 4, k); } }
+          else {
+            w.st = 'down'; w.t = now + 1300 + Math.random() * 900; w.rot = 0; w.bowl = 0; pose(w, 'down'); play('thud');
+            if (w.bleed) { splat(L, w.x + 60 - w.dir * 50 * k, 'blood'); w.bleed = false; }
+            if (w.after) say(w, w.after, 1800); w.after = null;
+          }
+        }
+      } else if (w.st === 'down' && now > w.t) {
+        w.st = 'walk'; pose(w); w.cd = now + 3500;
+        if (w.sick) { w.sick = false; spew(w, pick(SAYS.sick)); }
+      }
+      draw(w);
+    }
+    const c = L.fight && L.fight.carry; if (c) put(c.p, c.w.x + 47 + c.w.dir * 26 * sc(c.w), 172 * sc(c.w) + c.w.y, c.w.dir * 18, sc(c.w));
+    if (!L.fight && now > L.next) outer: for (let i = 0; i < L.ws.length; i++) for (let j = i + 1; j < L.ws.length; j++) {
+      const a = L.ws[i], b = L.ws[j];
+      if (a.st !== 'walk' || b.st !== 'walk' || now < a.cd || now < b.cd || Math.abs(a.x - b.x) > 80 * sc(a)) continue;
+      if (Math.random() < .6) startFight(a, b); else a.cd = b.cd = now + 2600;
+      break outer;
+    }
+  };
+  let lastT = performance.now();
+  const engine = now => {
+    const dt = Math.min(.05, Math.max(0, (now - lastT) / 1000)); lastT = now;
+    for (const L of lanes) if (L.vis || L.fight) tickLane(L, dt, now);
+    requestAnimationFrame(engine);
+  };
+
+  const grab = (w, e) => {
+    if (e.button) return; e.preventDefault();
+    if (w.fight) { const ft = w.fight, o = ft.a === w ? ft.b : ft.a; ft.broken = true; endFight(ft); say(o, pick(SAYS.bye), 1800); }
+    const r = w.L.el.getBoundingClientRect();
+    w.st = 'held'; w.rot = 0; w.spin = 0; w.vx = w.vy = 0; w.sw = 0; pose(w, 'held'); w.el.classList.add('grabbed');
+    w.g = { id: e.pointerId, ox: e.clientX - r.left - w.x, oy: r.bottom - e.clientY - w.y, lx: e.clientX, ly: e.clientY, pt: performance.now(), moved: 0, rev: [], ld: 0, said: false };
+    try { w.el.setPointerCapture(e.pointerId); } catch (err) {}
+    $$('.lane-hint').forEach(h => h.remove());
+  };
+  const drag = (w, e) => {
+    const g = w.g; if (!g || e.pointerId !== g.id) return;
+    const L = w.L, r = L.el.getBoundingClientRect(), now = performance.now(), dt = Math.max(.004, (now - g.pt) / 1000), dx = e.clientX - g.lx, dy = e.clientY - g.ly;
+    w.x = clamp(e.clientX - r.left - g.ox, L.x0, L.x1); w.y = clamp(r.bottom - e.clientY - g.oy, 0, L.top);
+    w.vx = w.vx * .55 + dx / dt * .45; w.vy = w.vy * .55 - dy / dt * .45; g.moved += Math.abs(dx) + Math.abs(dy);
+    if (g.moved > 10 && !g.said) { g.said = true; say(w, pick(SAYS.held), 1700); play('yell'); }
+    if (Math.abs(dx) > 4) {
+      const d = Math.sign(dx);
+      if (g.ld && d !== g.ld) { g.rev.push(now); while (g.rev[0] < now - 1300) g.rev.shift(); if (g.rev.length >= 6 && now > (w.pukeT || 0)) { w.pukeT = now + 2600; g.rev.length = 0; spew(w); } }
+      g.ld = d;
+    }
+    g.lx = e.clientX; g.ly = e.clientY; g.pt = now;
+  };
+  const drop = (w, e, cancel) => {
+    const g = w.g; if (!g || e.pointerId !== g.id) return; w.g = null; w.el.classList.remove('grabbed');
+    const now = performance.now();
+    if (g.moved < 10) { say(w, WSAY[w.key](), 2600); play(w.puker ? 'puke' : 'burp'); }
+    if (cancel || now - g.pt > 110) w.vx = w.vy = 0;
+    w.vx = clamp(w.vx, -1600, 1600); w.vy = clamp(w.vy, -1200, 1800);
+    if (w.y < 6 && Math.hypot(w.vx, w.vy) < 160) { w.y = 0; w.st = 'walk'; pose(w); w.cd = now + 2500; return; }
+    w.st = 'fly'; w.bowl = 2; w.spin = clamp(w.vx * .8, -900, 900); w.after = pick(SAYS.land); w.el.style.setProperty('--sw', '0deg');
+    if (Math.hypot(w.vx, w.vy) > 800) play('whistle');
+  };
+  const laneSize = L => { L.m = innerWidth < 860 ? .7 : 1; L.w = L.el.clientWidth; L.x0 = -30; L.x1 = Math.max(60, L.w - 90); L.top = clamp(L.el.parentElement.offsetHeight - 330, 220, 900); };
+  if (!reduce.matches) {
+    $$('.lane').forEach(el => {
+      const L = { el, ws: [], vis: false, fight: null, next: performance.now() + 2500 }; laneSize(L);
+      let specs = LANES[el.dataset.lane] || []; if (innerWidth < 700) specs = specs.slice(0, el.dataset.lane === 'ihry' ? 4 : 3);
+      specs.forEach((spec, i) => {
+        const wel = mkWalker(spec), w = { el: wel, L, say: $('.w-say', wel), key: wel.dataset.who, puker: wel.classList.contains('puker'), s: 1.2 + Math.random() * .3, sp: 34 + Math.random() * 50, x: L.x0 + (L.x1 - L.x0) * (i + .2 + Math.random() * .6) / specs.length, y: 0, vx: 0, vy: 0, rot: 0, spin: 0, sw: 0, mv: 0, st: 'walk', cd: 0, bowl: 0 };
+        face(w, Math.random() < .5 ? 1 : -1); L.ws.push(w); el.append(wel); draw(w);
+        wel.addEventListener('pointerdown', e => grab(w, e)); wel.addEventListener('pointermove', e => drag(w, e));
+        wel.addEventListener('pointerup', e => drop(w, e)); wel.addEventListener('pointercancel', e => drop(w, e, true));
+        wel.addEventListener('dragstart', e => e.preventDefault());
+      });
+      if (el.dataset.lane === 'hero') { const h = document.createElement('span'); h.className = 'lane-hint'; h.textContent = 'Цих можна хапати, трясти й кидати'; el.append(h); }
+      lanes.push(L); new IntersectionObserver(en => { L.vis = en[0].isIntersecting; }, { rootMargin: '120px' }).observe(el);
+    });
+    addEventListener('resize', () => lanes.forEach(laneSize));
+    requestAnimationFrame(engine);
+  }
 
   /* Портали: з них хтось визирає */
   const PFACES = ['AH', 'MY', 'S', 'AG', 'MB', 'K', 'T', 'AY', 'SH', 'N'];
@@ -1386,8 +1698,8 @@ body.morning .fizz,body.sobered .fizz{display:none}
     const h = $('.w-head', p), im = $('img', h); h.style.animationDelay = (-i * 1.7) + 's';
     h.addEventListener('animationiteration', () => { im.src = 'img/' + F[pick(PFACES)] + '.jpg'; });
   });
-  const rickSpot = $('#rickSpot'), rick = mkWalker('AH lab puke', 0, 1);
-  rick.classList.remove('rev'); rick.classList.add('still'); rick.style.cssText = ''; rickSpot.prepend(rick);
+  const rickSpot = $('#rickSpot'), rick = mkWalker('AH lab puke'); rick.classList.add('still'); rickSpot.prepend(rick);
+  rick.addEventListener('click', () => { $('.w-say', rick).textContent = WSAY.a(); rick.classList.add('talk'); clearTimeout(rick._t); rick._t = setTimeout(() => rick.classList.remove('talk'), 2600); play('puke'); });
 
   /* Бульбашки */
   if (!reduce.matches) {
@@ -1476,50 +1788,24 @@ body.morning .fizz,body.sobered .fizz{display:none}
     e.currentTarget.textContent = ++whoN % 6 === 0 ? 'Ще, курва, ще' : 'Наступне питання'; play('pop');
   });
 
-  const PLAYERS = ['Андрій', 'Назар', 'Міша', 'Роман', 'Славік', 'Назар в окулярах', 'Третяк', 'Юра'];
-  const lock = $('#lock'), lockBtn = $('#lockBtn'), lockSay = $('#lockSay'), lockScore = $('#lockScore'), lockWho = $('#lockWho'), shameBody = $('#shame tbody');
-  let player = PLAYERS[0], lk = null, shame = [];
-  try { shame = JSON.parse(localStorage.getItem('lenta-shame') || '[]'); } catch (e) { shame = []; }
-  PLAYERS.forEach((p, i) => {
-    const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = p; c.setAttribute('aria-pressed', !i);
-    c.addEventListener('click', () => { player = p; $$('.chip', lockWho).forEach(x => x.setAttribute('aria-pressed', x === c)); });
-    lockWho.append(c);
+  try { localStorage.removeItem('lenta-shame'); } catch (e) {}
+  const arenaOut = $('#arenaOut');
+  $('#arenaBtn').addEventListener('click', () => {
+    const L = lanes.find(l => l.el.dataset.lane === 'ihry');
+    if (!L) { arenaOut.textContent = 'У тебе вимкнені анімації, тож бійці сплять. Бийтеся самі.'; return; }
+    if (L.fight) { arenaOut.textContent = 'Та вже пиздяться, курва. Дочекайся гонга.'; return; }
+    const free = L.ws.filter(w => w.st === 'walk');
+    if (free.length < 2) { arenaOut.textContent = 'Бійці ще лежать. Дай їм хвильку, шляк би їх трафив.'; return; }
+    const a = free.splice(Math.floor(Math.random() * free.length), 1)[0], b = pick(free);
+    arenaOut.textContent = 'Бʼються ' + NAME[a.key] + ' і ' + NAME[b.key] + '. Ставки зроблено, руками не лізти.'; play('gong');
+    L.el.scrollIntoView({ block: 'end', behavior: 'smooth' });
+    startFight(a, b, null, ft => {
+      arenaOut.textContent = ft.broken ? 'Бій зірвано. Хто ліз руками — пʼє штрафну.'
+        : ft.peace ? 'Помирились, падлюки. Ставки згоріли — пʼють усі.'
+        : ft.lose ? 'Програв ' + NAME[ft.lose.key] + '. Хто на нього ставив — пʼє. ' + NAME[ft.win.key] + ' пригощає сам себе.'
+        : 'Нічия. Пʼють обидва табори.';
+    });
   });
-  const LVERD = ['Нуль з пʼяти. Спиш під дверима, шляк би тебе трафив.', 'Раз попав. Двері подряпані, сусіди вже дзвонять у поліцію.', 'Два з пʼяти. Замок цілий, гідність — ні.', 'Три з пʼяти. Зайшов, але жінка вже не спить і все чула.', 'Чотири з пʼяти. Підозріло тверезий. Налийте йому, курва.', 'Пʼять з пʼяти. Або не пив, або відьмак. Штрафну йому!'];
-  const drawShame = () => {
-    shameBody.innerHTML = '';
-    if (!shame.length) { shameBody.innerHTML = '<tr><td>Ще ніхто не пробував. Сцикуни.</td><td></td></tr>'; return; }
-    [...shame].sort((a, b) => b.h - a.h).slice(0, 10).forEach(r => { const tr = document.createElement('tr'), a = document.createElement('td'), b = document.createElement('td'); a.textContent = r.n; b.textContent = r.h + ' з 5'; tr.append(a, b); shameBody.append(tr); });
-  };
-  drawShame();
-  $('#shameReset').addEventListener('click', () => { shame = []; try { localStorage.removeItem('lenta-shame'); } catch (e) {} drawShame(); });
-  const newRound = () => { lk.zw = 24 - lk.round * 3.2; lk.zl = 6 + Math.random() * (88 - lk.zw); lk.speed = 1.5 + lk.round * .55; lock.style.setProperty('--zw', lk.zw + '%'); lock.style.setProperty('--zl', lk.zl + '%'); lockScore.textContent = 'Спроба ' + (lk.round + 1) + ' з 5'; };
-  const lockLoop = now => {
-    if (!lk) return;
-    lk.ph += (now - lk.last) / 1000 * lk.speed * (1 + .35 * Math.sin(now / 370)); lk.last = now;
-    lk.x = 50 + 48 * Math.sin(lk.ph); lock.style.setProperty('--kx', lk.x.toFixed(2) + '%');
-    requestAnimationFrame(lockLoop);
-  };
-  const stab = () => {
-    if (!lk) return;
-    const hit = lk.x >= lk.zl && lk.x <= lk.zl + lk.zw;
-    if (hit) { lk.hits++; play('clink'); lockSay.textContent = pick(['Попав! Аж сам здивувався.', 'Є! Замок у шоці.', 'Влучив. Сусіди аплодують.']); }
-    else { play('burp'); lockSay.textContent = pick(['Мимо. Подряпав двері, лайдаку.', 'То не замок, то дзвінок сусідки.', 'Мимо, холєра ясна.', 'Ключ упав. Шукай тепер рачки.']); }
-    lk.round++;
-    if (lk.round < 5) { newRound(); return; }
-    const h = lk.hits; lk = null;
-    lockSay.textContent = player + ': ' + LVERD[h]; lockScore.textContent = 'Влучив ' + h + ' з 5'; lockBtn.textContent = 'Ще раз';
-    shame.push({ n: player, h }); try { localStorage.setItem('lenta-shame', JSON.stringify(shame.slice(-40))); } catch (e) {}
-    drawShame();
-  };
-  lockBtn.addEventListener('click', () => {
-    if (lk) { stab(); return; }
-    lk = { round: 0, hits: 0, ph: Math.random() * 6, last: performance.now(), x: 0 }; newRound();
-    lockBtn.textContent = 'Встромити ключ'; lockSay.textContent = player + ' під дверима. Руки трясуться.';
-    requestAnimationFrame(lockLoop);
-  });
-  lock.addEventListener('click', () => { if (lk) stab(); });
-  lock.addEventListener('keydown', e => { if (lk && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); stab(); } });
 
   /* ================= Фендер ================= */
   const OPEN = [82.41, 110, 146.83, 196, 246.94, 329.63], gsay = $('#gsay'), gstrs = $$('.gstr'), gplay = $('#gplay');
