@@ -202,7 +202,7 @@ dialog::backdrop{background:rgba(26,11,5,.82)}
   const addPlayer = (k, bot, conn) => {
     let p = P[k];
     if (!p) {
-      p = P[k] = { k, c: CH[k], dir: 1, ax: 1, ay: 0, frags: 0, deaths: 0, ix: 0, iy: 0, ia: 0, wantS: false, walk: 0, thr: 0, bt: 0, bs: 1, bw: 320, wx: 0, wy: 0, wt: 0, wrapCol: '#fff' };
+      p = P[k] = { k, c: CH[k], dir: 1, ax: 1, ay: 0, frags: 0, deaths: 0, ix: 0, iy: 0, ia: 0, wantS: false, walk: 0, thr: 0, say: '', sayT: 0, chat: rnd(6, 20), bt: 0, bs: 1, bw: 320, wx: 0, wy: 0, wt: 0, wrapCol: '#fff' };
       fresh(p); dropIn0(p); S.fall(); S.join();
       PL = CH_ORDER.map(x => P[x]).filter(Boolean);
     }
@@ -238,7 +238,7 @@ dialog::backdrop{background:rgba(26,11,5,.82)}
       p.ko = true; p.deaths++; p.hp = 0;
       launch(p, kx * 620 + rnd(-80, 80), ky * 420, 1150, (kx < 0 ? -1 : 1) * rnd(14, 22));
       gore(p.x, p.y, 90, 26, kx, ky); S.ko(); shake = .35; tell(p, { t: 'dead' });
-      if (by && by !== p) { by.frags++; feed(by.c.n + ' ' + pick(['завалив', 'вгатив', 'розмазав', 'вирубив']) + ' ' + p.c.acc + '. ' + p.c.n + ' п’є!'); }
+      if (by && by !== p) { by.frags++; if (by.bot && Math.random() < .5) speak(by, 'p'); feed(by.c.n + ' ' + pick(['завалив', 'вгатив', 'розмазав', 'вирубив']) + ' ' + p.c.acc + '. ' + p.c.n + ' п’є!'); }
       else feed(p.c.acc + ' ' + pick(['прибило', 'розмазало', 'накрило']) + '. ' + p.c.n + ' п’є!');
       renderScore();
     } else if (!soft && p.st === 'ok') {
@@ -246,6 +246,19 @@ dialog::backdrop{background:rgba(26,11,5,.82)}
       else { p.px += kx * 520; p.py += ky * 520; }
     }
     return true;
+  };
+
+  /* ================= Репліки ================= */
+  const VOXA = {}; let talking = 0;
+  const speak = (p, c) => {
+    const set = window.VOX && VOX[p.k] && VOX[p.k][c], now = performance.now(); if (!set || p.st === 'dead' || now - (p.voxAt || 0) < 1400) return;
+    p.voxAt = now; p.vi = p.vi || {}; const i = p.vi[c] = ((p.vi[c] == null ? Math.floor(Math.random() * set.length) : p.vi[c] + 1)) % set.length;
+    p.say = set[i]; p.sayT = 2.8;
+    if (muted || talking >= 4) return;
+    const src = 'snd/' + p.k + '-' + c + (i + 1) + '.mp3', a = VOXA[src] || (VOXA[src] = new Audio(src));
+    try { a.currentTime = 0; } catch (e) {}
+    talking++; let freed = false; const free = () => { if (!freed) { freed = true; talking--; } };
+    a.onended = free; a.onerror = free; setTimeout(free, 6000); const pr = a.play(); if (pr && pr.catch) pr.catch(free);
   };
 
   /* ================= Кидки й суперсили ================= */
@@ -313,9 +326,10 @@ dialog::backdrop{background:rgba(26,11,5,.82)}
     const ix = dx * f - dy * p.bs * .7, iy = dy * f + dx * p.bs * .7, l = Math.hypot(ix, iy) || 1;
     p.ix = ix / l * .8; p.iy = iy / l * .8; p.ia = bd < 640 ? 1 : 0;
     if (p.cdS <= 0 && bd < 430 && Math.random() < dt * .35) p.wantS = true;
+    p.chat -= dt; if (p.chat <= 0) { p.chat = rnd(14, 30); speak(p, pick(['m', 'k', 'p'])); }
   };
   const upPlayer = (p, dt, now) => {
-    p.cdA -= dt; p.cdS -= dt; p.inv -= dt; p.slow -= dt; p.wrap -= dt; p.thr -= dt; p.frz -= dt; p.cream -= dt;
+    p.sayT -= dt; p.cdA -= dt; p.cdS -= dt; p.inv -= dt; p.slow -= dt; p.wrap -= dt; p.thr -= dt; p.frz -= dt; p.cream -= dt;
     if (!p.bot && !p.afk && now - p.seen > 5000) { p.afk = true; p.ix = p.iy = 0; p.ia = 0; renderLobby(); }
     if (p.burn > 0 && p.st !== 'dead') { p.burn -= dt; p.burnT -= dt; if (p.burnT <= 0) { p.burnT = .5; hurt(p, 2, 0, 0, P[p.burnBy], 'burn', true); } }
     if (p.st === 'fly') {
@@ -508,9 +522,22 @@ dialog::backdrop{background:rgba(26,11,5,.82)}
     const ty = p.y - p.z - 148 - (c.look === 'party' ? 24 : 0);
     label(p.x, ty, p.afk ? c.n + ' zzz' : c.n, INK, 17);
     g.fillStyle = INK; rr(p.x - 32, ty + 7, 64, 10, 5); g.fill(); g.fillStyle = p.hp > 35 ? '#3d8b5f' : RED; rr(p.x - 30, ty + 9, 60 * clamp(p.hp / 100, 0, 1), 6, 3); g.fill();
+    if (p.sayT > 0) bubbles.push([p, ty]);
   };
   const label = (x, y, txt, col, size) => { g.font = "400 " + size + "px 'Dela Gothic One',sans-serif"; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = size * .32; g.strokeStyle = col === INK ? FOAM : INK; g.strokeText(txt, x, y); g.fillStyle = col; g.fillText(txt, x, y); };
 
+  const bubbles = [];
+  const bubble = (p, ty) => {
+    g.font = "700 21px 'Golos Text',sans-serif"; g.textAlign = 'center';
+    const ws = p.say.split(' '), lines = []; let cur = '';
+    for (const w of ws) { const t = cur ? cur + ' ' + w : w; if (g.measureText(t).width > 250 && cur) { lines.push(cur); cur = w; } else cur = t; }
+    if (cur) lines.push(cur);
+    const bw = Math.max(...lines.map(l => g.measureText(l).width)) + 30, bh = lines.length * 25 + 18, x = clamp(p.x, bw / 2 + 8, W - bw / 2 - 8), y = Math.max(8, ty - 30 - bh);
+    g.globalAlpha = clamp(p.sayT * 3, 0, 1); g.lineWidth = 4; g.strokeStyle = INK; g.fillStyle = FOAM; g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(p.x - 10, y + bh - 2); g.lineTo(p.x, y + bh + 14); g.lineTo(p.x + 12, y + bh - 2); g.closePath(); fs();
+    rr(x - bw / 2, y, bw, bh, 12); fs(); g.fillStyle = FOAM; g.fillRect(p.x - 8, y + bh - 5, 18, 5);
+    g.fillStyle = INK; lines.forEach((l, i) => g.fillText(l, x, y + 28 + i * 25)); g.globalAlpha = 1;
+  };
   const draw = now => {
     g.setTransform(scale, 0, 0, scale, 0, 0);
     if (shake > 0) g.translate(rnd(-9, 9) * shake * 3, rnd(-9, 9) * shake * 3);
@@ -532,6 +559,7 @@ dialog::backdrop{background:rgba(26,11,5,.82)}
       else { const r = a[2]; g.fillStyle = 'rgba(26,11,5,.25)'; g.beginPath(); g.ellipse(r.x, r.y, 38, 11, 0, 0, 6.3); g.fill(); g.save(); g.translate(r.x, r.y - 36); g.scale(.75, .75); g.rotate(r.rot); g.lineWidth = 5; g.strokeStyle = INK; g.fillStyle = '#b9bec7'; circ(0, 0, 48); fs(); g.fillStyle = '#FFB300'; circ(0, 0, 13); fs(); g.beginPath(); g.moveTo(-48, 0); g.lineTo(-20, 0); g.moveTo(20, 0); g.lineTo(48, 0); g.moveTo(0, -48); g.lineTo(0, -20); g.moveTo(0, 20); g.lineTo(0, 48); g.stroke(); g.restore(); }
     }
     for (const a of parts) { g.fillStyle = a.col; circ(a.x, a.y - a.z, a.r); g.fill(); }
+    for (const b of bubbles) bubble(b[0], b[1]); bubbles.length = 0;
     for (const r of rings) { const k = r.t / .42; g.strokeStyle = 'rgba(255,244,214,' + (1 - k) + ')'; g.lineWidth = 16 * (1 - k) + 3; g.beginPath(); g.ellipse(r.x, r.y - 30, 300 * k, 300 * k * .6, 0, 0, 6.3); g.stroke(); }
     for (const b of bolts) { g.strokeStyle = b.t % .08 < .04 ? '#fff' : '#6ec3ff'; g.lineWidth = 7; g.lineJoin = 'miter'; g.beginPath(); g.moveTo(b.x1, b.y1); for (let i = 1; i < 6; i++) g.lineTo(b.x1 + (b.x2 - b.x1) * i / 6 + rnd(-22, 22), b.y1 + (b.y2 - b.y1) * i / 6 + rnd(-22, 22)); g.lineTo(b.x2, b.y2); g.stroke(); }
     for (const b of beams) { const k = 1 - b.t / .42; g.lineCap = 'round'; g.strokeStyle = 'rgba(215,38,30,' + k + ')'; g.lineWidth = 26 * k + 4; g.beginPath(); g.moveTo(b.x + b.ax * 30, b.y + b.ay * 22); g.lineTo(b.x + b.ax * 1150, b.y + b.ay * 1150); g.stroke(); g.strokeStyle = 'rgba(255,255,255,' + k + ')'; g.lineWidth = 9 * k + 1; g.stroke(); }
@@ -605,6 +633,7 @@ dialog::backdrop{background:rgba(26,11,5,.82)}
     p.seen = performance.now(); if (p.afk) { p.afk = false; renderLobby(); }
     if (d.t === 'i') { p.ix = clamp(+d.x || 0, -1, 1); p.iy = clamp(+d.y || 0, -1, 1); p.ia = d.a ? 1 : 0; }
     else if (d.t === 's') p.wantS = true;
+    else if (d.t === 'v' && (d.c === 'm' || d.c === 'k' || d.c === 'p')) speak(p, d.c);
   };
   const onConn = c => {
     c.on('data', d => handle(c, d));
@@ -673,7 +702,7 @@ dialog::backdrop{background:rgba(26,11,5,.82)}
   };
   setInterval(sync, 200);
   layout(); renderLobby(); requestAnimationFrame(frame);
-  window.__bij = { P, get PL() { return PL; }, get phase() { return phase; }, get room() { return room; }, get peer() { return peer; }, get mqs() { return mqs.map(x => !!(x.c && x.c.open)); }, sim(sec) { const n = performance.now(); for (let i = 0; i < sec * 60; i++) tick(1 / 60, n); return { T: Math.round(T), lvl, obs: obs.length, drops: drops.length }; }, addPlayer, startMatch, shots, obs };
+  window.__bij = { speak, P, get PL() { return PL; }, get phase() { return phase; }, get room() { return room; }, get peer() { return peer; }, get mqs() { return mqs.map(x => !!(x.c && x.c.open)); }, sim(sec) { const n = performance.now(); for (let i = 0; i < sec * 60; i++) tick(1 / 60, n); return { T: Math.round(T), lvl, obs: obs.length, drops: drops.length }; }, addPlayer, startMatch, shots, obs };
 })();
 </script>
 </body>
