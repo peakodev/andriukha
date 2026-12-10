@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Андрюхо, з днюхою! — ресторан «Лєнта»</title>
+<meta name="description" content="П’ятниця, 11 грудня. День народження Андрія в ресторані «Лєнта». Гортай вниз — сторінка п’яніє разом з тобою.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://peakodev.github.io/andriukha/">
+<meta property="og:title" content="Андрюхо, з днюхою!">
+<meta property="og:description" content="П’ятниця, 11 грудня, ресторан «Лєнта». Гортай вниз — сторінка п’яніє разом з тобою.">
+<meta property="og:image" content="https://peakodev.github.io/andriukha/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;family=Dela+Gothic+One&amp;family=Golos+Text:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --amber:#FFB300; --amber-deep:#F08A00; --glass:#2B1208; --foam:#FFF4D6;
+  --label:#D7261E; --ribbon:#FF5C8A; --ink:#1A0B05;
+  --display:"Dela Gothic One","Arial Black",system-ui,sans-serif;
+  --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --hand:"Caveat","Bradley Hand",cursive;
+  --dvx:0;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--glass);color:var(--ink);font:400 1.125rem/1.55 var(--body);overflow-x:clip;-webkit-text-size-adjust:100%}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+ul{padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.on-dark :focus-visible{outline-color:var(--foam)}
+
+#stage{position:relative;will-change:transform}
+.wrap{width:min(1180px,100%);margin-inline:auto;padding-inline:clamp(1.1rem,4vw,2.5rem)}
+.band{position:relative;padding-block:clamp(4.5rem,11vw,9rem)}
+.on-dark{color:var(--foam)}
+
+/* Двоїться в очах: зсув залежить від промілє */
+.dv{text-shadow:calc(var(--dvx)*1px) calc(var(--dvx)*.35px) 0 rgba(215,38,30,.55),calc(var(--dvx)*-1px) 0 0 rgba(0,160,255,.45)}
+
+h2{font:400 clamp(2.3rem,6.6vw,5rem)/1 var(--display);letter-spacing:-.01em;text-wrap:balance}
+.note{max-width:34rem;margin-top:1.1rem;font-size:1.2rem}
+.when{display:inline-block;margin-bottom:1.4rem;padding:.25rem .8rem .3rem;background:var(--ink);color:var(--foam);font:600 1.5rem/1.1 var(--hand);transform:rotate(-2.5deg)}
+.on-dark .when{background:var(--amber);color:var(--ink)}
+.btn{display:inline-block;padding:.95rem 1.7rem 1.05rem;border:3px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--foam);font:400 1.15rem/1 var(--display);text-decoration:none;box-shadow:5px 6px 0 rgba(26,11,5,.35);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 8px 0 rgba(26,11,5,.35)}
+.btn:active{transform:translate(3px,4px);box-shadow:1px 1px 0 rgba(26,11,5,.35)}
+.btn-amber{background:var(--amber);color:var(--ink)}
+.btn[disabled]{opacity:.55;cursor:default;transform:none}
+
+/* Алкотестер */
+.hud{position:fixed;z-index:50;top:.7rem;right:.7rem;display:flex;align-items:center;gap:.6rem;padding:.45rem .55rem .45rem .7rem;border:3px solid var(--ink);border-radius:18px;background:var(--foam);color:var(--ink);box-shadow:4px 5px 0 rgba(26,11,5,.4)}
+.hud svg{width:30px;height:42px;flex:none}
+.hud-read{display:grid;line-height:1.1;min-width:8.6rem}
+.hud-read strong{font:400 1.35rem/1 var(--display)}
+.hud-read small{font:700 1.05rem/1 var(--body);margin-left:.15em}
+.hud-read span{font-size:.82rem;font-weight:500}
+.hud button{padding:.4rem .7rem;border:2px solid var(--ink);border-radius:999px;background:transparent;font-size:.8rem;font-weight:700;line-height:1.1}
+.hud button:hover{background:var(--ink);color:var(--foam)}
+
+/* 18:00 */
+.hero{background:var(--amber);padding-block:clamp(6rem,12vw,8rem) clamp(5rem,10vw,8rem);overflow:clip;min-height:100svh;display:grid;align-items:center}
+.hero::before,.hero::after{content:"";position:absolute;inset:-200px 0 0;pointer-events:none;background-repeat:repeat;animation:rise 14s linear infinite}
+.hero::before{background-image:radial-gradient(circle,rgba(255,244,214,.75) 0 5px,transparent 6px),radial-gradient(circle,rgba(255,244,214,.5) 0 9px,transparent 10px);background-size:190px 200px,310px 200px;background-position:20px 0,140px 90px}
+.hero::after{background-image:radial-gradient(circle,rgba(240,138,0,.7) 0 4px,transparent 5px),radial-gradient(circle,rgba(255,244,214,.6) 0 3px,transparent 4px);background-size:130px 200px,230px 200px;background-position:70px 40px,10px 130px;animation-duration:9s}
+@keyframes rise{to{transform:translateY(-200px)}}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,5vw,4rem);align-items:center}
+.hero-where{font-weight:700;font-size:1.05rem;max-width:26rem}
+.hero h1{margin-top:1rem;font:400 clamp(2.9rem,8.6vw,7.6rem)/.96 var(--display);letter-spacing:-.02em}
+.hero h1 span{display:block}
+.hero h1 .l2{margin-left:.6em}
+.hero h1 .l3{color:var(--label);transform:rotate(-4deg);transform-origin:left;display:inline-block;margin-top:.12em}
+.hero-lede{margin-top:1.6rem;max-width:30rem;font-size:1.25rem;font-weight:500}
+.hero-go{margin-top:2rem}
+.cap{position:relative;width:min(100%,430px);aspect-ratio:1;margin-inline:auto;transform:translate3d(calc(var(--mx,0)*-18px),calc(var(--my,0)*-14px),0)}
+.cap svg{position:absolute;inset:0;width:100%;height:100%}
+.cap-ring{transform-origin:50% 50%}
+.cap-face{position:absolute;inset:19%;border-radius:50%;overflow:hidden;border:6px solid var(--ink);background:var(--glass);animation:bob 3.2s ease-in-out infinite}
+.cap-face img{width:100%;height:100%;object-fit:cover}
+@keyframes bob{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+.floater{position:absolute;z-index:0;pointer-events:none;font:400 1rem/1 var(--display);color:var(--ink)}
+.floater svg{width:100%;height:auto;display:block}
+.f1{width:84px;left:29%;top:2.5%}.f2{width:60px;right:5%;top:16%}.f3{width:74px;left:27%;bottom:5%}.f4{width:48px;right:40%;top:24%}
+.banda::before{content:"";position:absolute;left:0;right:0;top:-1px;height:70px;pointer-events:none;background:radial-gradient(circle at 45px -8px,var(--amber) 42px,transparent 43px) 0 0/90px 70px repeat-x}
+
+/* 18:30 */
+.banda{background:var(--glass);padding-top:clamp(7rem,14vw,11rem)}
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(1.2rem,2.6vw,2.2rem);margin-top:clamp(2.5rem,6vw,4.5rem)}
+.card{grid-column:span 2;position:relative;display:flex;flex-direction:column;background:var(--foam);color:var(--ink);border:3px solid var(--ink);box-shadow:8px 10px 0 rgba(0,0,0,.45);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(var(--r,0deg));transition:transform .18s ease-out}
+.card:nth-child(4),.card:nth-child(5){grid-column:span 3}
+.card-photo{position:relative;aspect-ratio:4/3;overflow:hidden;border-bottom:3px solid var(--ink);background:var(--glass)}
+.card-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.stamp{position:absolute;right:.6rem;bottom:.6rem;padding:.2rem .6rem .28rem;background:var(--label);color:var(--foam);font:400 .8rem/1.1 var(--display);transform:rotate(-6deg)}
+.card-body{padding:1.1rem 1.2rem 1.35rem;display:flex;flex-direction:column;gap:.75rem;flex:1}
+.card h3{font:400 1.9rem/1 var(--display)}
+.card .role{font-weight:700;color:var(--label)}
+.card .bio{font-size:1.02rem;line-height:1.5}
+.meters{display:grid;gap:.4rem;margin-top:auto;padding-top:.5rem;font-size:.86rem;font-weight:700}
+.meters div{display:grid;grid-template-columns:8.2rem 1fr 2.6rem;align-items:center;gap:.5rem}
+.meters dd{height:.8rem;border:2px solid var(--ink);background:#fff;overflow:hidden}
+.meters dd i{display:block;height:100%;width:var(--v);background:var(--amber);border-right:2px solid var(--ink)}
+.meters b{font-weight:700;text-align:right}
+.nophoto{display:grid;place-items:center;background:repeating-linear-gradient(135deg,#3a1b0d 0 14px,var(--glass) 14px 28px)}
+.nophoto svg{width:46%;opacity:.9}
+.yura-zone{position:relative;height:4.2rem;margin-top:.3rem}
+.yura-btn{position:absolute;left:0;top:.4rem;padding:.6rem 1rem .7rem;border:3px solid var(--ink);border-radius:999px;background:var(--amber);font:400 .92rem/1 var(--display);white-space:nowrap;transition:left .16s,top .16s}
+.yura-say{font:600 1.35rem/1.15 var(--hand);min-height:1.6rem}
+
+/* 19:30 */
+.tosty{background:var(--label)}
+.tosty .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.bubble{position:relative;padding:clamp(1.4rem,3vw,2.2rem);background:var(--foam);color:var(--ink);border:3px solid var(--ink);border-radius:26px;box-shadow:8px 10px 0 rgba(26,11,5,.4);min-height:13.5rem;display:grid;align-content:center}
+.bubble::after{content:"";position:absolute;left:3rem;bottom:-27px;width:44px;height:27px;background:var(--foam);border:3px solid var(--ink);border-top:0;clip-path:polygon(0 0,100% 0,18% 100%)}
+.bubble p{font:400 clamp(1.25rem,2.5vw,1.75rem)/1.3 var(--display);text-wrap:pretty}
+.bubble.pop{animation:pop .28s ease-out}
+@keyframes pop{0%{transform:scale(.94) rotate(-1.5deg)}60%{transform:scale(1.03) rotate(1deg)}100%{transform:none}}
+.toast-row{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem;margin-top:3rem}
+.toast-count{font:600 1.6rem/1 var(--hand)}
+
+/* 21:00 */
+.dokazy{background:var(--foam);overflow:clip}
+.shots{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(2.6rem,5vw,4.2rem) clamp(1rem,2.6vw,2.4rem);margin-top:clamp(3rem,7vw,5rem);align-items:start}
+.shot{grid-column:span 3;transform:translate3d(0,var(--py,0px),0) rotate(var(--r,0deg));will-change:transform}
+.shot.tall{grid-column:span 2}
+.shot button{display:block;width:100%;padding:10px 10px 0;border:0;background:#fff;text-align:left;box-shadow:7px 9px 0 rgba(26,11,5,.28);cursor:zoom-in}
+.shot img{width:100%}
+.shot figcaption{display:block;padding:.6rem .2rem .9rem;font:600 1.45rem/1.15 var(--hand);color:var(--ink)}
+.scrawl{grid-column:span 2;align-self:center;font:600 2.2rem/1.1 var(--hand);color:var(--label);transform:rotate(-5deg)}
+dialog{max-width:min(94vw,1100px);padding:10px 10px 0;border:0;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(26,11,5,.86)}
+dialog img{max-height:78vh;width:auto;margin-inline:auto}
+dialog p{padding:.7rem .3rem 1rem;font:600 1.6rem/1.15 var(--hand)}
+
+/* 22:30 */
+.koleso{background:var(--amber)}
+.koleso .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.wheel-box{--size:min(78vw,440px);position:relative;width:var(--size);height:var(--size);margin-inline:auto}
+.wheel{position:absolute;inset:0;border-radius:50%;border:6px solid var(--ink);background:conic-gradient(var(--glass) 0 72deg,var(--foam) 0 144deg,var(--label) 0 216deg,var(--ribbon) 0 288deg,var(--amber-deep) 0);box-shadow:8px 10px 0 rgba(26,11,5,.35);transition:transform 4.2s cubic-bezier(.12,.72,.08,1)}
+.wheel span{position:absolute;left:50%;top:50%;font:400 clamp(1rem,3.6vw,1.35rem)/1 var(--display);transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--size)*-.3))}
+.wheel span:nth-child(1),.wheel span:nth-child(3){color:var(--foam)}
+.wheel-pin{position:absolute;left:50%;top:-16px;width:0;height:0;margin-left:-18px;border:18px solid transparent;border-top:34px solid var(--ink);z-index:2}
+.wheel-hub{position:absolute;left:50%;top:50%;width:18%;height:18%;margin:-9% 0 0 -9%;border-radius:50%;background:var(--ink);border:5px solid var(--foam)}
+.verdict{margin-top:1.6rem;min-height:6.5rem;font:400 clamp(1.15rem,2.2vw,1.5rem)/1.3 var(--display);max-width:28rem}
+.koleso .btn{margin-top:2rem}
+
+/* 00:00 */
+.vtecha{background:var(--glass)}
+.game-top{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;margin-top:2rem}
+.game-score{font:400 1.3rem/1 var(--display);color:var(--amber)}
+.arena{position:relative;height:clamp(320px,52vw,460px);margin-top:1.6rem;border:3px dashed rgba(255,244,214,.5);border-radius:22px;background:repeating-linear-gradient(0deg,transparent 0 46px,rgba(255,244,214,.05) 46px 48px);overflow:hidden;touch-action:manipulation}
+.runner{position:absolute;left:var(--x);top:var(--y);width:clamp(64px,13vw,96px);aspect-ratio:1;padding:0;border:4px solid var(--amber);border-radius:50%;overflow:hidden;background:var(--glass);transition:left .5s cubic-bezier(.3,.8,.3,1),top .5s cubic-bezier(.3,.8,.3,1),transform .2s}
+.runner img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.runner.q{display:grid;place-items:center;font:400 2.2rem/1 var(--display);color:var(--foam)}
+.runner.hit{transform:scale(0) rotate(200deg)}
+.quip{margin-top:1.1rem;min-height:2.2rem;font:600 1.7rem/1.15 var(--hand);color:var(--amber)}
+
+/* 02:00 */
+.vert{background:#12060F;overflow:clip;padding-bottom:0}
+.vert .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:start}
+.vert h2{color:var(--ribbon)}
+.vert-text{position:sticky;top:18vh;padding-bottom:8rem}
+.vert-text p+p{margin-top:1.1rem}
+.vert-art{position:relative}
+.vert-art>svg{width:100%;height:auto;display:block}
+.orbit{position:absolute;left:50%;top:0;width:86%;margin-left:-43%;aspect-ratio:1;animation:spin 11s linear infinite;pointer-events:none}
+.orbit svg{width:100%;height:100%}
+.orbit text{font:400 23px var(--display);fill:var(--amber);letter-spacing:.04em}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Субота */
+.ranok{background:#fff;color:#3b3b3b;font-size:1rem}
+.ranok .wrap{max-width:46rem}
+.ranok .when{background:#3b3b3b;color:#fff;transform:none;font:500 .95rem/1.2 var(--body);padding:.3rem .7rem}
+.ranok h2{font:500 clamp(1.8rem,4vw,2.6rem)/1.1 var(--body);letter-spacing:0;color:#222}
+.facts{margin-top:1.6rem;display:grid;gap:.7rem;max-width:36rem}
+.facts li{padding-left:1.2rem;position:relative}
+.facts li::before{content:"";position:absolute;left:0;top:.7em;width:.5rem;height:2px;background:#999}
+.water{margin-top:1.8rem;display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem}
+.water button{padding:.6rem 1.1rem;border:1px solid #999;border-radius:8px;background:#fff;color:#333}
+.letter{margin-top:clamp(4rem,9vw,7rem);padding:clamp(1.6rem,4vw,3rem);background:var(--amber);color:var(--ink);border:3px solid var(--ink);box-shadow:8px 10px 0 rgba(26,11,5,.3);transform:rotate(-1deg)}
+.letter h3{font:400 clamp(1.8rem,4.6vw,3rem)/1.02 var(--display)}
+.letter p{margin-top:1rem;font-size:1.2rem;font-weight:500;max-width:34rem}
+.letter .sign{font:600 1.9rem/1.1 var(--hand)}
+.cake{display:flex;flex-wrap:wrap;align-items:flex-end;gap:1.5rem 2rem;margin-top:1.8rem}
+.cake svg{width:150px;height:auto;flex:none}
+.flame{transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scaleY(.8) skewX(6deg)}}
+.blown .flame{display:none}
+.footer{margin-top:clamp(3rem,7vw,5rem);font-size:.92rem;color:#777}
+.footer a{color:inherit}
+.confetti{position:fixed;z-index:60;top:-24px;width:14px;height:14px;pointer-events:none}
+
+@media (max-width:860px){
+  .hero .wrap,.tosty .wrap,.koleso .wrap,.vert .wrap{grid-template-columns:1fr}
+  .cap{width:min(78vw,340px);order:-1}
+  .hero h1 .l2{margin-left:0}
+  .f1,.f3{display:none}
+  .card,.card:nth-child(4),.card:nth-child(5){grid-column:span 6}
+  .shot,.shot.tall,.scrawl{grid-column:span 6}
+  .shot.tall{max-width:80%;justify-self:center}
+  .vert-text{position:static;padding-bottom:1rem}
+  .hud{top:.5rem;right:.5rem;gap:.45rem;padding:.35rem .45rem .35rem .55rem}
+  .hud svg{width:24px;height:34px}
+  .hud-read{min-width:7.4rem}
+  .hud-read strong{font-size:1.1rem}
+  .hud-read span{font-size:.74rem}
+  .hud button{font-size:.72rem;padding:.35rem .55rem}
+  .meters div{grid-template-columns:7.4rem 1fr 2.4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero::before,.hero::after,.cap-face,.orbit,.flame{animation:none}
+  .wheel{transition-duration:.01s}
+}
+.sobered .hero::before,.sobered .hero::after,.sobered .cap-face,.sobered .orbit{animation-play-state:paused}
+</style>
+</head>
+<body>
+
+<aside class="hud" aria-label="Алкотестер сторінки">
+  <svg viewBox="0 0 40 56" aria-hidden="true">
+    <defs><clipPath id="gl"><path d="M6 4H34L30.5 52H9.5Z"/></clipPath></defs>
+    <g clip-path="url(#gl)">
+      <rect width="40" height="56" fill="#fff"/>
+      <rect id="hudBeer" x="0" y="52" width="40" height="0" fill="#FFB300"/>
+      <rect id="hudFoam" x="0" y="52" width="40" height="0" fill="#FFF4D6"/>
+    </g>
+    <path d="M6 4H34L30.5 52H9.5Z" fill="none" stroke="#1A0B05" stroke-width="3" stroke-linejoin="round"/>
+  </svg>
+  <div class="hud-read"><strong><span id="hudNum">0,0</span><small>‰</small></strong><span id="hudState">Тверезий, аж гидко</span></div>
+  <button type="button" id="soberBtn" aria-pressed="false">Протверезіти</button>
+</aside>
+
+<div id="stage">
+
+  <header class="band hero" data-p="0">
+    <div class="floater f1" data-par=".35"><svg viewBox="0 0 100 100"><path id="capShape" fill="#1A0B05"/><circle cx="50" cy="50" r="30" fill="#D7261E"/><text x="50" y="59" text-anchor="middle" font-size="26" fill="#FFF4D6" font-family="Dela Gothic One,Arial Black,sans-serif">0,5</text></svg></div>
+    <div class="floater f2" data-par=".6"><svg viewBox="0 0 100 100"><use href="#capShape"/><circle cx="50" cy="50" r="30" fill="#FFF4D6"/><text x="50" y="60" text-anchor="middle" font-size="28" fill="#1A0B05" font-family="Dela Gothic One,Arial Black,sans-serif">%</text></svg></div>
+    <div class="floater f3" data-par=".2"><svg viewBox="0 0 100 100"><use href="#capShape"/><circle cx="50" cy="50" r="30" fill="#FF5C8A"/><text x="50" y="60" text-anchor="middle" font-size="26" fill="#1A0B05" font-family="Dela Gothic One,Arial Black,sans-serif">ще</text></svg></div>
+    <div class="floater f4" data-par=".8"><svg viewBox="0 0 100 100"><use href="#capShape"/><circle cx="50" cy="50" r="30" fill="#F08A00"/></svg></div>
+
+    <div class="wrap">
+      <div>
+        <p class="hero-where">П’ятниця, 11 грудня. Офіс, він же ресторан «Лєнта».</p>
+        <h1 class="dv"><span>Андрюхо,</span><span class="l2">з днюхою,</span><span class="l3">курва!</span></h1>
+        <p class="hero-lede">Гортай вниз. Кожен екран — ще одна чарка, і сторінка п’яніє разом з тобою. Наприкінці буде або торт, або тазик. Найімовірніше — обидва.</p>
+        <p class="hero-go"><a class="btn" href="#banda">Наливай</a></p>
+      </div>
+      <div class="cap">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <g class="cap-ring" id="capRing">
+            <path id="capBig" fill="#1A0B05"/>
+            <circle cx="200" cy="200" r="168" fill="#FFF4D6"/>
+            <path id="rim" d="M200 200 m-142 0 a142 142 0 1 1 284 0 a142 142 0 1 1 -284 0" fill="none"/>
+            <text font-family="Dela Gothic One,Arial Black,sans-serif" font-size="25" fill="#1A0B05" letter-spacing="1.5"><textPath href="#rim">З ДНЮХОЮ, АНДРЮХО ★ ЛЄНТА ★ 11.12 ★ ПИТИ ДО ДНА ★</textPath></text>
+          </g>
+        </svg>
+        <div class="cap-face"><img src="img/face-andrii.jpg" width="230" height="230" alt="Андрій сміється за столом"></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="banda" class="band banda on-dark" data-p="0.5">
+    <div class="wrap">
+      <p class="when">18:30</p>
+      <h2 class="dv">Склад банди</h2>
+      <p class="note">Оперативна довідка на гостей. Писав тамада, поки був тверезий, — тобто дуже швидко.</p>
+
+      <ul class="cards">
+        <li class="card" style="--r:-1.6deg">
+          <div class="card-photo"><img src="img/andrii-card.jpg" width="350" height="550" loading="lazy" alt="Андрій з піднятим кулаком у барі"><span class="stamp">Іменинник</span></div>
+          <div class="card-body">
+            <h3>Андрій</h3>
+            <p class="role">Постачальник тортів</p>
+            <p class="bio">Рік возив торти іншим, сьогодні нарешті зжере свій. Винен лише в тому, що народився, — але саме через це ми всі завтра будемо в гавно.</p>
+            <dl class="meters">
+              <div><dt>Літраж</dt><dd><i style="--v:80%"></i></dd><b>80%</b></div>
+              <div><dt>Шанс лєнти</dt><dd><i style="--v:60%"></i></dd><b>60%</b></div>
+              <div><dt>Швидкість втечі</dt><dd><i style="--v:15%"></i></dd><b>15%</b></div>
+            </dl>
+          </div>
+        </li>
+        <li class="card" style="--r:1.2deg">
+          <div class="card-photo"><img src="img/face-nazar.jpg" width="360" height="360" loading="lazy" alt="Назар кричить у камеру"><span class="stamp">Тамада</span></div>
+          <div class="card-body">
+            <h3>Назар</h3>
+            <p class="role">Бухає за всіх</p>
+            <p class="bio">Не образно, а фізично: не допив — віддай Назару. Його тост триває довше, ніж твій випробувальний термін. Фото зроблено на третій годині одного з них.</p>
+            <dl class="meters">
+              <div><dt>Літраж</dt><dd><i style="--v:100%"></i></dd><b>100%</b></div>
+              <div><dt>Шанс лєнти</dt><dd><i style="--v:70%"></i></dd><b>70%</b></div>
+              <div><dt>Швидкість втечі</dt><dd><i style="--v:25%"></i></dd><b>25%</b></div>
+            </dl>
+          </div>
+        </li>
+        <li class="card" style="--r:-.8deg">
+          <div class="card-photo"><img src="img/face-mykhailo.jpg" width="281" height="281" loading="lazy" alt="Міша дивиться вбік"><span class="stamp">Постачальник</span></div>
+          <div class="card-body">
+            <h3>Міша</h3>
+            <p class="role">Пивовар. Винен у всьому</p>
+            <p class="bio">Варить сам, наливає всім. Клянеться, що залежності нема, бо п’є щодня: «Залежність — це коли не можеш. А я можу. Щодня, блядь».</p>
+            <dl class="meters">
+              <div><dt>Літраж</dt><dd><i style="--v:95%"></i></dd><b>95%</b></div>
+              <div><dt>Шанс лєнти</dt><dd><i style="--v:8%"></i></dd><b>8%</b></div>
+              <div><dt>Швидкість втечі</dt><dd><i style="--v:50%"></i></dd><b>50%</b></div>
+            </dl>
+          </div>
+        </li>
+        <li class="card" style="--r:1.4deg">
+          <div class="card-photo"><img src="img/face-roman.jpg" width="360" height="360" loading="lazy" alt="Роман у сірому худі"><span class="stamp">Паяльник</span></div>
+          <div class="card-body">
+            <h3>Роман</h3>
+            <p class="role">Мебляр, айтішник, паяльник</p>
+            <p class="bio">Зранку збирає шафу, вдень деплоїть, увечері паяє. Після п’ятої чарки паяє шафу до продакшна. Улюблена гора — Осмолода. Що Осмолода — це село, йому краще не казати: полізе доводити.</p>
+            <dl class="meters">
+              <div><dt>Літраж</dt><dd><i style="--v:70%"></i></dd><b>70%</b></div>
+              <div><dt>Шанс лєнти</dt><dd><i style="--v:40%"></i></dd><b>40%</b></div>
+              <div><dt>Швидкість втечі</dt><dd><i style="--v:90%"></i></dd><b>90%</b></div>
+            </dl>
+          </div>
+        </li>
+        <li class="card" style="--r:-1.1deg">
+          <div class="card-photo nophoto"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="36" r="20" fill="#FFF4D6"/><path d="M12 100c0-24 17-38 38-38s38 14 38 38z" fill="#FFF4D6"/></svg><span class="stamp">Фото нема. Він не виходить</span></div>
+          <div class="card-body">
+            <h3>Юра</h3>
+            <p class="role">Домашній</p>
+            <p class="bio">З хати виходить раз на рік, і то коли вимикають світло. Побачиш його в «Лєнті» — фоткай, це як сніжний барс. Утече першим, і не через лєнту, а бо «вдома краще».</p>
+            <dl class="meters">
+              <div><dt>Літраж</dt><dd><i style="--v:45%"></i></dd><b>хз</b></div>
+              <div><dt>Шанс лєнти</dt><dd><i style="--v:30%"></i></dd><b>хз</b></div>
+              <div><dt>Швидкість втечі</dt><dd><i style="--v:100%"></i></dd><b>100%</b></div>
+            </dl>
+            <div class="yura-zone"><button type="button" class="yura-btn" id="yuraBtn">Витягнути Юру з хати</button></div>
+            <p class="yura-say" id="yuraSay" aria-live="polite"></p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="tosty" class="band tosty on-dark" data-p="1.2">
+    <div class="wrap">
+      <div>
+        <p class="when">19:30</p>
+        <h2 class="dv">Тамада-3000</h2>
+        <p class="note">Справжній тамада ще шукає свій келих, а пити вже треба. Тисни — отримаєш тост. Кожен тост додає промілє, тож без фанатизму. Хоча кого я наїбую.</p>
+      </div>
+      <div>
+        <div class="bubble" id="bubble"><p id="toastText" aria-live="polite">Тихо, блядь, тамада ще не говорив. Тисни кнопку.</p></div>
+        <div class="toast-row">
+          <button type="button" class="btn btn-amber" id="toastBtn">Дай тост</button>
+          <span class="toast-count" id="toastCount">Тостів випито: 0</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dokazy" class="band dokazy" data-p="2">
+    <div class="wrap">
+      <p class="when">21:00</p>
+      <h2 class="dv">Речові докази</h2>
+      <p class="note">Слідство підняло архів. Архів виявився п’яніший за слідство. Тицяй у фото — збільшиться.</p>
+
+      <div class="shots" id="shots">
+        <figure class="shot" style="--r:-2deg" data-par=".03"><button type="button"><img src="img/beer.jpg" width="1100" height="783" loading="lazy" alt="Два келихи пива на тлі офісу, за столом сидить Роман"><figcaption>«Та ми по одній». Найбрехливіша фраза в історії офісу.</figcaption></button></figure>
+        <figure class="shot" style="--r:1.6deg" data-par=".07"><button type="button"><img src="img/gang.jpg" width="1100" height="785" loading="lazy" alt="Селфі: шестеро хлопців стоять в офісі біля столу"><figcaption>Банда в зборі. Усі ще стоять — значить, фото раннє.</figcaption></button></figure>
+        <figure class="shot tall" style="--r:1.4deg" data-par=".05"><button type="button"><img src="img/buffet.jpg" width="710" height="904" loading="lazy" alt="Стіл з ковбасками й печеною картоплею, хлопці накладають у тарілки"><figcaption>Закусь. Єдине, що того вечора зайшло й не вийшло.</figcaption></button></figure>
+        <figure class="shot tall" style="--r:-1.8deg" data-par=".08"><button type="button"><img src="img/brewery.jpg" width="710" height="904" loading="lazy" alt="Пивоварня: великий сталевий чан, поруч сміються двоє"><figcaption>Мішин варочний цех. Звідси росте коріння всіх наших бід.</figcaption></button></figure>
+        <figure class="shot tall" style="--r:2.2deg" data-par=".02"><button type="button"><img src="img/solder.jpg" width="710" height="904" loading="lazy" alt="Роман паяє плату за столом"><figcaption>Роман паяє. Тверезий. Кадр рідкісний, як Юра надворі.</figcaption></button></figure>
+        <figure class="shot" style="--r:1.2deg" data-par=".07"><button type="button"><img src="img/toast.jpg" width="1100" height="785" loading="lazy" alt="Офіс, стіл з пляшками, один з хлопців показує рукою вгору"><figcaption>Тост перейшов у жестикуляцію. Далі — тільки гірше.</figcaption></button></figure>
+        <figure class="shot" style="--r:-1.5deg" data-par=".03"><button type="button"><img src="img/tent.jpg" width="1100" height="785" loading="lazy" alt="Хлопці розгортають помаранчевий надувний лежак в офісі"><figcaption>Розгортають лежак. Бо вдома сказали: «Там і ночуй».</figcaption></button></figure>
+        <figure class="shot" style="--r:-2.4deg" data-par=".08"><button type="button"><img src="img/clowns.jpg" width="1100" height="785" loading="lazy" alt="Старе фото: троє в святкових ковпаках, з букетом і клоунськими носами"><figcaption>Архів. Це почалось задовго до «Лєнти», і ніхто нас не зупинив.</figcaption></button></figure>
+        <figure class="shot" style="--r:1.8deg" data-par=".04"><button type="button"><img src="img/bar3.jpg" width="1100" height="785" loading="lazy" alt="Троє за столом у барі, на столі пиво й графин"><figcaption>Виїзне засідання. У графині вода. Ми теж іржали.</figcaption></button></figure>
+        <figure class="shot" style="--r:-1.2deg" data-par=".07"><button type="button"><img src="img/phone.jpg" width="1100" height="785" loading="lazy" alt="Троє в барі дивляться в один телефон"><figcaption>Дивляться відео, де вони ж годину тому. Не впізнають.</figcaption></button></figure>
+        <figure class="shot" style="--r:2deg" data-par=".02"><button type="button"><img src="img/table.jpg" width="1100" height="785" loading="lazy" alt="Селфі за довгим столом у пабі, всюди келихи пива"><figcaption>Нарада. На порядку денному одне питання, і воно в келихах.</figcaption></button></figure>
+        <figure class="shot tall" style="--r:-1.6deg" data-par=".06"><button type="button"><img src="img/flag.jpg" width="710" height="904" loading="lazy" alt="Компанія з зелено-чорним прапором в офісі, позаду вежа з коробок від піци"><figcaption>Перемога над вежею з піци. Вежа позаду, вже порожня.</figcaption></button></figure>
+        <figure class="shot tall" style="--r:1.9deg" data-par=".08"><button type="button"><img src="img/fog.jpg" width="710" height="904" loading="lazy" alt="Роман у худі з металевим горнятком стоїть у густому тумані"><figcaption>Роман на Осмолоді. Це не туман, це перегар піднявся.</figcaption></button></figure>
+        <p class="scrawl">Далі слідство ні хуя не пам’ятає.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="koleso" class="band koleso" data-p="2.8">
+    <div class="wrap">
+      <div>
+        <p class="when">22:30</p>
+        <h2 class="dv">Колесо лєнти</h2>
+        <p class="note">Хто сьогодні перший пустить лєнту? Наука безсила, букмекери плачуть. Крутимо.</p>
+        <button type="button" class="btn" id="spinBtn">Крутити</button>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+      </div>
+      <div class="wheel-box">
+        <div class="wheel-pin" aria-hidden="true"></div>
+        <div class="wheel" id="wheel" aria-hidden="true">
+          <span style="--a:36deg">Андрій</span><span style="--a:108deg">Назар</span><span style="--a:180deg">Міша</span><span style="--a:252deg">Роман</span><span style="--a:324deg">Юра</span>
+        </div>
+        <div class="wheel-hub" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vtecha" class="band vtecha on-dark" data-p="3.4">
+    <div class="wrap">
+      <p class="when">00:00</p>
+      <h2 class="dv">Лови втікача</h2>
+      <p class="note">Після лєнти вони тікають, і хрін їх потім знайдеш. Потренуйся заздалегідь: 20 секунд, тицяй у морди.</p>
+      <div class="game-top">
+        <button type="button" class="btn btn-amber" id="gameBtn">Почати облаву</button>
+        <span class="game-score" id="gameScore" aria-live="polite">Зловлено: 0</span>
+        <span class="game-score" id="gameTime">20 с</span>
+      </div>
+      <div class="arena" id="arena">
+        <button type="button" class="runner" data-who="a" style="--x:6%;--y:30%" aria-label="Зловити Андрія"><img src="img/face-andrii.jpg" alt=""></button>
+        <button type="button" class="runner" data-who="n" style="--x:25%;--y:30%" aria-label="Зловити Назара"><img src="img/face-nazar.jpg" alt=""></button>
+        <button type="button" class="runner" data-who="m" style="--x:44%;--y:30%" aria-label="Зловити Мішу"><img src="img/face-mykhailo.jpg" alt=""></button>
+        <button type="button" class="runner" data-who="r" style="--x:63%;--y:30%" aria-label="Зловити Романа"><img src="img/face-roman.jpg" alt=""></button>
+        <button type="button" class="runner q" data-who="y" style="--x:82%;--y:30%" aria-label="Зловити Юру">?</button>
+      </div>
+      <p class="quip" id="quip" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="vertoloty" class="band vert on-dark" data-p="4.2">
+    <div class="wrap">
+      <div class="vert-text">
+        <p class="when">02:00</p>
+        <h2 class="dv">Вертольоти</h2>
+        <p class="note">Ліг на диван у переговорці. Диван стоїть. Стеля їде. Міша каже, що це нормально і треба ще по одній — «вирівняти».</p>
+        <p class="note">А ось і вона. Фірмова подача закладу: зʼявляється без замовлення, назад не приймається. Тазик — у Міші, Міша — хуй знає де.</p>
+      </div>
+      <div class="vert-art">
+        <div class="orbit" aria-hidden="true"><svg viewBox="0 0 400 400"><path id="orb" d="M200 200 m-176 0 a176 176 0 1 1 352 0 a176 176 0 1 1 -352 0" fill="none"/><text><textPath href="#orb">ВЕРТОЛЬОТИ ✶ СТЕЛЯ ЇДЕ ✶ ТРИМАЙ ТАЗИК ✶ ВЕРТОЛЬОТИ ✶ ЩЕ ПО ОДНІЙ ✶</textPath></text></svg></div>
+        <svg viewBox="0 0 400 1060" role="img" aria-label="Шеф із зеленим обличчям, з рота якого рожева стрічка петляє вниз у тазик">
+          <g transform="translate(88 40) scale(1.12)">
+            <circle cx="72" cy="50" r="21" fill="#F4EFE1"/><circle cx="128" cy="50" r="21" fill="#F4EFE1"/><circle cx="100" cy="38" r="26" fill="#F4EFE1"/>
+            <rect x="60" y="58" width="80" height="24" rx="5" fill="#F4EFE1"/><rect x="60" y="74" width="80" height="8" rx="4" fill="#F5B83D"/>
+            <circle cx="100" cy="124" r="48" fill="#BFE3A6"/>
+            <path d="M76 108l14 7l-14 7" fill="none" stroke="#0B2A22" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M124 108l-14 7l14 7" fill="none" stroke="#0B2A22" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <ellipse cx="100" cy="146" rx="17" ry="13" fill="#0B2A22"/>
+          </g>
+          <path id="lenta" d="M200 206 C 200 300, 40 300, 70 420 S 360 470, 330 600 S 60 640, 90 770 S 210 840, 200 930" fill="none" stroke="#FF5C8A" stroke-width="30" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+          <path id="lenta2" d="M200 206 C 200 300, 40 300, 70 420 S 360 470, 330 600 S 60 640, 90 770 S 210 840, 200 930" fill="none" stroke="#FFB300" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+          <g transform="translate(90 930)">
+            <path d="M22 26h176l-26 78h-124z" fill="#F4EFE1"/><rect x="6" y="10" width="208" height="22" rx="11" fill="#F4EFE1"/><rect x="6" y="26" width="208" height="6" fill="#F5B83D"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="ranok" class="band ranok" data-p="0">
+    <div class="wrap">
+      <p class="when">Субота, 11:40</p>
+      <h2>Ранок.</h2>
+      <p class="note" style="font-size:1rem">Тихо. Не гортай так різко. Сторінка більше не хитається — це хитаєшся ти.</p>
+      <ul class="facts">
+        <li>Торт зʼїли. Хто саме — не памʼятає ніхто, включно з тортом.</li>
+        <li>Тазик знайшли. Чистий. Це і лякає найбільше.</li>
+        <li>Юра вдома. Чи він узагалі приходив? Приходив. Напевно.</li>
+        <li>Роман уже на півдорозі до Осмолоди — лікуватись висотою.</li>
+        <li>Міша варить нову партію. Каже, що вчорашня була «трохи міцнувата».</li>
+        <li>Тамада досі говорить тост. Сам собі, в таксі.</li>
+      </ul>
+      <div class="water">
+        <button type="button" id="waterBtn">Випити водички</button>
+        <span id="waterSay" aria-live="polite"></span>
+      </div>
+
+      <div class="letter" id="letter">
+        <h3>Андрію, а тепер без приколів</h3>
+        <p>З днем народження, друже. Здоровʼя, грошей і щоб торти завжди були свіжі, а друзі — такі самі довбойоби, як ми. Ми тебе любимо. Просто на тверезу такого не кажемо.</p>
+        <div class="cake">
+          <svg viewBox="0 0 150 130" aria-hidden="true">
+            <g class="flames" fill="#D7261E"><path class="flame" d="M35 30c-6-8 0-14 0-20c5 6 6 14 0 20z"/><path class="flame" d="M75 24c-6-8 0-14 0-20c5 6 6 14 0 20z"/><path class="flame" d="M115 30c-6-8 0-14 0-20c5 6 6 14 0 20z"/></g>
+            <g fill="#1A0B05"><rect x="32" y="32" width="6" height="24"/><rect x="72" y="26" width="6" height="30"/><rect x="112" y="32" width="6" height="24"/></g>
+            <rect x="14" y="54" width="122" height="34" rx="6" fill="#FFF4D6" stroke="#1A0B05" stroke-width="4"/>
+            <path d="M16 66q10 14 20 0t20 0t20 0t20 0t20 0t18 0" fill="none" stroke="#FF5C8A" stroke-width="6" stroke-linecap="round"/>
+            <rect x="4" y="88" width="142" height="38" rx="6" fill="#D7261E" stroke="#1A0B05" stroke-width="4"/>
+          </svg>
+          <div>
+            <button type="button" class="btn" id="blowBtn">Задути свічки</button>
+            <p class="sign" id="blowSay" aria-live="polite" style="margin-top:.9rem"></p>
+          </div>
+        </div>
+        <p class="sign">Твої алкаші з «Лєнти»</p>
+      </div>
+
+      <p class="footer">Це жарт. Насправді ми культурно посидимо. Хвилин сорок. <a href="https://peakodev.github.io/lenta/">Сайт ресторану «Лєнта»</a></p>
+    </div>
+  </section>
+</div>
+
+<dialog id="lb" aria-label="Збільшене фото"><img alt=""><p></p></dialog>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement, stage = $('#stage');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  /* Кришка від пляшки: зубчастий контур */
+  const crown = (cx, cy, r1, r2, n) => {
+    let d = '';
+    for (let i = 0; i < n * 2; i++) {
+      const a = Math.PI * i / n, r = i % 2 ? r2 : r1;
+      d += (i ? 'L' : 'M') + (cx + r * Math.cos(a)).toFixed(1) + ' ' + (cy + r * Math.sin(a)).toFixed(1);
+    }
+    return d + 'Z';
+  };
+  $('#capShape').setAttribute('d', crown(50, 50, 49, 42, 21));
+  $('#capBig').setAttribute('d', crown(200, 200, 198, 180, 21));
+
+  /* ---------- промілє ---------- */
+  const secs = $$('[data-p]'), ranok = $('#ranok'), vert = $('#vertoloty');
+  const pars = $$('[data-par]').map(el => ({ el, k: +el.dataset.par, top: 0, h: 0 }));
+  let anchors = [], vh = innerHeight, soberOn = reduce.matches, bonus = 0, cur = 0, shown = -1, lastY = scrollY, ring = 0;
+  const docTop = el => { let t = 0; while (el && el !== stage) { t += el.offsetTop; el = el.offsetParent; } return t; };
+  const measure = () => {
+    vh = innerHeight;
+    anchors = secs.map((s, i) => ({ y: i ? s.offsetTop - vh * .45 : 0, p: +s.dataset.p }));
+    pars.forEach(o => { o.top = docTop(o.el); o.h = o.el.offsetHeight; });
+  };
+  const STATES = [[0.3, 'Тверезий, аж гидко'], [0.8, 'Розігрів'], [1.5, 'Веселий'], [2.2, 'Любить усіх'], [3, 'В гавно'], [3.8, 'В дрова'], [99, 'Вертольоти']];
+  const hudNum = $('#hudNum'), hudState = $('#hudState'), hudBeer = $('#hudBeer'), hudFoam = $('#hudFoam'), soberBtn = $('#soberBtn');
+  const lenta = $('#lenta'), lenta2 = $('#lenta2'), capRing = $('#capRing');
+
+  const target = y => {
+    const last = anchors.length - 1;
+    if (y >= anchors[last].y) return -1;                       // ранок
+    for (let i = last - 1; i >= 0; i--) {
+      if (y >= anchors[i].y) {
+        const n = anchors[i + 1], a = anchors[i];
+        const top = i === last - 1 ? a.p : n.p;                // перед ранком не тверезіємо
+        return a.p + (top - a.p) * clamp((y - a.y) / (n.y - a.y), 0, 1);
+      }
+    }
+    return 0;
+  };
+
+  const frame = now => {
+    const t = now / 1000, y = scrollY, tg = target(y), morning = tg < 0;
+    if (morning) cur = 0; else cur += (tg + bonus - cur) * .09;
+    const p = morning ? 0 : cur, d = soberOn || morning ? 0 : clamp(p / 4.2, 0, 1.12);
+
+    if (d > .004) {
+      const rot = (Math.sin(t * .9) * 2 + Math.sin(t * .37) * 1.1) * d;
+      const tx = Math.sin(t * .6) * 14 * d;
+      stage.style.transformOrigin = '50% ' + (y + vh / 2) + 'px';
+      stage.style.transform = 'translate3d(' + tx.toFixed(2) + 'px,0,0) rotate(' + rot.toFixed(3) + 'deg) scale(' + (1 + .05 * d).toFixed(4) + ')';
+      root.style.setProperty('--dvx', (d * d * 7 * (.55 + .45 * Math.sin(t * 1.7))).toFixed(2));
+    } else if (stage.style.transform) {
+      stage.style.transform = '';
+      root.style.setProperty('--dvx', 0);
+    }
+
+    const r = Math.round(p * 10);
+    const key = morning ? -5 : r;
+    if (key !== shown) {
+      shown = key;
+      hudNum.textContent = morning ? '0,0' : (r / 10).toFixed(1).replace('.', ',');
+      hudState.textContent = morning ? 'Бодун. Не чіпай' : STATES.find(s => p < s[0])[1];
+      const lvl = morning ? .04 : clamp(p / 4.2, 0, 1), h = 46 * lvl;
+      hudBeer.setAttribute('y', 52 - h); hudBeer.setAttribute('height', h);
+      hudFoam.setAttribute('y', 52 - h - 5); hudFoam.setAttribute('height', lvl > .02 ? 5 : 0);
+    }
+
+    if (!reduce.matches) {
+      const mid = y + vh / 2;
+      for (const o of pars) {
+        if (o.top > y + vh * 1.4 || o.top + o.h < y - vh * .4) continue;
+        o.el.style.setProperty('--py', ((o.top + o.h / 2 - mid) * -o.k).toFixed(1) + 'px');
+        if (o.el.classList.contains('floater')) o.el.style.transform = 'translate3d(0,' + ((mid - o.top) * o.k).toFixed(1) + 'px,0) rotate(' + (y * o.k * .25).toFixed(1) + 'deg)';
+      }
+      if (!soberOn) {
+        ring += .12 + Math.min(Math.abs(y - lastY), 60) * .09;
+        capRing.style.transform = 'rotate(' + ring.toFixed(2) + 'deg)';
+      }
+    }
+    lastY = y;
+
+    const k = clamp((y + vh * .75 - vert.offsetTop) / (vert.offsetHeight * .8), 0, 1);
+    lenta.style.strokeDashoffset = lenta2.style.strokeDashoffset = (1 - k).toFixed(3);
+    requestAnimationFrame(frame);
+  };
+
+  soberBtn.addEventListener('click', () => {
+    soberOn = !soberOn;
+    soberBtn.textContent = soberOn ? 'Набухатись назад' : 'Протверезіти';
+    soberBtn.setAttribute('aria-pressed', soberOn);
+    document.body.classList.toggle('sobered', soberOn);
+  });
+  if (soberOn) { soberBtn.textContent = 'Набухатись назад'; soberBtn.setAttribute('aria-pressed', 'true'); document.body.classList.add('sobered'); }
+
+  measure();
+  addEventListener('resize', measure);
+  addEventListener('load', measure);
+  new ResizeObserver(measure).observe(stage);
+  requestAnimationFrame(frame);
+
+  /* Кришка їздить за курсором, картки нахиляються */
+  const hero = $('.hero');
+  hero.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    hero.style.setProperty('--mx', (e.clientX / innerWidth * 2 - 1).toFixed(3));
+    hero.style.setProperty('--my', (e.clientY / innerHeight * 2 - 1).toFixed(3));
+  });
+  $$('.card').forEach(c => {
+    c.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse' || reduce.matches) return;
+      const b = c.getBoundingClientRect();
+      c.style.setProperty('--ry', ((e.clientX - b.left) / b.width - .5) * 12 + 'deg');
+      c.style.setProperty('--rx', ((e.clientY - b.top) / b.height - .5) * -10 + 'deg');
+    });
+    c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+  });
+
+  /* ---------- Юра тікає від кнопки ---------- */
+  const yuraBtn = $('#yuraBtn'), yuraSay = $('#yuraSay'), yuraZone = yuraBtn.parentElement;
+  const YURA = ['«Та я вже в піжамі»', '«Там дощ. Ну, може бути»', '«Давайте по відео»', '«У мене борщ на плиті»', '«Я минулого року виходив»'];
+  let dodges = 0, yuraX = 0;
+  const dodge = e => {
+    if (dodges >= YURA.length) return;
+    e.preventDefault();
+    const maxX = Math.max(0, yuraZone.clientWidth - yuraBtn.offsetWidth), maxY = yuraZone.clientHeight - yuraBtn.offsetHeight;
+    let x; do { x = Math.random() * maxX; } while (maxX > 120 && Math.abs(x - yuraX) < 60);
+    yuraX = x; yuraBtn.style.left = x + 'px'; yuraBtn.style.top = Math.random() * maxY + 'px';
+    yuraSay.textContent = 'Юра: ' + YURA[dodges++];
+    if (dodges === YURA.length) yuraBtn.textContent = 'Та й хуй з ним, сам прийде';
+  };
+  yuraBtn.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') dodge(e); });
+  yuraBtn.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') dodge(e); });
+  yuraBtn.addEventListener('click', () => {
+    if (dodges < YURA.length) { yuraSay.textContent = 'Так просто? Ні. Спершу спробуй його зловити.'; return; }
+    yuraSay.textContent = 'Юра написав: «Може, зайду». Це його максимум, цінуй.';
+  });
+
+  /* ---------- Тамада-3000 ---------- */
+  const T1 = ['Ну шо, курва, зібрались!', 'Тихо, блядь, тамада говорить!', 'Увага, алкаші!', 'Хлопці, без зайвої хуйні:', 'Наливай, поки Юра не втік додому!', 'Встали всі, хто ще може!'];
+  const T2 = [
+    'щоб у Андрія стояло все — і сервер, і настрій, і те, про що ви подумали',
+    'щоб торти були більші, а бодуни — коротші',
+    'щоб печінка Андрія пережила і нас, і Мішине пиво',
+    'щоб цей рік був такий заїбатий, як вечір до першої лєнти',
+    'щоб Андрій розбагатів і нарешті купив нам нормальний тазик',
+    'щоб на наступну днюху ми прийшли своїми ногами і так само пішли',
+    'щоб Андрюха старів повільніше, ніж Назар говорить тост',
+    'щоб усе, що Роман припаяв, трималось, як Андрій за келих'
+  ];
+  const T3 = ['Будьмо, нахуй!', 'До дна! Хто не допив — той миє тазик.', 'Пити всім, Юрі — подвійну, він рідко буває.', 'За іменинника — стоячи. Хто впав — лежачи.', 'І одразу по другій, бо між першою і другою Міша встигає зварити ще.', 'Ну, поїхали, їбать його в сраку!'];
+  const toastText = $('#toastText'), bubble = $('#bubble'), toastCount = $('#toastCount');
+  let toasts = 0, lastMid = '';
+  $('#toastBtn').addEventListener('click', () => {
+    let mid; do { mid = pick(T2); } while (mid === lastMid); lastMid = mid;
+    toastText.textContent = pick(T1) + ' За те, ' + mid + '. ' + pick(T3);
+    toasts++; bonus = Math.min(.8, toasts * .1);
+    toastCount.textContent = 'Тостів випито: ' + toasts + (toasts === 8 ? '. Досить, блядь.' : toasts > 8 ? '. Ти не слухаєш.' : '');
+    bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop');
+  });
+
+  /* ---------- Збільшення фото ---------- */
+  const lb = $('#lb');
+  $$('.shot button').forEach(b => b.addEventListener('click', () => {
+    const im = $('img', b);
+    $('img', lb).src = im.src; $('img', lb).alt = im.alt; $('p', lb).textContent = $('figcaption', b).textContent;
+    lb.showModal();
+  }));
+  lb.addEventListener('click', () => lb.close());
+
+  /* ---------- Колесо лєнти ---------- */
+  const VERD = [
+    'Андрій. Іменинникові можна. Сьогодні це не лєнта, а святковий салют.',
+    'Назар. Тамада пускає лєнту з тостом і з виразом. Професіонал, блядь.',
+    'Міша. Пивовар не блює — він «повертає сировину у виробництво».',
+    'Роман. Але спершу припаяє тазик до підлоги. Інженерний підхід.',
+    'Юра. Встиг додому і наригав там. Удома й стіни допомагають.'
+  ];
+  const wheel = $('#wheel'), verdict = $('#verdict'), spinBtn = $('#spinBtn');
+  let wrot = 0, spins = 0;
+  spinBtn.addEventListener('click', () => {
+    const i = Math.floor(Math.random() * 5);
+    spinBtn.disabled = true; verdict.textContent = 'Крутиться, як стеля о другій ночі…';
+    wrot = Math.ceil(wrot / 360) * 360 + 360 * 5 + (360 - (i * 72 + 36)) + (Math.random() * 44 - 22);
+    wheel.style.transform = 'rotate(' + wrot + 'deg)';
+    setTimeout(() => {
+      spins++;
+      verdict.textContent = VERD[i] + (spins === 3 ? ' І так, крутити до потрібного результату — це наїбалово.' : '');
+      spinBtn.disabled = false; spinBtn.textContent = 'Крутити ще';
+    }, reduce.matches ? 50 : 4300);
+  });
+
+  /* ---------- Лови втікача ---------- */
+  const QUIP = {
+    a: ['Андрій: «Я іменинник, мені можна!»', 'Андрій: «Я по торт!»'],
+    n: ['Назар: «Я не тікав, я йшов по тост!»', 'Назар: «Я ще не договорив, курва!»'],
+    m: ['Міша: «Я по добавку, чесно»', 'Міша: «У мене там бродить!»'],
+    r: ['Роман: «Мені на Осмолоду, там чекають»', 'Роман: «Я тільки паяльник вимкну»'],
+    y: ['Юра: «Я вже майже вдома був, блядь»', 'Юра: «Мене тут і не було»']
+  };
+  const arena = $('#arena'), runners = $$('.runner'), gameBtn = $('#gameBtn'), gameScore = $('#gameScore'), gameTime = $('#gameTime'), quip = $('#quip');
+  let playing = false, score = 0, left = 20, mover, ticker;
+  const place = r => { r.style.setProperty('--x', (2 + Math.random() * 80) + '%'); r.style.setProperty('--y', (4 + Math.random() * 68) + '%'); };
+  const lineUp = () => runners.forEach((r, i) => { r.style.setProperty('--x', (6 + i * 19) + '%'); r.style.setProperty('--y', '30%'); });
+  const stop = () => {
+    playing = false; clearInterval(mover); clearInterval(ticker); lineUp();
+    gameBtn.disabled = false; gameBtn.textContent = 'Ще одна облава';
+    quip.textContent = score < 6 ? 'Усі повтікали. Тазик миєш ти.' : score < 14 ? 'Половину зловив. Решта вже в таксі й бреше водію адресу.' : 'Облава вдалась. Тепер тягни цих синяків назад в офіс.';
+  };
+  gameBtn.addEventListener('click', () => {
+    playing = true; score = 0; left = 20;
+    gameScore.textContent = 'Зловлено: 0'; gameTime.textContent = '20 с'; quip.textContent = 'Тікають!';
+    gameBtn.disabled = true; runners.forEach(place);
+    mover = setInterval(() => runners.forEach(r => { if (Math.random() < .8) place(r); }), 620);
+    ticker = setInterval(() => { left--; gameTime.textContent = left + ' с'; if (left <= 0) stop(); }, 1000);
+  });
+  runners.forEach(r => r.addEventListener('click', () => {
+    if (!playing) { quip.textContent = 'Спершу почни облаву — поки що вони смирні.'; return; }
+    score++; gameScore.textContent = 'Зловлено: ' + score; quip.textContent = pick(QUIP[r.dataset.who]);
+    r.classList.add('hit');
+    setTimeout(() => { place(r); r.classList.remove('hit'); }, 240);
+  }));
+
+  /* ---------- Ранок ---------- */
+  const WATER = ['Не допомогло.', 'Досі ні.', 'Спробуй розсіл.', 'Розсіл у Міші. Міша не бере трубку.', 'Лягай назад.'];
+  let sips = 0;
+  $('#waterBtn').addEventListener('click', () => { $('#waterSay').textContent = WATER[Math.min(sips++, WATER.length - 1)]; });
+
+  $('#blowBtn').addEventListener('click', e => {
+    $('#letter').classList.add('blown');
+    $('#blowSay').textContent = 'Бажання загадав? Пізно, ми загадали за тебе: ще по одній.';
+    e.currentTarget.disabled = true;
+    if (reduce.matches) return;
+    const colors = ['#FFB300', '#D7261E', '#FF5C8A', '#FFF4D6', '#1A0B05', '#F08A00'];
+    for (let i = 0; i < 90; i++) {
+      const c = document.createElement('i');
+      c.className = 'confetti';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.background = pick(colors);
+      c.style.borderRadius = Math.random() < .5 ? '50%' : '0';
+      document.body.append(c);
+      c.animate([{ transform: 'translate3d(0,0,0) rotate(0)' }, { transform: 'translate3d(' + (Math.random() * 240 - 120) + 'px,' + (innerHeight + 60) + 'px,0) rotate(' + (Math.random() * 1400 - 700) + 'deg)' }],
+        { duration: 1800 + Math.random() * 2200, delay: Math.random() * 500, easing: 'cubic-bezier(.2,.6,.4,1)' }).onfinish = () => c.remove();
+    }
+  });
+})();
+</script>
+</body>
+</html>
