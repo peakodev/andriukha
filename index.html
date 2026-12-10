@@ -1041,6 +1041,7 @@ dialog#scare::backdrop{background:#000}
 </dialog>
 <dialog id="lb" aria-label="Збільшене фото"><img alt=""><p></p></dialog>
 
+<script src="js/chars.js"></script>
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -1983,6 +1984,26 @@ dialog#scare::backdrop{background:#000}
     if (hadMusic) setMood();
     gplay.disabled = false; gplay.textContent = 'Ще раз, маестро';
   });
+
+  /* ================= Голоси з-за столу: час від часу хтось щось ляпне, музика на цей час тихшає ================= */
+  const VX = window.VOX || null, vxA = {};
+  let vxBusy = false, vxT = 0;
+  const vxNext = ms => { clearTimeout(vxT); vxT = setTimeout(vxSay, ms); };
+  const vxSay = () => {
+    if (!VX || vxBusy || !fxOn || soberOn || !AC || AC.state !== 'running' || document.hidden || scareD.open || gplay.disabled) { vxNext(6000); return; }
+    const ws = []; lanes.forEach(L => { if (L.vis) L.ws.forEach(w => { if (w.st === 'walk' && VX[w.key]) ws.push(w); }); });
+    const w = ws.length ? pick(ws) : null, k = w ? w.key : pick(Object.keys(VX)), c = pick(['m', 'k', 'p']), i = Math.floor(Math.random() * VX[k][c].length);
+    const src = 'snd/' + k + '-' + c + (i + 1) + '.mp3', a = vxA[src] || (vxA[src] = new Audio(src));
+    vxBusy = true; let fin = false;
+    const done = () => { if (fin) return; fin = true; vxBusy = false; if (musicTimer) setMood(); vxNext(18000 + Math.random() * 22000); };
+    a.onended = done; a.onerror = done; setTimeout(done, 7000);
+    if (musicTimer) musicBus.gain.setTargetAtTime(.12, AC.currentTime, .12);
+    try { a.currentTime = 0; } catch (e) {}
+    const pr = a.play(); if (pr && pr.catch) pr.catch(done);
+    if (w) say(w, VX[k][c][i], 3200);
+  };
+  if (VX) vxNext(9000);
+  window.__vx = { say: () => { vxBusy = false; vxSay(); }, get busy() { return vxBusy; } };
 })();
 </script>
 </body>
