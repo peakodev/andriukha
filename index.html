@@ -397,6 +397,35 @@ body.morning .fizz,body.sobered .fizz{display:none}
 .game>p{margin-top:.7rem;font-size:1rem}
 .who-q{display:grid;align-content:center;min-height:9.5rem;margin-top:1.2rem;padding:1.1rem;border:3px dashed var(--ink);font:400 clamp(1.15rem,2.3vw,1.5rem)/1.3 var(--display);text-wrap:pretty}
 .who-fine{min-height:3.4rem;margin:.9rem 0 1.1rem;font:600 1.45rem/1.15 var(--hand);color:var(--label)}
+/* Тест на тверезість */
+.game.wide{grid-column:1/-1}
+.game>.who-fine{font-size:1.45rem}
+dialog#scare{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:var(--foam);overflow:hidden}
+dialog#scare::backdrop{background:#000}
+.sc-stage{position:absolute;inset:0;overflow:hidden}
+.sc-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:78% 32%}
+.run .sc-photo{animation:sc-zoom 17s linear forwards}
+@keyframes sc-zoom{to{transform:scale(1.55)}}
+.sc-dot{position:absolute;left:78%;top:32%;width:6px;height:6px;border-radius:50%;background:#fff;opacity:0}
+.run .sc-dot{animation:sc-dot 1.3s 3.6s ease-in-out infinite}
+@keyframes sc-dot{50%{opacity:.9}}
+.sc-tip{position:absolute;left:0;right:0;bottom:0;margin:0;padding:3rem 1.4rem 1.5rem;background:linear-gradient(transparent,rgba(0,0,0,.88) 45%);font:400 clamp(1.05rem,2.6vw,1.9rem)/1.25 var(--display);text-align:center;text-wrap:balance}
+.sc-time{position:absolute;right:1.2rem;top:.8rem;margin:0;font:400 clamp(2.2rem,6vw,4.2rem)/1 var(--display);text-shadow:3px 3px 0 #000}
+.sc-quit{position:absolute;left:1rem;top:1rem;padding:.45rem .9rem .5rem;border:2px solid var(--foam);border-radius:999px;background:rgba(0,0,0,.55);color:var(--foam);font-size:.9rem;font-weight:700}
+.sc-face,.sc-ga,.sc-end{display:none}
+.boo .sc-photo,.boo .sc-dot,.boo .sc-tip,.boo .sc-time,.boo .sc-quit{display:none}
+.boo .sc-face{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.3;filter:contrast(1.5) saturate(1.7) brightness(1.1);animation:sc-in .14s ease-out,sc-shake .08s linear infinite alternate}
+@keyframes sc-in{from{scale:.15}}
+@keyframes sc-shake{from{transform:translate(-3%,2%) rotate(-2.5deg)}to{transform:translate(3%,-2%) rotate(2.5deg)}}
+.boo .sc-stage::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,transparent 35%,rgba(170,0,0,.7));pointer-events:none}
+.boo .sc-ga{display:block;position:absolute;z-index:2;left:0;right:0;bottom:5%;margin:0;text-align:center;font:400 clamp(2.4rem,10vw,8.5rem)/.9 var(--display);color:var(--label);-webkit-text-stroke:.03em #000;text-shadow:.05em .05em 0 var(--foam);animation:sc-ga .09s linear infinite alternate}
+@keyframes sc-ga{from{rotate:-4deg;scale:1}to{rotate:4deg;scale:1.08}}
+.done .sc-face{animation:none}
+.done .sc-ga{display:none}
+.done .sc-end{display:block;position:absolute;z-index:3;left:0;right:0;bottom:0;padding:1.6rem 1.4rem 2rem;background:rgba(0,0,0,.86);text-align:center}
+.sc-end p{margin:0 auto 1.1rem;max-width:40rem;font:400 clamp(1.1rem,2.8vw,2rem)/1.25 var(--display);text-wrap:balance}
+@media (prefers-reduced-motion:reduce){.boo .sc-face,.boo .sc-ga{animation:none}}
+
 /* Фендер */
 .fender{margin-top:clamp(3.5rem,8vw,6rem)}
 .fender h3{font:500 clamp(1.5rem,3.4vw,2.1rem)/1.15 var(--body);color:#222}
@@ -855,6 +884,12 @@ body.morning .fizz,body.sobered .fizz{display:none}
           <p class="who-fine" id="arenaOut" aria-live="polite">Бійці розминаються.</p>
           <button type="button" class="btn" id="arenaBtn">Нацькувати</button>
         </div>
+        <div class="game wide" id="testGame">
+          <h3>Тест на тверезість</h3>
+          <p>Офіційний тест «Лєнти». На фото з гір сховався Юра. Знайдеш за 15 секунд — тверезий, цей круг не пʼєш. Не знайдеш — пʼєш. Проходять по одному: сідай ближче до екрана, не кліпай і не пизди під руку.</p>
+          <p class="who-fine" id="testOut" aria-live="polite">Тест ще ніхто не проходив.</p>
+          <button type="button" class="btn" id="testBtn">Пройти тест</button>
+        </div>
       </div>
     </div>
     <div class="lane" data-lane="ihry"></div>
@@ -962,6 +997,18 @@ body.morning .fizz,body.sobered .fizz{display:none}
   </section>
 </div>
 
+<dialog id="scare" aria-label="Тест на тверезість">
+  <div class="sc-stage">
+    <img class="sc-photo" src="img/m10.jpg" alt="Туристи на гірській стежці">
+    <i class="sc-dot"></i>
+    <p class="sc-tip" id="scTip" aria-live="polite"></p>
+    <p class="sc-time" id="scTime" aria-hidden="true">15</p>
+    <button type="button" class="sc-quit" id="scQuit">Здаюсь</button>
+    <img class="sc-face" id="scFace" alt="">
+    <p class="sc-ga" aria-hidden="true">ГА, БЛЯДЬ!</p>
+    <div class="sc-end"><p id="scEnd"></p><button type="button" class="btn btn-amber" id="scClose">Закрити й мовчати</button></div>
+  </div>
+</dialog>
 <dialog id="lb" aria-label="Збільшене фото"><img alt=""><p></p></dialog>
 
 <script>
@@ -1805,6 +1852,46 @@ body.morning .fizz,body.sobered .fizz{display:none}
         : ft.lose ? 'Програв ' + NAME[ft.lose.key] + '. Хто на нього ставив — пʼє. ' + NAME[ft.win.key] + ' пригощає сам себе.'
         : 'Нічия. Пʼють обидва табори.';
     });
+  });
+
+  /* ================= Тест на тверезість (тс-с-с) ================= */
+  sfx.scream = () => {
+    const t = AC.currentTime, g = AC.createGain();
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + .015); g.gain.setValueAtTime(1, t + 1.2); g.gain.exponentialRampToValueAtTime(.001, t + 2); g.connect(outBus);
+    [310, 437, 622, 880, 933].forEach((f, i) => {
+      const o = AC.createOscillator(), og = AC.createGain(), l = AC.createOscillator(), lg = AC.createGain();
+      o.type = i % 2 ? 'square' : 'sawtooth'; o.frequency.setValueAtTime(f * .6, t); o.frequency.exponentialRampToValueAtTime(f * 1.35, t + .1); o.frequency.linearRampToValueAtTime(f * (1.05 + Math.random() * .25), t + 1.7);
+      l.frequency.value = 11 + i * 3; lg.gain.value = f * .06; l.connect(lg); lg.connect(o.frequency); og.gain.value = .17; o.connect(og); og.connect(g);
+      o.start(t); l.start(t); o.stop(t + 2.05); l.stop(t + 2.05);
+    });
+    hiss(g, t, 1.7, .55, 'bandpass', 1700, 2700, .7); tone(g, 'sine', 75, t, .6, .9, 0, .005);
+  };
+  const scareD = $('#scare'), scTip = $('#scTip'), scTime = $('#scTime'), scFace = $('#scFace'), scEnd = $('#scEnd'), testOut = $('#testOut');
+  const SC_FACES = ['img/m12.jpg', 'img/m11.jpg', 'img/face-nazar.jpg'];
+  const SC_END = cyc(['Тест провалено: ти всрався. Пий штрафну — і цить. Клич наступного.', 'Юри тут і не було, він удома. А ти пий — і нікому ні слова.', 'Діагноз: пʼяний і полохливий. Штрафну — і веди сюди наступного лоха.']);
+  let scT = [], scIv = 0, scN = 0, scHit = false;
+  const scStop = () => { scT.forEach(clearTimeout); scT = []; clearInterval(scIv); };
+  $('#testBtn').addEventListener('click', () => {
+    scStop(); scHit = false; scareD.className = ''; scTime.textContent = '15'; scFace.src = pick(SC_FACES);
+    scTip.textContent = 'Десь на цьому фото сховався Юра. Шукай.';
+    scareD.showModal(); void scareD.offsetWidth; scareD.classList.add('run');
+    try { const fs = scareD.requestFullscreen && scareD.requestFullscreen(); if (fs && fs.catch) fs.catch(() => {}); } catch (e) {}
+    audioInit(); AC.resume(); if (musicTimer) musicBus.gain.setTargetAtTime(.05, AC.currentTime, .3);
+    let left = 15; scIv = setInterval(() => { left--; scTime.textContent = Math.max(0, left); forcePlay('tick'); }, 1000);
+    scT.push(setTimeout(() => { scTip.textContent = 'Підказка: гори справа вгорі. Сідай ближче до екрана.'; }, 3200));
+    scT.push(setTimeout(() => { scTip.textContent = 'Бачиш білу цятку? Ще ближче, він маленький, курва.'; }, 6200));
+    scT.push(setTimeout(() => {
+      scStop(); scHit = true; scareD.classList.add('boo'); forcePlay('scream'); if (navigator.vibrate) navigator.vibrate([250, 60, 500]);
+      scT.push(setTimeout(() => { scEnd.textContent = SC_END(); scareD.classList.add('done'); }, 2400));
+    }, 7400 + Math.random() * 3600));
+  });
+  $('#scQuit').addEventListener('click', () => scareD.close());
+  $('#scClose').addEventListener('click', () => scareD.close());
+  scareD.addEventListener('close', () => {
+    scStop(); scareD.className = '';
+    if (document.fullscreenElement) { try { document.exitFullscreen().catch(() => {}); } catch (e) {} }
+    setMood();
+    testOut.textContent = scHit ? 'Тест пройшли: ' + (++scN) + '. Тверезих не виявлено.' : 'Хтось здався, не дотерпівши. Сцикун пʼє.';
   });
 
   /* ================= Фендер ================= */
