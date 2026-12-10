@@ -32,23 +32,25 @@ button{font:inherit;color:inherit}
 .hp i{display:block;height:100%;width:100%;background:var(--label);transition:width .2s}
 #fr{margin-left:auto;text-align:right;font:400 1.5rem/1 var(--display);color:var(--label)}
 #fr small{display:block;font:500 .75rem/1.2 var(--body);color:var(--ink)}
-#zone{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:0}
-#joy{position:relative;border-right:2px dashed rgba(255,244,214,.18);touch-action:none}
+#zone{position:relative;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);min-height:0}
+#joy{--b:min(52vw,56vh,250px);position:relative;border-right:2px dashed rgba(255,244,214,.18);touch-action:none}
 #joy span,#hint{position:absolute;left:0;right:0;text-align:center;pointer-events:none;opacity:.55}
 #joy span{bottom:1rem;font:400 1rem/1 var(--display)}
 #hint{top:.6rem;margin:0;font-size:.95rem;font-weight:700;opacity:.8;z-index:2}
 #via{position:absolute;left:.6rem;bottom:.3rem;margin:0;font-size:.7rem;opacity:.5;pointer-events:none}
-#base{position:absolute;left:50%;top:50%;width:132px;height:132px;margin:-66px 0 0 -66px;border:4px solid var(--foam);border-radius:50%;background:rgba(255,244,214,.08);pointer-events:none}
-#knob{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border:4px solid var(--ink);border-radius:50%;background:var(--amber);translate:var(--kx,0px) var(--ky,0px)}
-#btns{display:grid;grid-template-rows:2fr 3fr;gap:.8rem;padding:2.2rem .9rem 1rem;touch-action:none}
-#btns button{position:relative;border:4px solid var(--foam);border-radius:1.4rem;font:400 clamp(1.1rem,5.5vw,1.9rem)/1.05 var(--display);touch-action:none;overflow:hidden}
+#base{position:absolute;left:50%;top:58%;width:var(--b);height:var(--b);margin:calc(var(--b)/-2) 0 0 calc(var(--b)/-2);border:5px solid var(--foam);border-radius:50%;background:rgba(255,244,214,.08);pointer-events:none}
+#knob{position:absolute;left:50%;top:50%;width:calc(var(--b)*.46);height:calc(var(--b)*.46);margin:calc(var(--b)*-.23) 0 0 calc(var(--b)*-.23);border:5px solid var(--ink);border-radius:50%;background:var(--amber);translate:var(--kx,0px) var(--ky,0px)}
+#btns{display:grid;align-content:end;gap:.8rem;padding:2.2rem .7rem 1.4rem;touch-action:none}
+#btns button{position:relative;padding:0 .2rem;border:4px solid var(--foam);border-radius:1.2rem;font:400 clamp(.68rem,3.3vw,1.15rem)/1.05 var(--display);touch-action:none;overflow:hidden}
+#bS{height:clamp(64px,13vh,104px)}
+#bA{height:clamp(96px,21vh,160px)}
 #bA{background:var(--label)}
 #bA.on{background:#8f1712;scale:.97}
 #bS{background:var(--amber);color:var(--ink)}
 #bS::after{content:"";position:absolute;inset:0;background:rgba(26,11,5,.7);transform-origin:bottom;transform:scaleY(var(--cd,1));pointer-events:none}
-#bS small,#bA small{display:block;margin-top:.3rem;font:700 .8rem/1 var(--body);opacity:.8}
+#bS small,#bA small{display:block;margin-top:.3rem;font:700 .68rem/1 var(--body);opacity:.8}
 #dead{position:absolute;inset:0;display:grid;place-items:center;padding:1.5rem;background:rgba(196,22,28,.92);font:400 clamp(1.6rem,8vw,3rem)/1.1 var(--display);text-align:center;z-index:3;pointer-events:none}
-@media (orientation:landscape){#btns{grid-template-rows:none;grid-template-columns:2fr 3fr;padding-top:2.2rem}}
+@media (orientation:landscape){#zone{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}#joy{--b:min(34vw,68vh,250px)}#base{top:52%}#btns{grid-template-columns:1fr 1.25fr;align-items:end;align-content:end}#bS{height:min(40vh,130px)}#bA{height:min(58vh,190px)}#btns button{font-size:clamp(.68rem,1.85vw,1rem)}#joy span{display:none}}
 </style>
 </head>
 <body>
@@ -175,12 +177,13 @@ button{font:inherit;color:inherit}
   addEventListener('pointerdown', wake);
 
   /* Джойстик */
-  const joy = $('#joy'), base = $('#base'), knob = $('#knob'), R = 58;
-  let jid = null, ox = 0, oy = 0;
+  const joy = $('#joy'), base = $('#base'), knob = $('#knob');
+  let jid = null, ox = 0, oy = 0, R = 58;
   const jset = (x, y) => { inp.x = x; inp.y = y; knob.style.setProperty('--kx', x * R + 'px'); knob.style.setProperty('--ky', y * R + 'px'); dirty = true; };
   joy.addEventListener('pointerdown', e => {
     if (jid !== null) return; jid = e.pointerId; joy.setPointerCapture(jid);
-    const r = joy.getBoundingClientRect(); ox = Math.max(r.left + 70, Math.min(r.right - 70, e.clientX)); oy = Math.max(r.top + 70, Math.min(r.bottom - 70, e.clientY));
+    const r = joy.getBoundingClientRect(), hb = base.offsetWidth / 2; R = hb * .62;
+    ox = Math.max(r.left + hb, Math.min(r.right - hb, e.clientX)); oy = Math.max(r.top + hb, Math.min(r.bottom - hb, e.clientY));
     base.style.left = ox - r.left + 'px'; base.style.top = oy - r.top + 'px'; jset(0, 0); e.preventDefault();
   });
   joy.addEventListener('pointermove', e => {
@@ -199,7 +202,7 @@ button{font:inherit;color:inherit}
   addEventListener('contextmenu', e => e.preventDefault());
   /* На компі для перевірки: стрілки, пробіл, Enter */
   const keys = {};
-  const kset = () => { const x = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), y = (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0), l = Math.hypot(x, y) || 1; jset(x / l, y / l); };
+  const kset = () => { R = base.offsetWidth * .31; const x = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), y = (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0), l = Math.hypot(x, y) || 1; jset(x / l, y / l); };
   addEventListener('keydown', e => { if (e.repeat) return; if (e.key.startsWith('Arrow')) { keys[e.key] = 1; kset(); e.preventDefault(); } else if (e.key === ' ') { aSet(1); e.preventDefault(); } else if (e.key === 'Enter' && ok && conn && conn.open) conn.send({ t: 's' }); });
   addEventListener('keyup', e => { if (e.key.startsWith('Arrow')) { keys[e.key] = 0; kset(); } else if (e.key === ' ') aSet(0); });
 
