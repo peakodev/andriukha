@@ -395,8 +395,27 @@ body.morning .fizz,body.sobered .fizz{display:none}
 .game{padding:clamp(1.2rem,3vw,2rem);border:3px solid var(--ink);background:var(--foam);color:var(--ink);box-shadow:8px 10px 0 rgba(26,11,5,.45)}
 .game h3{font:400 clamp(1.5rem,3.2vw,2.1rem)/1.05 var(--display)}
 .game>p{margin-top:.7rem;font-size:1rem}
-.who-q{display:grid;align-content:center;min-height:9.5rem;margin-top:1.2rem;padding:1.1rem;border:3px dashed var(--ink);font:400 clamp(1.15rem,2.3vw,1.5rem)/1.3 var(--display);text-wrap:pretty}
 .who-fine{min-height:3.4rem;margin:.9rem 0 1.1rem;font:600 1.45rem/1.15 var(--hand);color:var(--label)}
+/* Однорукий наливайко */
+.slot{--ih:clamp(92px,11vw,128px);margin-top:1.1rem}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;padding:.6rem;border:3px solid var(--ink);border-radius:14px;background:var(--glass)}
+.reel{height:var(--ih);overflow:hidden;border:3px solid var(--ink);border-radius:8px;background:#fff}
+.reel-strip{transform:translateY(calc(var(--i,0)*var(--ih)*-1));will-change:transform}
+.reel-strip.go{transition:transform var(--d,2s) cubic-bezier(.12,.72,.18,1)}
+.reel-it{height:var(--ih);display:grid;place-items:center;align-content:center;gap:.2rem;font:400 clamp(.68rem,1.4vw,.92rem)/1 var(--display);color:var(--ink);text-align:center}
+.reel-it img{width:calc(var(--ih)*.6);height:calc(var(--ih)*.6);border-radius:50%;object-fit:cover;border:3px solid var(--ink)}
+.reel-it svg{width:calc(var(--ih)*.58);height:calc(var(--ih)*.58)}
+.reel-it b{font:400 calc(var(--ih)*.46)/1 var(--display);color:var(--label)}
+.reel-it .all{display:grid;place-items:center;width:calc(var(--ih)*.6);height:calc(var(--ih)*.6);border-radius:50%;border:3px solid var(--ink);background:var(--label);color:var(--foam);font:400 calc(var(--ih)*.2)/1 var(--display)}
+.slot-out{min-height:2.4em;margin:1rem 0 0;font:400 clamp(1.3rem,2.8vw,1.9rem)/1.15 var(--display);color:var(--label);text-wrap:balance}
+.slot .btn{margin-top:1rem;font-size:1.25rem;padding:1rem 2rem 1.1rem}
+.slot .btn:disabled{opacity:.5}
+.slot-who{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.2rem}
+.slot-who button{width:46px;height:46px;padding:0;border:3px solid var(--ink);border-radius:50%;overflow:hidden;background:var(--glass)}
+.slot-who img{width:100%;height:100%;object-fit:cover}
+.slot-who button[aria-pressed=false]{opacity:.3;filter:grayscale(1)}
+.slot-note{margin:.6rem 0 0;font-size:.85rem}
+
 /* Тест на тверезість */
 .game.wide{grid-column:1/-1}
 .game>.who-fine{font-size:1.45rem}
@@ -870,12 +889,16 @@ dialog#scare::backdrop{background:#000}
       <h2 class="dv">Ігротека «Лєнти»</h2>
       <p class="note">Щоб не тільки хлебтати, а й клацати. Правило одне: спершу хильни, потім грай. Хто грає тверезий — той шахрай, аби його качка копнула.</p>
       <div class="games">
-        <div class="game" id="who">
-          <h3>Хто з нас, курва?</h3>
-          <p>Читаєте питання вголос. На «три» кожен тицяє пальцем у того, хто найбільше підходить. На кого показало найбільше пальців — той пʼє.</p>
-          <p class="who-q" id="whoQ" aria-live="polite">Наливайте. Питання вже гріються.</p>
-          <p class="who-fine" id="whoFine" aria-live="polite"></p>
-          <button type="button" class="btn" id="whoBtn">Давай питання</button>
+        <div class="game" id="slotGame">
+          <h3>Однорукий наливайко</h3>
+          <p>Смикни. Автомат скаже, хто пʼє, що і скільки.</p>
+          <div class="slot" id="slot">
+            <div class="reels" aria-hidden="true"><div class="reel"><div class="reel-strip"></div></div><div class="reel"><div class="reel-strip"></div></div><div class="reel"><div class="reel-strip"></div></div></div>
+            <p class="slot-out" id="slotOut" aria-live="polite">Хто перший?</p>
+            <button type="button" class="btn" id="slotBtn">Смикнути</button>
+            <div class="slot-who" id="slotWho" role="group" aria-label="Хто за столом"></div>
+            <p class="slot-note">Кого нема — тицьни його морду, і він не випаде.</p>
+          </div>
         </div>
         <div class="game" id="arenaGame">
           <h3>Арена лайдаків</h3>
@@ -1804,35 +1827,53 @@ dialog#scare::backdrop{background:#000}
   $$('.state').forEach(b => b.addEventListener('click', () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); play('pop'); }));
 
   /* ================= Ігротека ================= */
-  const WHO = cyc([
-    'Хто з нас першим обригає умивальник? Славіку, сиди тихо.',
-    'Хто з нас засне, не знявши мештів?',
-    'Хто з нас скаже «я по одній» і збреше, як пес?',
-    'Хто з нас завтра напише: «Хлопці, а шо вчора було?»',
-    'Хто з нас подзвонить колишній, най би його шляк трафив?',
-    'Хто з нас загубить телефон, а знайде в холодильнику?',
-    'Хто з нас у горах дійде далі першої галявини?',
-    'Хто з нас скаже, що то були бджоли?',
-    'Хто з нас найдовше пиздить тост?',
-    'Хто з нас утече першим, бо «завтра рано вставати»?',
-    'Хто з нас купить Фендера і не навчиться грати?',
-    'Хто з нас припаяє щось не туди?',
-    'Хто з нас сьогодні обійматиме тазик, як рідну маму?',
-    'Хто з нас найбільший лайдак?',
-    'Хто з нас заплатить за всіх і шкодуватиме до пенсії?',
-    'Хто з нас почне співати, аби його качка копнула?',
-    'Хто з нас скаже жінці, що був на нараді?',
-    'Хто з нас скаже «я більше не пʼю» — і збреше ще до обіду?',
-    'Хто з нас найдорожче обходиться таксистам?',
-    'Хто з нас танцює так, ніби його шляк трафив?',
-    'Хто з нас вийде «на хвильку подихати» і знайдеться в іншому районі?',
-    'Хто з нас найбільший варіят, коли вже за комір залито?'
-  ]);
-  const FINE = cyc(['Пʼє той, на кого показали. Без апеляцій.', 'Пʼє той, на кого показали, і той, хто показав останнім.', 'Показали на іменинника? Тоді пʼють усі, най не буде самотній.', 'Хто показав сам на себе — чесна людина. Йому подвійну.', 'Нічия? Пʼють обидва, і хутко, холєра.', 'Пʼє обраний. Тамада каже тост на десять секунд. Не вкладеться — пʼє теж.']);
-  let whoN = 0;
-  $('#whoBtn').addEventListener('click', e => {
-    $('#whoQ').textContent = WHO(); $('#whoFine').textContent = FINE();
-    e.currentTarget.textContent = ++whoN % 6 === 0 ? 'Ще, курва, ще' : 'Наступне питання'; play('pop');
+  /* ================= Однорукий наливайко ================= */
+  const SL_WHO = [['a', 'Андрій', 'face-andrii'], ['n', 'Назар', 'face-nazar'], ['m', 'Міша', 'face-mykhailo'], ['r', 'Роман', 'face-roman'], ['s', 'Славік', 'f-slavik'], ['k', 'Назар-2', 'f-nazar2'], ['t', 'Третяк', 'f-tretyak'], ['y', 'Юра', 'f-snowman'], ['*', 'Усі', '']];
+  const gl = d => `<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="${INK}" stroke-width="4" stroke-linejoin="round">${d}</g></svg>`;
+  const SL_DRINK = [
+    ['Пиво', 'пиво', gl('<rect x="12" y="18" width="30" height="38" rx="4" fill="#FFB300"/><path d="M42 26h8a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4h-8" fill="none"/><path d="M10 20c-4-8 6-14 11-9 4-7 14-5 15 1 6-2 10 4 6 8z" fill="#FFF4D6"/>')],
+    ['Віскі', 'віскі', gl('<path d="M12 14h40l-5 42H17z" fill="#fff"/><path d="M15.5 36h33L46 54H18z" fill="#C8741A" stroke="none"/><rect x="24" y="27" width="13" height="13" rx="2" fill="#dff3ff" stroke-width="3" transform="rotate(-12 30 33)"/>')],
+    ['Горілка', 'горілка', gl('<path d="M20 12h24l-4 42H24z" fill="#fff"/><path d="M22.5 24h19l-2.5 28h-14z" fill="#dff3ff" stroke="none"/>')],
+    ['Шо є', 'шо є', gl('<rect x="26" y="4" width="12" height="16" rx="2" fill="#6b3a12"/><rect x="16" y="18" width="32" height="42" rx="7" fill="#6b3a12"/><text x="32" y="50" text-anchor="middle" font-size="26" font-weight="700" fill="#FFF4D6" stroke="none" font-family="sans-serif">?</text>')],
+    ['Вода', 'вода', gl('<path d="M16 10h32l-4 46H20z" fill="#fff"/><path d="M18.5 28h27L43 54H21z" fill="#6ec3ff" stroke="none"/>')]
+  ];
+  const SL_NUM = [1, 2, 1, 2, 3, 0];
+  const SL = [
+    SL_WHO.map(w => '<div class="reel-it">' + (w[2] ? '<img src="img/' + w[2] + '.jpg" alt="">' : '<span class="all">УСІ</span>') + w[1] + '</div>'),
+    SL_DRINK.map(d => '<div class="reel-it">' + d[2] + d[0] + '</div>'),
+    SL_NUM.map(n => '<div class="reel-it"><b>' + (n ? '×' + n : 'пас') + '</b></div>')
+  ];
+  const reels = $$('#slot .reel-strip'), REPS = 7, slCur = [0, 0, 0], slOff = {}, slotBtn = $('#slotBtn'), slotOut = $('#slotOut'), slotWho = $('#slotWho');
+  reels.forEach((r, i) => { r.innerHTML = SL[i].join('').repeat(REPS); });
+  SL_WHO.slice(0, 8).forEach(w => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', w[1]); b.title = w[1];
+    b.innerHTML = '<img src="img/' + w[2] + '.jpg" alt="">';
+    b.addEventListener('click', () => { slOff[w[0]] = !slOff[w[0]]; b.setAttribute('aria-pressed', !slOff[w[0]]); play('pop'); });
+    slotWho.append(b);
+  });
+  const wpick = ws => { let r = Math.random() * ws.reduce((a, b) => a + b, 0); for (let i = 0; i < ws.length; i++) if ((r -= ws[i]) < 0) return i; return ws.length - 1; };
+  const spinReel = (i, idx, dur) => {
+    const r = reels[i]; r.classList.remove('go'); r.style.setProperty('--i', slCur[i]); void r.offsetHeight;
+    r.style.setProperty('--d', dur + 's'); r.classList.add('go'); r.style.setProperty('--i', (REPS - 1) * SL[i].length + idx); slCur[i] = idx;
+  };
+  slotBtn.addEventListener('click', () => {
+    if (slotBtn.disabled) return; slotBtn.disabled = true; slotOut.textContent = 'Крутиться…';
+    const on = [0, 1, 2, 3, 4, 5, 6, 7].filter(i => !slOff[SL_WHO[i][0]]), pool = on.length ? on : [0, 1, 2, 3, 4, 5, 6, 7];
+    const wi = pool.length > 1 && Math.random() < .08 ? 8 : pick(pool), di = wpick([3, 3, 3, 2, .6]), ni = wpick([2, 2, 2, 2, 1, 1]);
+    spinReel(0, wi, 1.7); spinReel(1, di, 2.3); spinReel(2, ni, 2.9);
+    for (let t = 0, gap = 40; t < 2800; gap *= 1.07, t += gap) setTimeout(() => play('tick'), t);
+    [1700, 2300].forEach(ms => setTimeout(() => play('thud'), ms));
+    setTimeout(() => {
+      const key = SL_WHO[wi][0], all = key === '*', name = all ? 'Усі' : NAME[key], drink = SL_DRINK[di][1], n = SL_NUM[ni];
+      let txt = !n ? (all ? 'Усі пасують. Автомат заїло — смикай ще.' : name + ' пасує. Везучий, падлюка.')
+        : name + ': ' + drink + ' ×' + n + '. ' + (all ? 'До дна, курва!' : n === 1 ? 'Легко відбувся.' : n === 2 ? 'Подвійну, курва!' : 'Пиздець тобі.');
+      if (n && drink === 'вода') txt += ' Вода — ганьба, але пий.';
+      if (n && key === 'y') txt += ' Юри нема — пʼє той, хто смикав.';
+      slotOut.textContent = txt; play(n >= 3 || (all && n) ? 'horn' : n === 2 ? 'clink' : n ? 'pop' : 'whistle');
+      const L = lanes.find(l => l.el.dataset.lane === 'ihry'), w = L && L.ws.find(x => x.key === key);
+      if (w && w.st === 'walk') say(w, n ? pick(['Знову я, курва?!', 'Та за шо?!', 'Наливай, шо вже', 'Автомат куплений!']) : 'А я пасую, лайдаки!');
+      slotBtn.disabled = false;
+    }, 3000);
   });
 
   try { localStorage.removeItem('lenta-shame'); } catch (e) {}
