@@ -397,24 +397,30 @@ body.morning .fizz,body.sobered .fizz{display:none}
 .game>p{margin-top:.7rem;font-size:1rem}
 .who-fine{min-height:3.4rem;margin:.9rem 0 1.1rem;font:600 1.45rem/1.15 var(--hand);color:var(--label)}
 /* Однорукий наливайко */
-.slot{--ih:clamp(92px,11vw,128px);margin-top:1.1rem}
+.slot{--ih:clamp(96px,13vw,172px);margin-top:1.2rem}
+.slot-set{display:grid;gap:1rem}
+.slot-lab{display:block;margin-bottom:.45rem;font:400 1rem/1.1 var(--display)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{padding:.45rem .8rem .5rem;border:2px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--foam);font-size:.9rem;font-weight:700}
+.chip[aria-pressed=false]{background:#fff;color:var(--ink);opacity:.5;text-decoration:line-through}
+.slot-who{display:flex;flex-wrap:wrap;gap:.4rem}
+.slot-who button{width:48px;height:48px;padding:0;border:3px solid var(--ink);border-radius:50%;overflow:hidden;background:var(--glass)}
+.slot-who img{width:100%;height:100%;object-fit:cover}
+.slot-who button[aria-pressed=false]{opacity:.3;filter:grayscale(1)}
+.slot-play{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:1.5rem;align-items:center;margin-top:1.4rem}
 .reels{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;padding:.6rem;border:3px solid var(--ink);border-radius:14px;background:var(--glass)}
 .reel{height:var(--ih);overflow:hidden;border:3px solid var(--ink);border-radius:8px;background:#fff}
 .reel-strip{transform:translateY(calc(var(--i,0)*var(--ih)*-1));will-change:transform}
 .reel-strip.go{transition:transform var(--d,2s) cubic-bezier(.12,.72,.18,1)}
-.reel-it{height:var(--ih);display:grid;place-items:center;align-content:center;gap:.2rem;font:400 clamp(.68rem,1.4vw,.92rem)/1 var(--display);color:var(--ink);text-align:center}
+.reel-it{height:var(--ih);display:grid;place-items:center;align-content:center;gap:.25rem;font:400 clamp(.66rem,1.45vw,1.05rem)/1 var(--display);color:var(--ink);text-align:center}
 .reel-it img{width:calc(var(--ih)*.6);height:calc(var(--ih)*.6);border-radius:50%;object-fit:cover;border:3px solid var(--ink)}
 .reel-it svg{width:calc(var(--ih)*.58);height:calc(var(--ih)*.58)}
 .reel-it b{font:400 calc(var(--ih)*.46)/1 var(--display);color:var(--label)}
 .reel-it .all{display:grid;place-items:center;width:calc(var(--ih)*.6);height:calc(var(--ih)*.6);border-radius:50%;border:3px solid var(--ink);background:var(--label);color:var(--foam);font:400 calc(var(--ih)*.2)/1 var(--display)}
-.slot-out{min-height:2.4em;margin:1rem 0 0;font:400 clamp(1.3rem,2.8vw,1.9rem)/1.15 var(--display);color:var(--label);text-wrap:balance}
-.slot .btn{margin-top:1rem;font-size:1.25rem;padding:1rem 2rem 1.1rem}
+.slot .btn{font-size:1.35rem;padding:1.1rem 2.2rem 1.2rem}
 .slot .btn:disabled{opacity:.5}
-.slot-who{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.2rem}
-.slot-who button{width:46px;height:46px;padding:0;border:3px solid var(--ink);border-radius:50%;overflow:hidden;background:var(--glass)}
-.slot-who img{width:100%;height:100%;object-fit:cover}
-.slot-who button[aria-pressed=false]{opacity:.3;filter:grayscale(1)}
-.slot-note{margin:.6rem 0 0;font-size:.85rem}
+.slot-out{min-height:3.4em;margin:1.1rem 0 0;font:400 clamp(1.3rem,2.6vw,2rem)/1.15 var(--display);color:var(--label);text-wrap:balance}
+@media (max-width:860px){.slot-play{grid-template-columns:1fr;gap:1rem}}
 
 /* Тест на тверезість */
 .game.wide{grid-column:1/-1}
@@ -889,23 +895,19 @@ dialog#scare::backdrop{background:#000}
       <h2 class="dv">Ігротека «Лєнти»</h2>
       <p class="note">Щоб не тільки хлебтати, а й клацати. Правило одне: спершу хильни, потім грай. Хто грає тверезий — той шахрай, аби його качка копнула.</p>
       <div class="games">
-        <div class="game" id="slotGame">
+        <div class="game wide" id="slotGame">
           <h3>Однорукий наливайко</h3>
-          <p>Смикни. Автомат скаже, хто пʼє, що і скільки.</p>
+          <p>Познач, що є на столі й хто за столом. Далі смикай — автомат скаже, хто пʼє, що і скільки.</p>
           <div class="slot" id="slot">
-            <div class="reels" aria-hidden="true"><div class="reel"><div class="reel-strip"></div></div><div class="reel"><div class="reel-strip"></div></div><div class="reel"><div class="reel-strip"></div></div></div>
-            <p class="slot-out" id="slotOut" aria-live="polite">Хто перший?</p>
-            <button type="button" class="btn" id="slotBtn">Смикнути</button>
-            <div class="slot-who" id="slotWho" role="group" aria-label="Хто за столом"></div>
-            <p class="slot-note">Кого нема — тицьни його морду, і він не випаде.</p>
+            <div class="slot-set">
+              <div><b class="slot-lab">Що на столі</b><div class="chips" id="slotBar" role="group" aria-label="Що на столі"></div></div>
+              <div><b class="slot-lab">Хто за столом</b><div class="slot-who" id="slotWho" role="group" aria-label="Хто за столом"></div></div>
+            </div>
+            <div class="slot-play">
+              <div class="reels" aria-hidden="true"><div class="reel"><div class="reel-strip"></div></div><div class="reel"><div class="reel-strip"></div></div><div class="reel"><div class="reel-strip"></div></div></div>
+              <div><button type="button" class="btn" id="slotBtn">Смикнути</button><p class="slot-out" id="slotOut" aria-live="polite">Хто перший?</p></div>
+            </div>
           </div>
-        </div>
-        <div class="game" id="arenaGame">
-          <h3>Арена лайдаків</h3>
-          <p>Оті чоловічки внизу — не для краси. Кожен обирає собі бійця і ставить на нього чарку. Тиснеш «Нацькувати» — двоє випадкових пиздяться до крові. Чий боєць програв, той пʼє.</p>
-          <p>Руками теж можна: хапай за морду, тряси, поки не наригає, і хуяр одним в іншого. Самі вони теж чубляться — за пляшку, за тост і просто так.</p>
-          <p class="who-fine" id="arenaOut" aria-live="polite">Бійці розминаються.</p>
-          <button type="button" class="btn" id="arenaBtn">Нацькувати</button>
         </div>
         <div class="game wide" id="testGame">
           <h3>Тест на тверезість</h3>
@@ -1828,48 +1830,72 @@ dialog#scare::backdrop{background:#000}
 
   /* ================= Ігротека ================= */
   /* ================= Однорукий наливайко ================= */
-  const SL_WHO = [['a', 'Андрій', 'face-andrii'], ['n', 'Назар', 'face-nazar'], ['m', 'Міша', 'face-mykhailo'], ['r', 'Роман', 'face-roman'], ['s', 'Славік', 'f-slavik'], ['k', 'Назар-2', 'f-nazar2'], ['t', 'Третяк', 'f-tretyak'], ['y', 'Юра', 'f-snowman'], ['*', 'Усі', '']];
-  const gl = d => `<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="${INK}" stroke-width="4" stroke-linejoin="round">${d}</g></svg>`;
-  const SL_DRINK = [
-    ['Пиво', 'пиво', gl('<rect x="12" y="18" width="30" height="38" rx="4" fill="#FFB300"/><path d="M42 26h8a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4h-8" fill="none"/><path d="M10 20c-4-8 6-14 11-9 4-7 14-5 15 1 6-2 10 4 6 8z" fill="#FFF4D6"/>')],
-    ['Віскі', 'віскі', gl('<path d="M12 14h40l-5 42H17z" fill="#fff"/><path d="M15.5 36h33L46 54H18z" fill="#C8741A" stroke="none"/><rect x="24" y="27" width="13" height="13" rx="2" fill="#dff3ff" stroke-width="3" transform="rotate(-12 30 33)"/>')],
-    ['Горілка', 'горілка', gl('<path d="M20 12h24l-4 42H24z" fill="#fff"/><path d="M22.5 24h19l-2.5 28h-14z" fill="#dff3ff" stroke="none"/>')],
-    ['Шо є', 'шо є', gl('<rect x="26" y="4" width="12" height="16" rx="2" fill="#6b3a12"/><rect x="16" y="18" width="32" height="42" rx="7" fill="#6b3a12"/><text x="32" y="50" text-anchor="middle" font-size="26" font-weight="700" fill="#FFF4D6" stroke="none" font-family="sans-serif">?</text>')],
-    ['Вода', 'вода', gl('<path d="M16 10h32l-4 46H20z" fill="#fff"/><path d="M18.5 28h27L43 54H21z" fill="#6ec3ff" stroke="none"/>')]
+  const SL_WHO = [['a', 'Андрій', 'face-andrii'], ['n', 'Назар', 'face-nazar'], ['m', 'Міша', 'face-mykhailo'], ['r', 'Роман', 'face-roman'], ['s', 'Славік', 'f-slavik'], ['k', 'Назар-2', 'f-nazar2'], ['t', 'Третяк', 'f-tretyak'], ['y', 'Юра', 'f-snowman']];
+  const gl = d => `<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${d}</g></svg>`;
+  const lt = (x, y, c) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="20" font-weight="900" fill="${c}" stroke="none" font-family="sans-serif">М</text>`;
+  const MUG = '<rect x="12" y="18" width="30" height="38" rx="4" fill="#FFB300"/><path d="M42 26h8a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4h-8" fill="none"/><path d="M10 20c-4-8 6-14 11-9 4-7 14-5 15 1 6-2 10 4 6 8z" fill="#FFF4D6"/>';
+  const BAR = [
+    { k: 'w', chip: 'Віскар офісний', lab: 'Віскар', res: 'віскар офісний', on: true, ic: gl('<path d="M12 14h40l-5 42H17z" fill="#fff"/><path d="M15.500 36h33L46 54H18z" fill="#C8741A" stroke="none"/><rect x="24" y="27" width="13" height="13" rx="2" fill="#dff3ff" stroke-width="3" transform="rotate(-12 30 33)"/>') },
+    { k: 't', chip: 'Текіла, блядь', lab: 'Текіла', res: 'текіла', on: true, ic: gl('<path d="M18 18h24l-4 38H22z" fill="#fff"/><path d="M20.500 30h19l-2.500 24h-14z" fill="#F2D24B" stroke="none"/><path d="M38 8a12 12 0 0 1 18 14z" fill="#8ae234"/>') },
+    { k: 'v', chip: 'Горілка, рідненька', lab: 'Горілка', res: 'горілка', on: true, ic: gl('<path d="M20 12h24l-4 42H24z" fill="#fff"/><path d="M22.500 24h19l-2.500 28h-14z" fill="#dff3ff" stroke="none"/>') },
+    { k: 'mb', chip: 'Пиво Міші (шмурдяк)', lab: 'Пиво Міші', res: 'Мішин шмурдяк', on: true, ic: gl(MUG + lt(27, 46, INK)) },
+    { k: 'mn', chip: 'Наливки Міші (теж шмурдяк)', lab: 'Наливка', res: 'Мішина наливка', on: true, ic: gl('<rect x="27" y="4" width="10" height="14" rx="2" fill="#FFF4D6"/><circle cx="32" cy="38" r="20" fill="#8E1B3A"/>' + lt(32, 45, '#FFF4D6')) },
+    { k: 'sb', chip: 'Пиво магазинне, хуйове', lab: 'Пиво хуйове', res: 'пиво магазинне, хуйове', on: true, ic: gl('<rect x="18" y="8" width="28" height="48" rx="6" fill="#3d8b5f"/><path d="M18 22h28M18 42h28" fill="none"/><rect x="24" y="27" width="16" height="10" fill="#FFF4D6" stroke="none"/>') },
+    { k: 'g', chip: 'Джин хуйовий', lab: 'Джин', res: 'джин хуйовий', on: false, ic: gl('<path d="M18 10h28l-3 46H21z" fill="#fff"/><path d="M20 26h24l-2 28H22z" fill="#bfe9ff" stroke="none"/><circle cx="46" cy="14" r="8" fill="#8ae234"/><path d="M30 4l-4 44" fill="none" stroke-width="3"/>') },
+    { k: 'wn', chip: 'Вино з пакета, їбать його', lab: 'Вино', res: 'вино з пакета', on: false, ic: gl('<path d="M18 6h28c0 18-4 28-14 28S18 24 18 6z" fill="#fff"/><path d="M20 18h24c-1 9-5 14-12 14s-11-5-12-14z" fill="#8E1B3A" stroke="none"/><path d="M32 34v20M22 56h20" fill="none"/>') },
+    { k: 'c', chip: 'Коньяк підозрілий, блядь', lab: 'Коньяк', res: 'коньяк підозрілий', on: false, ic: gl('<path d="M14 10h36c4 16-4 30-18 30S10 26 14 10z" fill="#fff"/><path d="M13.500 24h37c-1 9-8 14-18.500 14S14.500 33 13.500 24z" fill="#C8741A" stroke="none"/><path d="M32 40v12M20 56h24" fill="none"/>') },
+    { k: 'sh', chip: 'Шампунь, хтось таки приніс, дебіл', lab: 'Шампунь', res: 'шампанське', on: false, ic: gl('<path d="M24 6h16l-3 32h-10z" fill="#fff"/><path d="M25.500 16h13l-2 20h-9z" fill="#F2D24B" stroke="none"/><path d="M32 38v16M22 56h20" fill="none"/><circle cx="48" cy="12" r="3" fill="#F2D24B"/><circle cx="52" cy="24" r="2.500" fill="#F2D24B"/>') }
   ];
-  const SL_NUM = [1, 2, 1, 2, 3, 0];
-  const SL = [
-    SL_WHO.map(w => '<div class="reel-it">' + (w[2] ? '<img src="img/' + w[2] + '.jpg" alt="">' : '<span class="all">УСІ</span>') + w[1] + '</div>'),
-    SL_DRINK.map(d => '<div class="reel-it">' + d[2] + d[0] + '</div>'),
-    SL_NUM.map(n => '<div class="reel-it"><b>' + (n ? '×' + n : 'пас') + '</b></div>')
+  const HID = [
+    { lab: 'Вода', res: 'вода', tail: 'Ганьба, але пий.', ic: gl('<path d="M16 10h32l-4 46H20z" fill="#fff"/><path d="M18.500 28h27L43 54H21z" fill="#6ec3ff" stroke="none"/>') },
+    { lab: 'Копняк', res: 'копни сусіда', tail: 'Замість чарки. Бий від душі.', act: true, ic: gl('<path d="M22 6h16v26l18 10v12H16V40l6-4z" fill="#6b3a12"/><path d="M16 48h40" fill="none"/>') },
+    { lab: 'Крик', res: 'гаркни на когось', tail: 'Замість чарки. Гучно, курва.', act: true, ic: gl('<path d="M8 24h12l22-14v44L20 40H8z" fill="#D7261E"/><path d="M50 20c6 6 6 18 0 24" fill="none"/>') },
+    { lab: 'Тиць', res: 'тицьни в когось', tail: 'Кого тицьнув — той п’є за тебе.', act: true, ic: gl('<path d="M6 26h32a5 5 0 0 1 0 10H28v4h8a4 4 0 0 1 0 8h-8v2h6a4 4 0 0 1 0 8H18c-8 0-12-6-12-12z" fill="#F2C29B"/>') }
   ];
-  const reels = $$('#slot .reel-strip'), REPS = 7, slCur = [0, 0, 0], slOff = {}, slotBtn = $('#slotBtn'), slotOut = $('#slotOut'), slotWho = $('#slotWho');
-  reels.forEach((r, i) => { r.innerHTML = SL[i].join('').repeat(REPS); });
-  SL_WHO.slice(0, 8).forEach(w => {
-    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', w[1]); b.title = w[1];
+  const rit = h => '<div class="reel-it">' + h + '</div>';
+  const whoHTML = w => rit(w ? '<img src="img/' + w[2] + '.jpg" alt="">' + w[1] : '<span class="all">УСІ</span>Усі');
+  const drHTML = d => rit(d.ic + d.lab), numHTML = n => rit('<b>' + (n ? '×' + n : 'пас') + '</b>');
+  const NUMS = [1, 2, 1, 2, 3, 0], reels = $$('#slot .reel-strip'), slPrev = [0, 1, 2].map(() => rit('<b>?</b>')), slotBtn = $('#slotBtn'), slotOut = $('#slotOut');
+  let slSt = { bar: {}, off: {} };
+  try { const v = JSON.parse(localStorage.getItem('lenta-bar') || 'null'); if (v && v.bar && v.off) slSt = v; } catch (e) {}
+  const slSave = () => { try { localStorage.setItem('lenta-bar', JSON.stringify(slSt)); } catch (e) {} };
+  const barOn = d => d.k in slSt.bar ? slSt.bar[d.k] : d.on;
+  reels.forEach((r, i) => { r.innerHTML = slPrev[i]; });
+  BAR.forEach(d => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = d.chip; b.setAttribute('aria-pressed', barOn(d));
+    b.addEventListener('click', () => { slSt.bar[d.k] = !barOn(d); b.setAttribute('aria-pressed', barOn(d)); slSave(); play('pop'); });
+    $('#slotBar').append(b);
+  });
+  SL_WHO.forEach(w => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', !slSt.off[w[0]]); b.setAttribute('aria-label', w[1]); b.title = w[1];
     b.innerHTML = '<img src="img/' + w[2] + '.jpg" alt="">';
-    b.addEventListener('click', () => { slOff[w[0]] = !slOff[w[0]]; b.setAttribute('aria-pressed', !slOff[w[0]]); play('pop'); });
-    slotWho.append(b);
+    b.addEventListener('click', () => { slSt.off[w[0]] = !slSt.off[w[0]]; b.setAttribute('aria-pressed', !slSt.off[w[0]]); slSave(); play('pop'); });
+    $('#slotWho').append(b);
   });
   const wpick = ws => { let r = Math.random() * ws.reduce((a, b) => a + b, 0); for (let i = 0; i < ws.length; i++) if ((r -= ws[i]) < 0) return i; return ws.length - 1; };
-  const spinReel = (i, idx, dur) => {
-    const r = reels[i]; r.classList.remove('go'); r.style.setProperty('--i', slCur[i]); void r.offsetHeight;
-    r.style.setProperty('--d', dur + 's'); r.classList.add('go'); r.style.setProperty('--i', (REPS - 1) * SL[i].length + idx); slCur[i] = idx;
+  const spinReel = (i, list, idx, dur) => {
+    const r = reels[i], reps = Math.max(4, Math.ceil(30 / list.length));
+    r.classList.remove('go'); r.innerHTML = slPrev[i] + list.join('').repeat(reps); r.style.setProperty('--i', 0); void r.offsetHeight;
+    r.style.setProperty('--d', dur + 's'); r.classList.add('go'); r.style.setProperty('--i', 1 + (reps - 1) * list.length + idx); slPrev[i] = list[idx];
   };
   slotBtn.addEventListener('click', () => {
-    if (slotBtn.disabled) return; slotBtn.disabled = true; slotOut.textContent = 'Крутиться…';
-    const on = [0, 1, 2, 3, 4, 5, 6, 7].filter(i => !slOff[SL_WHO[i][0]]), pool = on.length ? on : [0, 1, 2, 3, 4, 5, 6, 7];
-    const wi = pool.length > 1 && Math.random() < .08 ? 8 : pick(pool), di = wpick([3, 3, 3, 2, .6]), ni = wpick([2, 2, 2, 2, 1, 1]);
-    spinReel(0, wi, 1.7); spinReel(1, di, 2.3); spinReel(2, ni, 2.9);
+    if (slotBtn.disabled) return;
+    const people = SL_WHO.filter(w => !slSt.off[w[0]]), bar = BAR.filter(barOn);
+    if (!bar.length) { slotOut.textContent = 'Спершу познач, що є на столі, курва.'; return; }
+    if (!people.length) { slotOut.textContent = 'За столом нікого? Познач хоч когось, лайдаку.'; return; }
+    slotBtn.disabled = true; slotOut.textContent = 'Крутиться…';
+    const all = people.length > 1 && Math.random() < .07, wl = people.map(whoHTML).concat(all ? [whoHTML(null)] : []), wi = all ? wl.length - 1 : Math.floor(Math.random() * people.length);
+    const hid = Math.random() < .12 ? pick(HID) : null, dl = bar.map(drHTML).concat(hid ? [drHTML(hid)] : []), di = hid ? dl.length - 1 : Math.floor(Math.random() * bar.length), d = hid || bar[di];
+    const ni = wpick([2, 2, 2, 2, 1, 1]), n = NUMS[ni];
+    spinReel(0, wl, wi, 1.7); spinReel(1, dl, di, 2.3); spinReel(2, NUMS.map(numHTML), ni, 2.9);
     for (let t = 0, gap = 40; t < 2800; gap *= 1.07, t += gap) setTimeout(() => play('tick'), t);
     [1700, 2300].forEach(ms => setTimeout(() => play('thud'), ms));
     setTimeout(() => {
-      const key = SL_WHO[wi][0], all = key === '*', name = all ? 'Усі' : NAME[key], drink = SL_DRINK[di][1], n = SL_NUM[ni];
+      const key = all ? '*' : people[wi][0], name = all ? 'Усі' : NAME[key];
       let txt = !n ? (all ? 'Усі пасують. Автомат заїло — смикай ще.' : name + ' пасує. Везучий, падлюка.')
-        : name + ': ' + drink + ' ×' + n + '. ' + (all ? 'До дна, курва!' : n === 1 ? 'Легко відбувся.' : n === 2 ? 'Подвійну, курва!' : 'Пиздець тобі.');
-      if (n && drink === 'вода') txt += ' Вода — ганьба, але пий.';
-      if (n && key === 'y') txt += ' Юри нема — пʼє той, хто смикав.';
-      slotOut.textContent = txt; play(n >= 3 || (all && n) ? 'horn' : n === 2 ? 'clink' : n ? 'pop' : 'whistle');
+        : name + ': ' + d.res + ' ×' + n + '. ' + (d.tail || (all ? 'До дна, курва!' : n === 1 ? 'Легко відбувся.' : n === 2 ? 'Подвійну, курва!' : 'Пиздець тобі.'));
+      if (n && key === 'y') txt += ' Юри нема — відбуває той, хто смикав.';
+      slotOut.textContent = txt; play(!n ? 'whistle' : d.act ? 'yell' : n >= 3 || all ? 'horn' : n === 2 ? 'clink' : 'pop');
       const L = lanes.find(l => l.el.dataset.lane === 'ihry'), w = L && L.ws.find(x => x.key === key);
       if (w && w.st === 'walk') say(w, n ? pick(['Знову я, курва?!', 'Та за шо?!', 'Наливай, шо вже', 'Автомат куплений!']) : 'А я пасую, лайдаки!');
       slotBtn.disabled = false;
@@ -1877,24 +1903,6 @@ dialog#scare::backdrop{background:#000}
   });
 
   try { localStorage.removeItem('lenta-shame'); } catch (e) {}
-  const arenaOut = $('#arenaOut');
-  $('#arenaBtn').addEventListener('click', () => {
-    const L = lanes.find(l => l.el.dataset.lane === 'ihry');
-    if (!L) { arenaOut.textContent = 'У тебе вимкнені анімації, тож бійці сплять. Бийтеся самі.'; return; }
-    if (L.fight) { arenaOut.textContent = 'Та вже пиздяться, курва. Дочекайся гонга.'; return; }
-    const free = L.ws.filter(w => w.st === 'walk');
-    if (free.length < 2) { arenaOut.textContent = 'Бійці ще лежать. Дай їм хвильку, шляк би їх трафив.'; return; }
-    const a = free.splice(Math.floor(Math.random() * free.length), 1)[0], b = pick(free);
-    arenaOut.textContent = 'Бʼються ' + NAME[a.key] + ' і ' + NAME[b.key] + '. Ставки зроблено, руками не лізти.'; play('gong');
-    L.el.scrollIntoView({ block: 'end', behavior: 'smooth' });
-    startFight(a, b, null, ft => {
-      arenaOut.textContent = ft.broken ? 'Бій зірвано. Хто ліз руками — пʼє штрафну.'
-        : ft.peace ? 'Помирились, падлюки. Ставки згоріли — пʼють усі.'
-        : ft.lose ? 'Програв ' + NAME[ft.lose.key] + '. Хто на нього ставив — пʼє. ' + NAME[ft.win.key] + ' пригощає сам себе.'
-        : 'Нічия. Пʼють обидва табори.';
-    });
-  });
-
   /* ================= Тест на тверезість (тс-с-с) ================= */
   sfx.scream = () => {
     const t = AC.currentTime, g = AC.createGain();
