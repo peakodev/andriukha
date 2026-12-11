@@ -93,7 +93,6 @@ h2{font:400 clamp(2.3rem,6.6vw,5rem)/1 var(--display);letter-spacing:-.01em;text
 .banda{background:var(--glass);padding-top:clamp(7rem,14vw,11rem)}
 .cards{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(1.2rem,2.6vw,2.2rem);margin-top:clamp(2.5rem,6vw,4.5rem)}
 .card{grid-column:span 2;position:relative;display:flex;flex-direction:column;background:var(--foam);color:var(--ink);border:3px solid var(--ink);box-shadow:8px 10px 0 rgba(0,0,0,.45);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(var(--r,0deg));transition:transform .18s ease-out}
-.card:nth-child(7),.card:nth-child(8){grid-column:span 3}
 .card-photo{position:relative;aspect-ratio:4/3;overflow:hidden;border-bottom:3px solid var(--ink);background:var(--glass)}
 .card-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 .stamp{position:absolute;right:.6rem;bottom:.6rem;padding:.2rem .6rem .28rem;background:var(--label);color:var(--foam);font:400 .8rem/1.1 var(--display);transform:rotate(-6deg)}
@@ -141,7 +140,7 @@ dialog p{padding:.7rem .3rem 1rem;font:600 1.6rem/1.15 var(--hand)}
 .koleso{background:var(--amber)}
 .koleso .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
 .wheel-box{--size:min(78vw,440px);position:relative;width:var(--size);height:var(--size);margin-inline:auto}
-.wheel{position:absolute;inset:0;border-radius:50%;border:6px solid var(--ink);background:conic-gradient(var(--glass) 0 45deg,var(--foam) 0 90deg,var(--label) 0 135deg,var(--ribbon) 0 180deg,var(--amber-deep) 0 225deg,var(--glass) 0 270deg,var(--foam) 0 315deg,var(--label) 0);box-shadow:8px 10px 0 rgba(26,11,5,.35);transition:transform 4.2s cubic-bezier(.12,.72,.08,1)}
+.wheel{position:absolute;inset:0;border-radius:50%;border:6px solid var(--ink);background:conic-gradient(var(--glass) 0 40deg,var(--foam) 0 80deg,var(--label) 0 120deg,var(--ribbon) 0 160deg,var(--amber-deep) 0 200deg,var(--glass) 0 240deg,var(--foam) 0 280deg,var(--label) 0 320deg,var(--ribbon) 0);box-shadow:8px 10px 0 rgba(26,11,5,.35);transition:transform 4.2s cubic-bezier(.12,.72,.08,1)}
 .wheel span{position:absolute;left:50%;top:50%;font:400 clamp(.72rem,2.5vw,1.02rem)/1 var(--display);white-space:nowrap;transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--size)*-.35))}
 .wheel span:nth-child(1),.wheel span:nth-child(3),.wheel span:nth-child(6),.wheel span:nth-child(8){color:var(--foam)}
 .wheel-pin{position:absolute;left:50%;top:-16px;width:0;height:0;margin-left:-18px;border:18px solid transparent;border-top:34px solid var(--ink);z-index:2}
@@ -647,6 +646,19 @@ dialog#scare::backdrop{background:#000}
             <p class="yura-say" id="yuraSay" aria-live="polite"></p>
           </div>
         </li>
+        <li class="card" style="--r:1.3deg">
+          <div class="card-photo"><img src="img/c-bodia.jpg" width="560" height="420" loading="lazy" alt="Бодя по груди в річці показує два великі пальці"><span class="stamp">Кент</span></div>
+          <div class="card-body">
+            <h3>Бодя Кент</h3>
+            <p class="role">Автомагнат і хімік</p>
+            <p class="bio">Тачок у нього — їбанутися: Кенго, Ауді, Гольф і татів Саньйонг, який він бере «на годинку» розпиздувати. Телефони міняє через річку: зайшов з телефоном, вийшов без — і вже є привід купити новий. Гострий перець хуярить, як насіння, а з бухла хімічить таке, що Менделєєв у труні крутиться. Вип’єш його коктейль — або просвітлієш, або здохнеш.</p>
+            <dl class="meters">
+              <div><dt>Літраж</dt><dd><i style="--v:80%"></i></dd><b>80%</b></div>
+              <div><dt>Шанс лєнти</dt><dd><i style="--v:55%"></i></dd><b>55%</b></div>
+              <div><dt>Швидкість втечі</dt><dd><i style="--v:95%"></i></dd><b>95%</b></div>
+            </dl>
+          </div>
+        </li>
       </ul>
     </div>
     <div class="lane" data-lane="banda"></div>
@@ -693,6 +705,8 @@ dialog#scare::backdrop{background:#000}
         <figure class="shot" style="--r:2deg" data-par=".02"><button type="button"><img src="img/table.jpg" width="1100" height="785" loading="lazy" alt="Селфі за довгим столом у пабі, всюди келихи пива"><figcaption>Нарада. Одне питання на порядку денному, і воно в келихах. Протокол вів хуй знає хто.</figcaption></button></figure>
         <figure class="shot tall" style="--r:-1.6deg" data-par=".06"><button type="button"><img src="img/flag.jpg" width="710" height="904" loading="lazy" alt="Компанія з зелено-чорним прапором в офісі, позаду вежа з коробок від піци"><figcaption>Перемогли вежу з піци. Вежа позаду, порожня. Гідність — теж.</figcaption></button></figure>
         <figure class="shot tall" style="--r:1.9deg" data-par=".08"><button type="button"><img src="img/fog.jpg" width="710" height="904" loading="lazy" alt="Роман у худі з металевим горнятком стоїть у густому тумані"><figcaption>Роман на Осмолоді. Це не туман, це його перегар.</figcaption></button></figure>
+        <figure class="shot" style="--r:1.5deg" data-par=".05"><button type="button"><img src="img/bodia-lab.jpg" width="1100" height="797" loading="lazy" alt="Бодя в капелюсі й круглих окулярах мішає щось у казанку серед колб"><figcaption>Бодя хімічить. Що в казанку — не знає ніхто, навіть Бодя. Пити будуть усі.</figcaption></button></figure>
+        <figure class="shot" style="--r:-1.7deg" data-par=".03"><button type="button"><img src="img/bodia-river.jpg" width="1100" height="753" loading="lazy" alt="Бодя по груди в річці показує два великі пальці"><figcaption>Бодя шукає телефон. Не знайшов. Зате є привід купити новий — третій за рік.</figcaption></button></figure>
         <p class="scrawl">Далі слідство ні хуя не пам’ятає.</p>
       </div>
     </div>
@@ -857,7 +871,7 @@ dialog#scare::backdrop{background:#000}
       <div class="wheel-box">
         <div class="wheel-pin" aria-hidden="true"></div>
         <div class="wheel" id="wheel" aria-hidden="true">
-          <span style="--a:22.5deg">Андрій</span><span style="--a:67.5deg">Назар</span><span style="--a:112.5deg">Міша</span><span style="--a:157.5deg">Роман</span><span style="--a:202.5deg">Славік</span><span style="--a:247.5deg">Назар-2</span><span style="--a:292.5deg">Третяк</span><span style="--a:337.5deg">Юра</span>
+          <span style="--a:20deg">Андрій</span><span style="--a:60deg">Назар</span><span style="--a:100deg">Міша</span><span style="--a:140deg">Роман</span><span style="--a:180deg">Славік</span><span style="--a:220deg">Назар-2</span><span style="--a:260deg">Третяк</span><span style="--a:300deg">Юра</span><span style="--a:340deg">Бодя</span>
         </div>
         <div class="wheel-hub" aria-hidden="true"></div>
       </div>
@@ -884,6 +898,7 @@ dialog#scare::backdrop{background:#000}
         <button type="button" class="runner" data-who="k" aria-label="Зловити Назара в окулярах"><img src="img/f-nazar2.jpg" alt=""></button>
         <button type="button" class="runner" data-who="t" aria-label="Зловити Третяка"><img src="img/f-tretyak.jpg" alt=""></button>
         <button type="button" class="runner" data-who="y" aria-label="Зловити Юру"><img src="img/f-snowman.jpg" alt=""></button>
+        <button type="button" class="runner" data-who="b" aria-label="Зловити Бодю"><img src="img/f-bodia.jpg" alt=""></button>
       </div>
       <p class="quip" id="quip" aria-live="polite"></p>
     </div>
@@ -1243,14 +1258,15 @@ dialog#scare::backdrop{background:#000}
     'Славік. Досвід має: умивальник уже хрещений. Сьогодні йде на підвищення — в тазик.',
     'Назар в окулярах. Зняв окуляри, щоб не бачити, куди летить. Не помогло: летить усюди, шляк би його трафив.',
     'Третяк. Бізнесмен не блює — він «фіксує збитки». Інвестори в шоці, килим теж.',
-    'Юра. Встиг додому й наригав там, у тиші, сам на сам. Соціофоб навіть блює без свідків.'
+    'Юра. Встиг додому й наригав там, у тиші, сам на сам. Соціофоб навіть блює без свідків.',
+    'Бодя Кент. Сам нахімічив — сам і наригав. Перець вийшов тим самим маршрутом, а телефон, курва, знову втопив. Тепер в унітазі.'
   ];
   const wheel = $('#wheel'), verdict = $('#verdict'), spinBtn = $('#spinBtn');
   let wrot = 0, spins = 0;
   spinBtn.addEventListener('click', () => {
     const i = Math.floor(Math.random() * VERD.length);
     spinBtn.disabled = true; verdict.textContent = 'Крутиться, як стеля о другій ночі…';
-    wrot = Math.ceil(wrot / 360) * 360 + 360 * 5 + (360 - (i * 45 + 22.5)) + (Math.random() * 28 - 14);
+    wrot = Math.ceil(wrot / 360) * 360 + 360 * 5 + (360 - (i * 40 + 20)) + (Math.random() * 24 - 12);
     wheel.style.transform = 'rotate(' + wrot + 'deg)';
     setTimeout(() => {
       spins++;
@@ -1268,7 +1284,8 @@ dialog#scare::backdrop{background:#000}
     y: ['Юра: «Я вже майже вдома був, блядь»', 'Юра: «Мене тут і не було»', 'Юра: «Не чіпай, я інтроверт, нахуй»'],
     s: ['Славік: «Я тільки до умивальника!»', 'Славік: «Я в трубу бачив — там наливають»', 'Славік: «Пусти, я червоний не від сорому»'],
     k: ['Назар в окулярах: «Ви мене з тамадою сплутали, холєра»', 'Назар в окулярах: «Я не той Назар, блядь!»', 'Назар в окулярах: «Без окулярів я б вас і не побачив»'],
-    t: ['Третяк: «У мене зустріч з інвестором. У барі»', 'Третяк: «То не втеча, то оптимізація»', 'Третяк: «Рахунок — на Андрія, він іменинник»']
+    t: ['Третяк: «У мене зустріч з інвестором. У барі»', 'Третяк: «То не втеча, то оптимізація»', 'Третяк: «Рахунок — на Андрія, він іменинник»'],
+    b: ['Бодя: «Я по телефон, він у річці!»', 'Бодя: «Мене Кенго чекає, двигун гріється»', 'Бодя: «Пусти, курва, в мене перець на плиті!»']
   };
   const arena = $('#arena'), runners = $$('.runner'), gameBtn = $('#gameBtn'), gameScore = $('#gameScore'), gameTime = $('#gameTime'), quip = $('#quip');
   let playing = false, score = 0, left = 20, mover, ticker;
@@ -1430,7 +1447,7 @@ dialog#scare::backdrop{background:#000}
 
   /* ================= Чоловічки ================= */
   const cyc = a => { let i = Math.floor(Math.random() * a.length); return () => a[i++ % a.length]; };
-  const F = { A: 'face-andrii', AH: 'f-andrii-hat', AG: 'f-andrii-greece', AY: 'f-andrii-young', N: 'face-nazar', NS: 'f-nazar-sleep', M: 'face-mykhailo', MY: 'f-misha-young', MB: 'f-misha-bees', R: 'face-roman', S: 'f-slavik', SH: 'f-slavik-hat', SC: 'f-slavik-cap', K: 'f-nazar2', T: 'f-tretyak', Y: 'f-snowman' };
+  const F = { A: 'face-andrii', AH: 'f-andrii-hat', AG: 'f-andrii-greece', AY: 'f-andrii-young', N: 'face-nazar', NS: 'f-nazar-sleep', M: 'face-mykhailo', MY: 'f-misha-young', MB: 'f-misha-bees', R: 'face-roman', S: 'f-slavik', SH: 'f-slavik-hat', SC: 'f-slavik-cap', K: 'f-nazar2', T: 'f-tretyak', Y: 'f-snowman', B: 'f-bodia', BH: 'f-bodia-hat', BS: 'f-bodia-shades', BP: 'f-bodia-panama' };
   const INK = '#1A0B05', SKIN = '#F2C29B';
   const limb = (cls, d, col, w, extra = '') => `<g class="${cls}"><path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 5}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>${extra}</g>`;
   const hand = (x, y) => `<circle cx="${x}" cy="${y}" r="6.5" fill="${SKIN}" stroke="${INK}" stroke-width="3"/>`;
@@ -1442,7 +1459,9 @@ dialog#scare::backdrop{background:#000}
     suit: { shirt: '#2b2f3a', pants: '#2b2f3a', tie: true, bag: true },
     spy: { shirt: '#3d8b5f', spy: true },
     solder: { shirt: '#8a8a8a', hold: `<path d="M100 34L120 18" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M119 19l10-8" stroke="#F08A00" stroke-width="4" stroke-linecap="round"/><circle class="smoke" cx="131" cy="6" r="4.5" fill="#FFF4D6"/>` },
-    tazik: { shirt: '#3d5a80', pants: '#6b4a2b', tazik: true }
+    tazik: { shirt: '#3d5a80', pants: '#6b4a2b', tazik: true },
+    kent: { shirt: '#4b5d2a', pants: '#2f3b4a', hold: `<rect x="93" y="9" width="16" height="28" rx="3" fill="#22262e" stroke="${INK}" stroke-width="3"/><rect x="96.5" y="13" width="9" height="17" fill="#7fd4ff"/>` },
+    pepper: { shirt: '#4b5d2a', pants: '#2f3b4a', hold: `<path d="M97 36c-3-15 5-28 21-33 5 12-4 29-21 33z" fill="#D7261E" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M97 36l-5 7" stroke="#3d8b5f" stroke-width="5" stroke-linecap="round"/>` }
   };
   const bodySVG = kind => {
     if (kind === 'snow') return `<svg class="w-body" viewBox="0 0 120 132" aria-hidden="true"><path d="M32 44L6 24M88 44l26-22" stroke="#5a3a1a" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="44" r="28" fill="#fff" stroke="${INK}" stroke-width="4"/><circle cx="60" cy="96" r="36" fill="#fff" stroke="${INK}" stroke-width="4"/><circle cx="60" cy="40" r="3.5" fill="${INK}"/><circle cx="60" cy="56" r="3.5" fill="${INK}"/></svg>`;
@@ -1471,14 +1490,14 @@ dialog#scare::backdrop{background:#000}
   };
   const LANES = {
     hero: ['AH lab', 'MY morty', 'T suit', 'S spy'],
-    banda: ['K walk', 'S spy', 'N beer', 'Y snow'],
+    banda: ['K walk', 'S spy', 'B kent', 'N beer', 'Y snow'],
     tosty: ['A lab puke', 'M tazik', 'SH morty', 'R solder'],
-    dokazy: ['AG lab', 'SC morty', 'MB beer', 'T suit'],
-    hory: ['AY lab', 'MY morty', 'S spy', 'K walk', 'NS beer'],
+    dokazy: ['AG lab', 'SC morty', 'BH pepper', 'MB beer', 'T suit'],
+    hory: ['AY lab', 'MY morty', 'S spy', 'K walk', 'NS beer', 'BP kent'],
     koleso: ['AH lab puke', 'M morty', 'R solder', 'T suit'],
-    ihry: ['A lab', 'SH morty', 'N beer', 'K walk', 'M tazik', 'Y snow']
+    ihry: ['A lab', 'SH morty', 'N beer', 'BS pepper', 'K walk', 'M tazik', 'Y snow']
   };
-  const NAME = { a: 'Андрій', n: 'Назар', m: 'Міша', r: 'Роман', s: 'Славік', k: 'Назар в окулярах', t: 'Третяк', y: 'Юра' };
+  const NAME = { a: 'Андрій', n: 'Назар', m: 'Міша', r: 'Роман', s: 'Славік', k: 'Назар в окулярах', t: 'Третяк', y: 'Юра', b: 'Бодя' };
   const WSAY = {
     a: cyc(['Вуба-луба-даб-даб, курва!', 'Я не пʼяний, я з іншого виміру', 'Мені сьогодні можна все', 'Де мій Фендер, блядь?', 'Портал відкрився — і я туди наригав']),
     m: cyc(['Йой, Андрію, може, досить?', 'То були бджоли, бігме!', 'Залежності нема. Перевіряю щодня', 'Тазик у мене. Де — не скажу']),
@@ -1487,7 +1506,8 @@ dialog#scare::backdrop{background:#000}
     s: cyc(['Бачу в трубу — наливають!', 'Умивальник сам винен', 'Я не червоний, то світло таке']),
     k: cyc(['Я не той Назар, холєра!', 'Без окулярів я вас не бачу — і слава богу', 'Тамада — он той, без гальм']),
     t: cyc(['Три пива в одні руки. То бізнес', 'Рахунок — на іменинника', 'Фотки злив я. Нема за що']),
-    y: cyc(['Я вийшов з хати. Запишіть дату', 'Тану, курва. Занесіть мене назад'])
+    y: cyc(['Я вийшов з хати. Запишіть дату', 'Тану, курва. Занесіть мене назад']),
+    b: cyc(['Телефон у річці. Третій за рік, курва', 'Зараз нахімічу — пийте і не здохніть', 'Перець не гострий, то ви слабкі', 'Кенго, Ауді, Гольф. Вибирай, на чому їдеш', 'Татів Саньйонг я взяв тільки на годинку'])
   };
   const SAYS = {
     held: ['Пусти, курва!', 'Постав, де взяв!', 'Я висоти боюсь, холєро!', 'Мамо, я лечу!', 'Не тряси, бо наригаю!', 'Руки забери, лайдаку!'],
@@ -1836,7 +1856,7 @@ dialog#scare::backdrop{background:#000}
 
   /* ================= Ігротека ================= */
   /* ================= Однорукий наливайко ================= */
-  const SL_WHO = [['a', 'Андрій', 'face-andrii'], ['n', 'Назар', 'face-nazar'], ['m', 'Міша', 'face-mykhailo'], ['r', 'Роман', 'face-roman'], ['s', 'Славік', 'f-slavik'], ['k', 'Назар-2', 'f-nazar2'], ['t', 'Третяк', 'f-tretyak'], ['y', 'Юра', 'f-snowman']];
+  const SL_WHO = [['a', 'Андрій', 'face-andrii'], ['n', 'Назар', 'face-nazar'], ['m', 'Міша', 'face-mykhailo'], ['r', 'Роман', 'face-roman'], ['s', 'Славік', 'f-slavik'], ['k', 'Назар-2', 'f-nazar2'], ['t', 'Третяк', 'f-tretyak'], ['y', 'Юра', 'f-snowman'], ['b', 'Бодя', 'f-bodia']];
   const gl = d => `<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${d}</g></svg>`;
   const lt = (x, y, c) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="20" font-weight="900" fill="${c}" stroke="none" font-family="sans-serif">М</text>`;
   const MUG = '<rect x="12" y="18" width="30" height="38" rx="4" fill="#FFB300"/><path d="M42 26h8a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4h-8" fill="none"/><path d="M10 20c-4-8 6-14 11-9 4-7 14-5 15 1 6-2 10 4 6 8z" fill="#FFF4D6"/>';
