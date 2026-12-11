@@ -2204,7 +2204,7 @@ dialog#scare::backdrop{background:#000}
   let vxBusy = false, vxT = 0, vxCur = null;
   const vxNext = ms => { clearTimeout(vxT); vxT = setTimeout(vxSay, ms); };
   const vxSay = () => {
-    if (!VX || vxBusy || !fxOn || soberOn || !AC || AC.state !== 'running' || document.hidden || scareD.open || gplay.disabled) { vxNext(6000); return; }
+    if (!VX || vxBusy || narCur || azA || azSeq || !fxOn || soberOn || !AC || AC.state !== 'running' || document.hidden || scareD.open || gplay.disabled) { vxNext(6000); return; }
     const ws = []; lanes.forEach(L => { if (L.vis) L.ws.forEach(w => { if (w.st === 'walk' && VX[w.key]) ws.push(w); }); });
     const w = ws.length ? pick(ws) : null, k = w ? w.key : pick(Object.keys(VX)), c = pick(['m', 'k', 'p']), i = Math.floor(Math.random() * VX[k][c].length);
     const src = 'snd/' + k + '-' + c + (i + 1) + '.mp3', a = vxA[src] || (vxA[src] = new Audio(src));
@@ -2269,10 +2269,11 @@ dialog#scare::backdrop{background:#000}
 
   const AZ_NAR = ["Перед нами — Андрій звичайний. Рідкісний карпатський вид. Живиться шашликом, пивом і власними обіцянками.", "Борідка карпатська. Відросла десь між другою і третьою вершиною. У ній досі знаходять крихти торішнього шашлику.", "Окуляри програміста. Без них Андрій не бачить ні стежки, ні помилок у власному коді. З ними теж не бачить, зате впевнено.", "Жовта куртка. Її видно з будь-якого схилу і навіть із космосу. Зручно, коли треба знайти, хто знову завів усіх не туди.", "Ракетка для сквошу. Між походами самець ганяє м’ячик у скляній коробці. Навіщо — наука досі не знає.", "Гітара. Особина вчиться грати. Вовки довкола вже підвивають. Мрія має назву Фендер."];
   const azCap = $('#azCap'), azTraits = [...document.querySelectorAll('.az-trait')], azFilm = $('#azFilm'), azAud = {}; let azA = null, azTm = 0, azSeq = false;
-  const azFree = () => { if (vxBusy === 'az') { vxBusy = false; if (musicTimer) setMood(); } };
+  const vxHush = () => { if (vxCur) { try { vxCur.pause(); } catch (e) {} } };
+  const azFree = () => { if (vxBusy === 'az' && !azSeq) { vxBusy = false; if (musicTimer) setMood(); vxNext(10000 + Math.random() * 10000); } };
   const azStop = () => { clearTimeout(azTm); if (azA) { azA.onended = azA.onerror = null; azA.pause(); azA = null; } azFree(); };
   const azSay = (i, next) => {
-    narStop(); azStop(); azCap.textContent = AZ_NAR[i]; azTraits.forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
+    narStop(); azStop(); vxHush(); azCap.textContent = AZ_NAR[i]; azTraits.forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
     if (!fxOn) { if (next) azTm = setTimeout(next, 5500); return; }
     const src = 'snd/nar-' + i + '.mp3', a = azAud[src] || (azAud[src] = new Audio(src)); azA = a; vxBusy = 'az';
     if (musicTimer && AC) musicBus.gain.setTargetAtTime(.1, AC.currentTime, .12);
@@ -2286,7 +2287,7 @@ dialog#scare::backdrop{background:#000}
     azSeq = true; azFilm.textContent = 'Стоп, досить'; let i = 0;
     const step = () => {
       if (!azSeq) return;
-      if (i >= AZ_NAR.length) { azSeq = false; azFilm.textContent = 'Ще раз, з початку'; azTraits.forEach(b => b.setAttribute('aria-pressed', false)); azCap.textContent = 'Кінець фільму. Жоден Андрій під час зйомок не постраждав. Оператор — так.'; return; }
+      if (i >= AZ_NAR.length) { azSeq = false; azFree(); azFilm.textContent = 'Ще раз, з початку'; azTraits.forEach(b => b.setAttribute('aria-pressed', false)); azCap.textContent = 'Кінець фільму. Жоден Андрій під час зйомок не постраждав. Оператор — так.'; return; }
       azSay(i++, () => { azTm = setTimeout(step, 450); });
     };
     step();
@@ -2321,11 +2322,11 @@ dialog#scare::backdrop{background:#000}
   const slCur = () => { const y = scrollY + innerHeight * .4; let c = slSecs[0]; for (const s of slSecs) if (docTop(s) <= y) c = s; return c; };
   const slTargets = () => { const out = []; slSecs.forEach(s => { out.push({ y: docTop(s), sec: s }); $$('.stop, .bees, .fender, .letter', s).forEach(b => out.push({ y: docTop(b) - 84, sec: s })); }); return out.sort((a, b) => a.y - b.y); };
   const narA = {}, narDone = new Set(); let narCur = null, narKey = '', narTm = 0, slBusy = false;
-  const narStop = () => { clearTimeout(narTm); if (!narCur) return; const a = narCur; narCur = null; a.onended = a.onerror = null; a.pause(); narEl.classList.remove('on'); if (vxBusy === 'nar') { vxBusy = false; if (musicTimer) setMood(); } };
+  const narStop = () => { clearTimeout(narTm); if (!narCur) return; const a = narCur; narCur = null; a.onended = a.onerror = null; a.pause(); narEl.classList.remove('on'); if (vxBusy === 'nar') { vxBusy = false; if (musicTimer) setMood(); vxNext(10000 + Math.random() * 10000); } };
   const narGo = (k, force) => {
     if (!NAR[k] || narDone.has(k) || !fxOn) return;
     if (!force && (vxBusy || !AC || AC.state !== 'running' || document.hidden || scareD.open || gplay.disabled)) return;
-    narStop(); if (azSeq) { azSeq = false; azFilm.textContent = 'Дивитись фільм'; } azStop(); if (vxCur) { try { vxCur.pause(); } catch (e) {} }
+    narStop(); if (azSeq) { azSeq = false; azFilm.textContent = 'Дивитись фільм'; } azStop(); vxHush();
     const a = narA[k] || (narA[k] = new Audio('snd/sl-' + k + '.mp3')); narDone.add(k); narKey = k; narCur = a; vxBusy = 'nar';
     narTxt.textContent = NAR[k]; narEl.classList.add('on');
     if (musicTimer && AC) musicBus.gain.setTargetAtTime(.1, AC.currentTime, .12);
@@ -2416,7 +2417,7 @@ dialog#scare::backdrop{background:#000}
   let pkVis = false, pkBottles = 0, pkHours = 0, pkKm = 0, pkLostTill = 0, pkLast = 0, pkNextMis = 0, pkNextFix = 0, pkRun = null;
   const pkStats = () => { peakStat.innerHTML = '<span>Шампанського відкрито<b>' + pkBottles + '</b></span><span>Блукали хащами<b>' + pkHours + ' год</b></span><span>Скороходи Назара<b>' + (pkKm ? 'самі ' + pkKm + ' км. Назар — 0' : '0 км') + '</b></span>'; };
   const pkPop = c => {
-    pkBottles++; pkStats(); c.el.classList.add('p-drink'); pkSay(c, pick(PK_TOP), 2400); play('pop'); if (c.key === 'a') hkPlay('top');
+    pkBottles++; pkStats(); c.el.classList.add('p-drink'); pkSay(c, pick(PK_TOP), 2400); if (!narCur && !azA) { play('pop'); if (c.key === 'a') hkPlay('top'); }
     const ch = document.createElement('i'); ch.className = 'pk-champ';
     let h = '<b class="cork" style="--dx:' + (40 + Math.random() * 70).toFixed(0) + 'px;--dy:-' + (60 + Math.random() * 30).toFixed(0) + 'px"></b>';
     for (let i = 0; i < 12; i++) h += '<b style="--dx:' + (Math.random() * 160 - 80).toFixed(0) + 'px;--dy:' + (-10 - Math.random() * 80).toFixed(0) + 'px;animation-delay:' + (i * 25) + 'ms"></b>';
@@ -2430,7 +2431,7 @@ dialog#scare::backdrop{background:#000}
     else if (m[1] === 'stop') c.hold = now + 2200;
     else if (m[1] === 'puff') { const f = document.createElement('i'); f.className = 'pk-puff'; f.style.left = (c.x - 34) + 'px'; f.style.top = (c.y - 42) + 'px'; pkLife.append(f); setTimeout(() => f.remove(), 1300); }
     else if (m[1] === 'stars') { const st = $('.w-stars', c.el); st.style.display = 'block'; c.hold = now + 1800; setTimeout(() => { st.style.display = ''; }, 2400); }
-    if (m[2]) play(m[2]);
+    if (m[2] && !narCur && !azA) play(m[2]);
   };
   const pkCry = t => { const el = document.createElement('span'); el.className = 'pk-say on'; el.textContent = t; el.style.transform = 'translate3d(' + (80 + Math.random() * 190).toFixed(0) + 'px,' + (300 + Math.random() * 110).toFixed(0) + 'px,0) translate(-50%,-100%)'; pkLife.append(el); setTimeout(() => el.remove(), 1500); };
   const pkLose = (ms, hrs) => {
@@ -2494,7 +2495,7 @@ dialog#scare::backdrop{background:#000}
   new IntersectionObserver(en => { pkVis = en[0].isIntersecting; }, { rootMargin: '80px' }).observe(peak);
   pkNextMis = performance.now() + 2500; pkNextFix = performance.now() + 4000; requestAnimationFrame(pkStep);
   window.__pk = { get vis() { return pkVis; }, top: pkTop, targets: slTargets, get bottles() { return pkBottles; }, C: pkC, F: pkF, go: slGo, nar: narGo, get busy() { return slBusy; }, get narKey() { return narCur ? narKey : ''; } };
-  window.__vx = { say: () => { vxBusy = false; vxSay(); }, get busy() { return vxBusy; } };
+  window.__vx = { say: () => { if (vxBusy === true) vxBusy = false; vxSay(); }, get busy() { return vxBusy; }, get cur() { return vxCur; } };
 })();
 </script>
 </body>
