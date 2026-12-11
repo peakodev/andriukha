@@ -112,6 +112,48 @@ h2{font:400 clamp(2.3rem,6.6vw,5rem)/1 var(--display);letter-spacing:-.01em;text
 .yura-say{font:600 1.35rem/1.15 var(--hand);min-height:1.6rem}
 
 /* 19:30 */
+.andrii{background:var(--amber);overflow:clip}
+.az-fact{margin-top:1.6rem;min-height:4.6em;max-width:24em;font:400 clamp(1.35rem,3.2vw,2.4rem)/1.15 var(--display);text-wrap:balance}
+.az-fact.pop{animation:azpop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes azpop{from{transform:scale(.92) rotate(-1.5deg);opacity:.2}}
+.az-meta{margin-top:.8rem;font:600 1.4rem/1.15 var(--hand)}
+.az-conv{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,4vw,3rem);align-items:start;margin-top:1.8rem}
+.az-said{font:400 clamp(1.25rem,2.8vw,1.9rem)/1.15 var(--display);text-wrap:balance}
+.az-range{width:100%;height:2.4rem;margin-top:1.2rem;accent-color:var(--label)}
+.az-real{padding:1.2rem 1.4rem 1.4rem;border:3px solid var(--ink);background:var(--foam);box-shadow:6px 8px 0 rgba(26,11,5,.35);transform:rotate(1deg)}
+.az-real b{display:block;font:400 clamp(2.2rem,6vw,4rem)/1 var(--display);color:var(--label)}
+.az-real ul{display:grid;gap:.4rem;margin:1rem 0 0;padding:0;list-style:none}
+.az-real li{display:flex;justify-content:space-between;gap:1rem;padding-bottom:.3rem;border-bottom:2px dashed rgba(26,11,5,.3)}
+.az-real li span:last-child{font-weight:700;white-space:nowrap}
+.az-real p{margin-top:.9rem;font:600 1.45rem/1.15 var(--hand)}
+.az-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.7rem,1.6vw,1.1rem);margin-top:1.8rem}
+.az-card{position:relative;min-height:9.5rem;padding:1rem;border:3px solid var(--ink);background:var(--ink);color:var(--foam);box-shadow:5px 6px 0 rgba(26,11,5,.35);text-align:left;font:400 clamp(1rem,1.9vw,1.3rem)/1.15 var(--display)}
+.az-card:nth-child(odd){transform:rotate(-1deg)}
+.az-card:nth-child(even){transform:rotate(.8deg)}
+.az-card small{display:block;margin-top:.7rem;font:600 .8rem/1 var(--body);color:var(--amber)}
+.az-card i{position:absolute;inset:0;display:grid;align-content:center;padding:.9rem;background:var(--foam);color:var(--ink);font:600 clamp(1.15rem,2vw,1.45rem)/1.15 var(--hand);font-style:normal;opacity:0;transform:rotate(6deg) scale(.85);transition:opacity .2s,transform .25s}
+.az-card[aria-pressed=true] i{opacity:1;transform:none}
+.az-q{margin-top:1.4rem;max-width:22em;font:600 clamp(1.8rem,4.6vw,3.2rem)/1.08 var(--hand)}
+.az-opts{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.3rem}
+.az-opts .btn{padding:.75rem 1.2rem .85rem;font-size:1rem}
+.az-ans{margin-top:1.2rem;min-height:3.9em;max-width:30em;font:400 clamp(1.05rem,2vw,1.35rem)/1.3 var(--display)}
+.az-wild{display:grid;grid-template-columns:minmax(0,21rem) 1fr;gap:clamp(1.2rem,4vw,3rem);align-items:start;margin-top:1.8rem}
+.az-tv{position:relative;margin:0;border:3px solid var(--ink);background:var(--ink);box-shadow:6px 8px 0 rgba(26,11,5,.35);transform:rotate(-1.2deg)}
+.az-tv img{display:block;width:100%;height:auto}
+.az-tv em{position:absolute;left:.6rem;top:.6rem;padding:.15rem .55rem .22rem;background:var(--label);color:var(--foam);font:700 .8rem/1.2 var(--body);font-style:normal}
+.az-tv figcaption{min-height:6.2em;padding:.7rem .9rem .9rem;color:var(--foam);font:600 clamp(1.15rem,2vw,1.4rem)/1.2 var(--hand)}
+.az-traits{display:grid;gap:.6rem}
+.az-trait{display:grid;grid-template-columns:auto 1fr;gap:.1rem .9rem;align-items:center;padding:.7rem 1rem .8rem;border:3px solid var(--ink);background:var(--foam);color:var(--ink);text-align:left;box-shadow:4px 5px 0 rgba(26,11,5,.3)}
+.az-trait::before{content:"\25B6";grid-row:span 2;font-size:1.1rem}
+.az-trait b{font:400 clamp(1.05rem,2vw,1.35rem)/1.1 var(--display)}
+.az-trait span{grid-column:2;font-style:italic}
+.az-trait[aria-pressed=true]{background:var(--ink);color:var(--foam)}
+.az-bingo{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;max-width:46rem;margin-top:1.8rem}
+.az-cell{min-height:5.6rem;padding:.45rem;border:3px solid var(--ink);background:var(--foam);color:var(--ink);font:400 clamp(.6rem,1.5vw,1rem)/1.15 var(--display);text-wrap:balance;overflow-wrap:anywhere;transition:transform .12s}
+.az-cell[aria-pressed=true]{background:var(--label);color:var(--foam);transform:rotate(-2deg) scale(.97)}
+.az-cell.win{background:var(--ink);color:var(--amber)}
+.az-bst{min-height:2.6em;max-width:30em;margin-top:1.2rem;font:400 clamp(1.1rem,2.2vw,1.5rem)/1.25 var(--display)}
+@media (max-width:860px){.az-conv,.az-wild{grid-template-columns:1fr}.az-cards{grid-template-columns:repeat(2,1fr)}.az-tv{max-width:19rem}}
 .tosty{background:var(--label)}
 .tosty .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
 .bubble{position:relative;padding:clamp(1.4rem,3vw,2.2rem);background:var(--foam);color:var(--ink);border:3px solid var(--ink);border-radius:26px;box-shadow:8px 10px 0 rgba(26,11,5,.4);min-height:13.5rem;display:grid;align-content:center}
@@ -664,6 +706,66 @@ dialog#scare::backdrop{background:#000}
     <div class="lane" data-lane="banda"></div>
   </section>
 
+  <section id="andrii" class="band andrii has-lane" data-p="0.9">
+    <div class="wrap">
+      <p class="when">19:00</p>
+      <h2 class="dv">Андрієзнавство</h2>
+      <p class="note">Наука про іменинника. Матеріал зібрали очевидці, які ходили з ним у гори й вижили. Перевірено на трьох походах, одному сплаві і хуй зна скількох пивах.</p>
+
+      <div class="stop">
+        <div class="stop-head"><h3>Офіційні факти</h3><button type="button" class="btn" id="azFactBtn">Дай факт</button></div>
+        <p class="az-fact" id="azFact" aria-live="polite">Тисни кнопку. Наука вже налила й чекає.</p>
+        <p class="az-meta" id="azFactN">Чак Норріс нервово курить за гаражами.</p>
+      </div>
+
+      <div class="stop">
+        <div class="stop-head"><h3>Конвертер хвилин Андрія</h3></div>
+        <p class="note">Він каже «хвилин двадцять». Посунь повзунок і подивись, скільки це в людських.</p>
+        <div class="az-conv">
+          <div><p class="az-said" id="azSaid"></p><input type="range" class="az-range" id="azMin" min="5" max="60" step="5" value="20" aria-label="Скільки хвилин назвав Андрій"></div>
+          <div class="az-real" id="azReal" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="stop-head"><h3>Перекладач з андріївської</h3></div>
+        <p class="note">Тицяй у фразу — побачиш, що він, курва, насправді мав на увазі.</p>
+        <div class="az-cards" id="azCards"></div>
+        <p class="az-meta" id="azTrN"></p>
+      </div>
+
+      <div class="stop">
+        <div class="stop-head"><h3>Цитатник. Хто це сказав?</h3></div>
+        <p class="az-q" id="azQ"></p>
+        <div class="az-opts" id="azOpts"></div>
+        <p class="az-ans" id="azAns" aria-live="polite"></p>
+      </div>
+
+      <div class="stop">
+        <div class="stop-head"><h3>Андрій у дикій природі</h3><button type="button" class="btn" id="azFilm">Дивитись фільм</button></div>
+        <p class="note">Польовий визначник для тих, хто вперше йде з ним у Горгани. З голосом диктора, тож зроби гучніше.</p>
+        <div class="az-wild">
+          <figure class="az-tv"><img src="img/andrii-card.jpg" width="350" height="550" loading="lazy" alt="Андрій з піднятим кулаком у барі"><em>● Дика природа</em><figcaption id="azCap" aria-live="polite">Тисни «Дивитись фільм» або тицяй в ознаки поруч.</figcaption></figure>
+          <div class="az-traits">
+            <button type="button" class="az-trait" data-i="1" aria-pressed="false"><b>Борідка</b><span>Barba carpatica</span></button>
+            <button type="button" class="az-trait" data-i="2" aria-pressed="false"><b>Окуляри</b><span>Specula programmatoris</span></button>
+            <button type="button" class="az-trait" data-i="3" aria-pressed="false"><b>Жовта куртка</b><span>Tunica flava</span></button>
+            <button type="button" class="az-trait" data-i="4" aria-pressed="false"><b>Ракетка</b><span>Racquetum squash</span></button>
+            <button type="button" class="az-trait" data-i="5" aria-pressed="false"><b>Гітара</b><span>Chordae discipuli</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="stop-head"><h3>Похідне бінго з Андрієм</h3><button type="button" class="btn" id="azBreset">Стерти ганьбу</button></div>
+        <p class="note">Відмічай, що вже було у ваших походах. Збери лінію — по горизонталі, вертикалі чи навскоси.</p>
+        <div class="az-bingo" id="azBingo"></div>
+        <p class="az-bst" id="azBst" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="lane" data-lane="andrii"></div>
+  </section>
+
   <section id="tosty" class="band tosty on-dark has-lane" data-p="1.2">
     <div class="wrap">
       <div>
@@ -1056,7 +1158,7 @@ dialog#scare::backdrop{background:#000}
 </dialog>
 <dialog id="lb" aria-label="Збільшене фото"><img alt=""><p></p></dialog>
 
-<script src="js/chars.js"></script>
+<script src="js/chars.js?v=6"></script>
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -1490,6 +1592,7 @@ dialog#scare::backdrop{background:#000}
   };
   const LANES = {
     hero: ['AH lab', 'MY morty', 'T suit', 'S spy'],
+    andrii: ['A lab', 'AG lab puke', 'AY lab', 'AH lab'],
     banda: ['K walk', 'S spy', 'B kent', 'N beer', 'Y snow'],
     tosty: ['A lab puke', 'M tazik', 'SH morty', 'R solder'],
     dokazy: ['AG lab', 'SC morty', 'BH pepper', 'MB beer', 'T suit'],
@@ -2023,6 +2126,101 @@ dialog#scare::backdrop{background:#000}
     if (w) say(w, VX[k][c][i], 3200);
   };
   if (VX) vxNext(9000);
+
+  /* ================= Андрієзнавство: факти, конвертер, перекладач, цитати, диктор, бінго ================= */
+  const AZ_FACTS = ["Коли Андрій каже «хвилин двадцять», годинник мовчки підлаштовується. Сонце теж.", "Андрій не губиться. Він відкриває нові маршрути, яких ще нема на карті. І не буде.", "Його код компілюється з першого разу. Просто з поваги. І трохи зі страху.", "Git-конфлікти, побачивши Андрія, вирішуються самі. Тихо й без свідків.", "Дощ у Карпатах іде тільки тому, що Андрій дозволив протестувати дощовики.", "Вогнище розгоряється сильніше, щойно він бере гітару. Щоб тріщати голосніше за нього.", "Сквошний м’ячик сам повертається до Андрія. Каже, з ним цікавіше, ніж зі стіною.", "Гори не стають вищими. Це Андрій, курва, додає нові вершини в план.", "Його жовту куртку видно з космосу. NASA бере її за орієнтир, а ведмеді — за попередження.", "Андрій не старіє. Це календар п’яніє.", "Андрій ніколи не запізнюється. Це всі інші приходять на «хвилин двадцять» раніше.", "Андрій не п’є сам. З ним завжди його Alcohol Intelligence."];
+  const azFact = $('#azFact'), azFactN = $('#azFactN'), azOrder = AZ_FACTS.map((_, i) => i).sort(() => Math.random() - .5); let azSeen = 0;
+  $('#azFactBtn').addEventListener('click', e => {
+    azFact.textContent = AZ_FACTS[azOrder[azSeen % azOrder.length]]; azSeen++;
+    azFact.classList.remove('pop'); void azFact.offsetWidth; azFact.classList.add('pop');
+    azFactN.textContent = 'Факт № ' + azSeen + '. Достовірність: ' + (101 + Math.floor(Math.random() * 60)) + '%. Перевірено науково.';
+    e.currentTarget.textContent = azSeen >= AZ_FACTS.length ? 'Ще, курва, ще' : 'Ще факт'; play('stamp');
+  });
+
+  const azMin = $('#azMin'), azSaid = $('#azSaid'), azReal = $('#azReal');
+  const azHM = m => [Math.floor(m / 60) ? Math.floor(m / 60) + ' год' : '', m % 60 ? m % 60 + ' хв' : ''].filter(Boolean).join(' ');
+  const azCalc = () => {
+    const m = +azMin.value, it = m <= 5 ? [['Дорога по пиво', 5]] : [['Власне дорога', m * 3], ['«Там є стежка». Стежки нема', m * 2], ['Привал на шашлик, бо без нього не рахується', 40], ['Фото в жовтій куртці', 15]];
+    if (m >= 20) it.push(['Заблукали. Тобто «відкрили новий маршрут»', 45]);
+    if (m >= 40) it.push(['«А давай ще одну гору, вона поруч»', 120]);
+    const tot = it.reduce((s, x) => s + x[1], 0);
+    azSaid.textContent = 'Андрій каже: «Та там хвилин ' + m + '».';
+    azReal.innerHTML = '<b>' + azHM(tot) + '</b><ul>' + it.map(x => '<li><span>' + x[0] + '</span><span>' + azHM(x[1]) + '</span></li>').join('') + '</ul><p>' + (m <= 5 ? 'Про пиво він не бреше ніколи. Це святе.' : tot > 300 ? 'Бери намет, ліхтарик і заповіт.' : tot > 180 ? 'Подзвони мамі, скажи, що любиш.' : 'Ще по-божому. Але воду візьми.') + '</p>';
+  };
+  azMin.addEventListener('input', () => { azCalc(); play('tick'); }); azCalc();
+
+  const AZ_TR = [["«Хвилин двадцять»", "Дві години, якщо не заблукаємо. Три, якщо заблукаємо. А ми, курва, заблукаємо."], ["«Там є стежка»", "Колись була. На карті 1986 року — точно."], ["«Легкий маршрут»", "Легкий для того, хто пройшов його тричі й забув, як плакав."], ["«Я тільки гляну код»", "До ранку. Дві кави, один рефакторинг, і прод лежить."], ["«Беремо мінімум речей»", "Гітару теж беремо. Це ж мінімум. Нести будеш ти."], ["«Погода буде норм»", "Дощовики в рюкзак. Усім. Особливо лимонний."], ["«Ще одну пісню і спати»", "Спати о третій. Пісень було дев’ять. Усі — одна й та сама."], ["«Я не втомився»", "Здихає. Але вершина ж ось-ось. Ну майже."], ["«Це не дощ, це туман»", "Це дощ. Але красивий, блядь."], ["«По одній і по домах»", "По шість. Додому — на лежак в офісі."], ["«Я майже не пив»", "Рахував тільки перші три. Далі рахував Назар, а Назар спав."], ["«Мені сьогодні можна»", "Йому, курва, і вчора було можна. І завтра буде."]];
+  const azCards = $('#azCards'), azTrN = $('#azTrN');
+  azCards.innerHTML = AZ_TR.map(t => '<button type="button" class="az-card" aria-pressed="false">' + t[0] + '<small>тицьни — перекладу</small><i>' + t[1] + '</i></button>').join('');
+  const azTrShow = () => { const n = azCards.querySelectorAll('[aria-pressed=true]').length; azTrN.textContent = n === AZ_TR.length ? 'Усе розшифровано. Тепер ти знаєш андріївську краще за Андрія.' : 'Розшифровано: ' + n + ' з ' + AZ_TR.length; };
+  azCards.addEventListener('click', e => { const b = e.target.closest('.az-card'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); if (on) play('pop'); azTrShow(); }); azTrShow();
+
+  const AZ_Q = [["А планування якесь треба, нє? Не заплануєш не підеш", ["Сунь-цзи", "Стів Джобс"], "Запам’ятай цю думку — зараз він її сам і спростує."], ["Хз, я таких далеких майбутніх подій не планую)", ["Нострадамус", "Будда"], "І це та сама людина, яка щойно казала «не заплануєш — не підеш»."], ["То точно, кожному буде свій маршрут) І своя гора", ["Григорій Сковорода", "Пауло Коельйо"], "Глибоко. Гору він потім усе одно переплутав."], ["річка то гарна і довга, але подорож буде коротка)", ["Геракліт", "Конфуцій"], "Про сплав. Або про життя. Або про пиво. Він і сам не знає."], ["Alcohol Inteligence. Точно прибуде)", ["Ілон Маск", "Сем Альтман"], "Штучний інтелект у нього свій. Працює на пиві, галюцинує так само."]];
+  const azQ = $('#azQ'), azOpts = $('#azOpts'), azAns = $('#azAns'); let azQi = 0, azScore = 0;
+  const azAsk = () => {
+    const q = AZ_Q[azQi]; azQ.textContent = '«' + q[0] + '»'; azAns.textContent = 'Цитата ' + (azQi + 1) + ' з ' + AZ_Q.length + '. Дослівно. Хто це сказав?';
+    azOpts.innerHTML = [...q[1], 'Андрій'].sort(() => Math.random() - .5).map(o => '<button type="button" class="btn">' + o + '</button>').join('');
+  };
+  azOpts.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.go === 'again') { azQi = 0; azScore = 0; azAsk(); return; }
+    if (b.dataset.go === 'next') {
+      if (++azQi < AZ_Q.length) { azAsk(); return; }
+      azQ.textContent = 'Результат: ' + azScore + ' з ' + AZ_Q.length;
+      azAns.textContent = azScore === AZ_Q.length ? 'Ти знаєш Андрія краще, ніж він себе. Це тривожно.' : azScore >= 3 ? 'Непогано. Ще два походи — і почнеш говорити так само.' : 'Ти взагалі з нами ходив, лайдаку?';
+      azOpts.innerHTML = '<button type="button" class="btn" data-go="again">Ще раз</button>'; return;
+    }
+    const right = b.textContent === 'Андрій'; if (right) azScore++; play(right ? 'clink' : 'horn');
+    azAns.textContent = (right ? 'Так, курва, Андрій. ' : 'Ні, блядь. Це Андрій. Дослівно, з чату. ') + AZ_Q[azQi][2];
+    azOpts.innerHTML = '<button type="button" class="btn" data-go="next">' + (azQi + 1 < AZ_Q.length ? 'Наступна мудрість' : 'Що в підсумку?') + '</button>';
+  });
+  azAsk();
+
+  const AZ_NAR = ["Перед нами — Андрій звичайний. Рідкісний карпатський вид. Живиться шашликом, пивом і власними обіцянками.", "Борідка карпатська. Відросла десь між другою і третьою вершиною. У ній досі знаходять крихти торішнього шашлику.", "Окуляри програміста. Без них Андрій не бачить ні стежки, ні помилок у власному коді. З ними теж не бачить, зате впевнено.", "Жовта куртка. Її видно з будь-якого схилу і навіть із космосу. Зручно, коли треба знайти, хто знову завів усіх не туди.", "Ракетка для сквошу. Між походами самець ганяє м’ячик у скляній коробці. Навіщо — наука досі не знає.", "Гітара. Особина вчиться грати. Вовки довкола вже підвивають. Мрія має назву Фендер."];
+  const azCap = $('#azCap'), azTraits = [...document.querySelectorAll('.az-trait')], azFilm = $('#azFilm'), azAud = {}; let azA = null, azTm = 0, azSeq = false;
+  const azFree = () => { if (vxBusy === 'az') { vxBusy = false; if (musicTimer) setMood(); } };
+  const azStop = () => { clearTimeout(azTm); if (azA) { azA.onended = azA.onerror = null; azA.pause(); azA = null; } azFree(); };
+  const azSay = (i, next) => {
+    azStop(); azCap.textContent = AZ_NAR[i]; azTraits.forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
+    if (!fxOn) { if (next) azTm = setTimeout(next, 5500); return; }
+    const src = 'snd/nar-' + i + '.mp3', a = azAud[src] || (azAud[src] = new Audio(src)); azA = a; vxBusy = 'az';
+    if (musicTimer && AC) musicBus.gain.setTargetAtTime(.1, AC.currentTime, .12);
+    try { a.currentTime = 0; } catch (e) {}
+    let fin = false; const done = () => { if (fin || azA !== a) return; fin = true; azA = null; azFree(); if (next) next(); };
+    a.onended = done; a.onerror = done; const pr = a.play(); if (pr && pr.catch) pr.catch(() => { if (azA === a) { azA = null; azFree(); if (next) azTm = setTimeout(next, 5500); } });
+  };
+  azTraits.forEach(b => b.addEventListener('click', () => { azSeq = false; azFilm.textContent = 'Дивитись фільм'; azSay(+b.dataset.i); }));
+  azFilm.addEventListener('click', () => {
+    if (azSeq) { azSeq = false; azStop(); azFilm.textContent = 'Дивитись фільм'; return; }
+    azSeq = true; azFilm.textContent = 'Стоп, досить'; let i = 0;
+    const step = () => {
+      if (!azSeq) return;
+      if (i >= AZ_NAR.length) { azSeq = false; azFilm.textContent = 'Ще раз, з початку'; azTraits.forEach(b => b.setAttribute('aria-pressed', false)); azCap.textContent = 'Кінець фільму. Жоден Андрій під час зйомок не постраждав. Оператор — так.'; return; }
+      azSay(i++, () => { azTm = setTimeout(step, 450); });
+    };
+    step();
+  });
+
+  const AZ_B = ["«Хвилин двадцять»", "Хтось промок до трусів", "Шашлик раніше за вершину", "Андрій уже хуй зна де попереду", "Забули ложки", "Розмова про Fender біля вогню", "«Не заплануєш — не підеш»", "Туман замість краєвиду", "Фото біля хреста на вершині", "Дощовик кольору лимона", "Хтось пре гітару", "Срач через маршрут", "Мокрі шкарпетки", "Схід сонця проїбали", "«Ще одну гору?»", "Чай з вогнища і з попелом"];
+  const azBingo = $('#azBingo'), azBst = $('#azBst'), azLines = [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11], [12, 13, 14, 15], [0, 4, 8, 12], [1, 5, 9, 13], [2, 6, 10, 14], [3, 7, 11, 15], [0, 5, 10, 15], [3, 6, 9, 12]];
+  let azBs = [], azWon = 0; try { azBs = JSON.parse(localStorage.getItem('lenta-bingo') || '[]') || []; } catch (e) {}
+  azBingo.innerHTML = AZ_B.map((t, i) => '<button type="button" class="az-cell" data-i="' + i + '" aria-pressed="' + !!azBs[i] + '">' + t + '</button>').join('');
+  const azBoom = () => {
+    if (reduce.matches) return; const colors = ['#D7261E', '#FF5C8A', '#FFF4D6', '#1A0B05', '#F08A00'];
+    for (let i = 0; i < 70; i++) { const c = document.createElement('i'); c.className = 'confetti'; c.style.left = Math.random() * 100 + 'vw'; c.style.background = pick(colors); c.style.borderRadius = Math.random() < .5 ? '50%' : '0'; document.body.append(c);
+      c.animate([{ transform: 'translate3d(0,0,0) rotate(0)' }, { transform: 'translate3d(' + (Math.random() * 240 - 120) + 'px,' + (innerHeight + 60) + 'px,0) rotate(' + (Math.random() * 1400 - 700) + 'deg)' }], { duration: 1800 + Math.random() * 2200, delay: Math.random() * 400, easing: 'cubic-bezier(.2,.6,.4,1)' }).onfinish = () => c.remove(); }
+  };
+  const azBchk = quiet => {
+    const full = azLines.filter(l => l.every(i => azBs[i])), win = new Set(full.flat()), n = AZ_B.filter((_, i) => azBs[i]).length;
+    azBingo.querySelectorAll('.az-cell').forEach((c, i) => c.classList.toggle('win', win.has(i)));
+    azBst.textContent = n === AZ_B.length ? 'Повна хата. Вам терміново треба інших друзів. І психолога.' : full.length ? 'БІНГО! Ліній: ' + full.length + '. Ви ходите з Андрієм задовго. Це вже діагноз.' : n ? 'Відмічено ' + n + ' з ' + AZ_B.length + '. Лінії ще нема. Згадуй краще, склерознику.' : 'Поки жодної лінії. Згадуй, що вже було.';
+    if (!quiet && full.length > azWon) { play('gong'); azBoom(); }
+    azWon = full.length;
+  };
+  const azBsave = () => { try { localStorage.setItem('lenta-bingo', JSON.stringify(azBs)); } catch (e) {} };
+  azBingo.addEventListener('click', e => { const b = e.target.closest('.az-cell'); if (!b) return; const i = +b.dataset.i; azBs[i] = !azBs[i]; b.setAttribute('aria-pressed', !!azBs[i]); play('tick'); azBsave(); azBchk(); });
+  $('#azBreset').addEventListener('click', () => { azBs = []; azBsave(); azBingo.querySelectorAll('.az-cell').forEach(c => c.setAttribute('aria-pressed', false)); azBchk(true); });
+  azBchk(true);
   window.__vx = { say: () => { vxBusy = false; vxSay(); }, get busy() { return vxBusy; } };
 })();
 </script>

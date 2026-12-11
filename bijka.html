@@ -114,7 +114,7 @@ dialog::backdrop{background:rgba(26,11,5,.82)}
 <script src="js/peerjs.min.js"></script>
 <script src="js/qrcode.js"></script>
 <script src="js/mq.js"></script>
-<script src="js/chars.js"></script>
+<script src="js/chars.js?v=6"></script>
 <script>
 (() => {
   'use strict';
@@ -133,7 +133,7 @@ dialog::backdrop{background:rgba(26,11,5,.82)}
   addEventListener('resize', fit); fit();
 
   const IMG = {};
-  CH_ORDER.forEach(k => { const im = new Image(); im.src = 'img/' + CH[k].f + '.jpg'; IMG[k] = im; });
+  CH_ORDER.forEach(k => { const im = new Image(); im.src = 'img/' + CH[k].f + '.jpg?v=6'; IMG[k] = im; });
 
   /* ================= Звук ================= */
   let AC, out, nbuf, muted = false;
