@@ -1576,7 +1576,7 @@ dialog#scare::backdrop{background:#000}
     if (!AC) return;
     const t = AC.currentTime;
     musicLP.frequency.setTargetAtTime(isMorning ? 520 : 5200, t, .4);
-    musicBus.gain.setTargetAtTime(musicTimer ? (isMorning ? .3 : .8) : 0, t, .25);
+    musicBus.gain.setTargetAtTime(musicTimer ? (isMorning ? .18 : .4) : 0, t, .25);
   };
   const setSound = on => {
     sndOn = on;
@@ -2181,7 +2181,7 @@ dialog#scare::backdrop{background:#000}
   const strOf = m => m < 45 ? 0 : m < 50 ? 1 : m < 55 ? 2 : m < 59 ? 3 : m < 64 ? 4 : 5;
   gplay.addEventListener('click', async () => {
     gplay.disabled = true; audioInit(); AC.resume();
-    const hadMusic = !!musicTimer; if (hadMusic) musicBus.gain.setTargetAtTime(.12, AC.currentTime, .1);
+    const hadMusic = !!musicTimer; if (hadMusic) musicBus.gain.setTargetAtTime(.07, AC.currentTime, .1);
     gsay.textContent = 'Зараз, зараз, пальці розімну…'; await sleep(900);
     for (let i = 0; i < HB.length; i++) {
       let [m, l] = HB[i]; if (Math.random() < .28) m += pick([-2, -1, 1, 1, 2]);
@@ -2211,7 +2211,7 @@ dialog#scare::backdrop{background:#000}
     vxBusy = true; vxCur = a; let fin = false;
     const done = () => { if (fin) return; fin = true; if (vxCur === a) vxCur = null; if (vxBusy === true) { vxBusy = false; if (musicTimer) setMood(); } vxNext(18000 + Math.random() * 22000); };
     a.onended = done; a.onerror = done; setTimeout(done, 7000);
-    if (musicTimer) musicBus.gain.setTargetAtTime(.12, AC.currentTime, .12);
+    if (musicTimer) musicBus.gain.setTargetAtTime(.07, AC.currentTime, .12);
     try { a.currentTime = 0; } catch (e) {}
     const pr = a.play(); if (pr && pr.catch) pr.catch(done);
     if (w) say(w, VX[k][c][i], 3200);
@@ -2276,7 +2276,7 @@ dialog#scare::backdrop{background:#000}
     narStop(); azStop(); vxHush(); azCap.textContent = AZ_NAR[i]; azTraits.forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
     if (!fxOn) { if (next) azTm = setTimeout(next, 5500); return; }
     const src = 'snd/nar-' + i + '.mp3', a = azAud[src] || (azAud[src] = new Audio(src)); azA = a; vxBusy = 'az';
-    if (musicTimer && AC) musicBus.gain.setTargetAtTime(.1, AC.currentTime, .12);
+    if (musicTimer && AC) musicBus.gain.setTargetAtTime(.06, AC.currentTime, .12);
     try { a.currentTime = 0; } catch (e) {}
     let fin = false; const done = () => { if (fin || azA !== a) return; fin = true; azA = null; azFree(); if (next) next(); };
     a.onended = done; a.onerror = done; const pr = a.play(); if (pr && pr.catch) pr.catch(() => { if (azA === a) { azA = null; azFree(); if (next) azTm = setTimeout(next, 5500); } });
@@ -2329,7 +2329,7 @@ dialog#scare::backdrop{background:#000}
     narStop(); if (azSeq) { azSeq = false; azFilm.textContent = 'Дивитись фільм'; } azStop(); vxHush();
     const a = narA[k] || (narA[k] = new Audio('snd/sl-' + k + '.mp3')); narDone.add(k); narKey = k; narCur = a; vxBusy = 'nar';
     narTxt.textContent = NAR[k]; narEl.classList.add('on');
-    if (musicTimer && AC) musicBus.gain.setTargetAtTime(.1, AC.currentTime, .12);
+    if (musicTimer && AC) musicBus.gain.setTargetAtTime(.06, AC.currentTime, .12);
     const fin = ms => { clearTimeout(narTm); narTm = setTimeout(() => { if (narCur === a) narStop(); }, ms); };
     a.onended = () => fin(1100); a.onerror = () => fin(1500 + NAR[k].length * 60);
     try { a.currentTime = 0; } catch (e) {}
